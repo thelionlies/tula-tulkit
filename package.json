@@ -1,0 +1,9 @@
+{
+  "name": "tula-tulkit",
+  "private": true,
+  "scripts": {
+    "start": "py -m http.server 8000 --directory site || python3 -m http.server 8000 --directory site",
+    "test": "node tests/check.js"
+  },
+  "devDependencies": { "playwright": "^1.49.0" }
+}
