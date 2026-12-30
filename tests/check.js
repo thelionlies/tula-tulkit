@@ -13,7 +13,7 @@ const server=http.createServer((q,s)=>{const f=q.url==='/words.json'?'words.json
   const pair=async(a,c,want)=>{await p.fill('#w1',a);await p.fill('#w2',c);ok(`${a} / ${c}`,await p.innerText('#verdict'),want)};
   await p.click('nav a[href="#info"]');
   await pair('ánim','balíw',/^Karaniwan/);await pair('sagíp','panhík',/^Tudlikan/);await pair('bagà','sigà',/^Pantigan/);await pair('inalám','pahám',/^Dalisay/);await pair("kapre't",'kampánte',/^Tudlikan/);await pair('bayang','lában',/^Dalisay/);
-  await p.click('h1 a');ok('three tabs',(await p.innerText('nav')).trim().split(/\s+/).join(),'Tulkit,Info,About');ok('logo opens the Tulkit',await p.evaluate(()=>location.hash),'#tulkit');
+  await p.click('h1 a');ok('four tabs',(await p.innerText('nav')).trim().split(/\s+/).join(),'Tulkit,Hanap-Tugma,Info,About');ok('logo opens the Tulkit',await p.evaluate(()=>location.hash),'#tulkit');
   const def=async(w,want)=>{await p.fill('#q',w);ok(`default reading of ${w}`,(await p.innerText('#reads [aria-pressed=true]')).split('\n')[0],want)};
   await def('hindi','hindî');await def('ikaw','ikáw');await def('bata','batà');await def('inasal','inasál');
   await p.fill('#q','nagpapakatatagong');ok('long words stay on one line',String(await p.$$eval('#reads button',a=>a.every(b=>{const r=document.createRange();r.selectNodeContents(b.firstChild);return r.getClientRects().length===1}))),'true');
@@ -75,5 +75,12 @@ ok('the awit example is 6/6',await verse(),/6\/6 falls between words in every li
   await p.fill('#text','ang movie');await p.click('#mirror i');ok('no suggestion before a correction',String(await p.isVisible('#send')),'false');
   await p.click('#rows [data-k=movie][data-d="-1"]');ok('a corrected count fills in the form',String(await p.isVisible('#send'))+' '+await link('#send'),'true movie: counted as 3, should be 2');
   await p.evaluate(()=>location.hash='about');ok('About links to an empty form',String(await p.isVisible('#suggest a'))+(await link('#suggest a')),'true');
-  await p.setViewportSize({width:390,height:800});for(const v of['tulkit','info','about']){await p.evaluate(x=>location.hash=x,v);await p.waitForTimeout(150);ok(`${v} fits a phone`,String(await p.evaluate(()=>document.documentElement.scrollWidth)),'390')}
+  await p.evaluate(()=>location.hash='tulkit');await p.fill('#text','ang bata');
+  const sorted=async s=>String(await p.$$eval(s+' .words',a=>a.length>0&&a.every(d=>{const w=[...d.querySelectorAll('a')].map(x=>x.textContent.normalize('NFD').toLowerCase().replace(/[^a-z]/g,''));return w.join()===[...w].sort().join()})));
+  ok('rhymes are alphabetical',await sorted('#hits'),'true');await p.click('#hits .more >> nth=0');ok('and stay so after Show more',await sorted('#hits'),'true');
+  await p.click('nav a[href="#hanap-tugma"]');await p.fill('#fq','bayang');ok('the page finds rhymes',await sorted('#fhits'),'true');
+  const lit=s=>p.$$eval(s+' [aria-pressed=true]',a=>a.map(x=>x.textContent).join());ok('with its variations',await lit('#fwhole'),'bayan+ g');
+  await p.click('#fwhole [data-ini]');ok('which can be changed',await lit('#fwhole'),'B.A.Y.A.N.G.initialism');await p.fill('#fq','bata');await p.click('#freads [data-b=mabilis]');ok('and its bigkas',await lit('#freads'),'batámabilis');
+  const few=await p.locator('#fhits a').count();await p.click('#fhits .more >> nth=0');ok('and it shows more',String(await p.locator('#fhits a').count()>few),'true');ok('without touching the poem',await p.inputValue('#text'),'ang bata');
+  await p.setViewportSize({width:390,height:800});for(const v of['tulkit','hanap-tugma','info','about']){await p.evaluate(x=>location.hash=x,v);await p.waitForTimeout(150);ok(`${v} fits a phone`,String(await p.evaluate(()=>document.documentElement.scrollWidth)),'390')}
   console.log(bad?`${bad} failed`:'All passed');process.exit(bad?1:0)});

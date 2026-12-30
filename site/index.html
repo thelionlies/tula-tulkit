@@ -53,9 +53,9 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #mirror i.bad{color:var(--bad);font-weight:600}
 #pop{position:absolute;z-index:2;width:min(310px,calc(100% - 16px));padding:14px;background:var(--sheet);border:1px solid var(--acc);border-radius:6px;box-shadow:0 8px 24px #0003;cursor:default}
 #pop p{color:var(--soft);margin-bottom:8px}
-#reads,#picks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#reads button,#picks button{text-align:left;font:18px/1.2 var(--serif);padding:7px 10px}
-#reads small,#picks small{display:block;font:13px/1.4 var(--sans)}
+.reads,#picks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.reads button,#picks button{text-align:left;font:18px/1.2 var(--serif);padding:7px 10px}
+.reads small,#picks small{display:block;font:13px/1.4 var(--sans)}
 #pop #link p{margin:12px 0 6px}.lk{display:flex;flex-wrap:wrap;gap:6px}
 #rows{max-height:330px;overflow:auto}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 44px 2ch 44px;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
@@ -71,9 +71,9 @@ aside{background:var(--side);border-radius:6px;padding:0 18px;align-self:start}a
 #levels{display:grid;grid-template-columns:repeat(4,auto);background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow:hidden}#levels button{border:0;border-radius:0;background:none;padding:4px 2px;font-size:13px;min-height:40px}#levels button+button{border-left:1px solid var(--line)}
 #levels button.now{color:var(--acc);background:var(--side);box-shadow:inset 0 0 0 2px var(--acc);font-weight:600}#levels button[aria-pressed=true]{background:var(--navy);color:#f6f4ee}
 summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:flex;align-items:center;color:var(--acc)}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:400}details[open] summary::after{content:"\2212"}details .seg{margin-top:10px}
-#q{width:100%;font:20px/1.3 var(--serif);margin-bottom:10px}
-#whole:not(:empty){display:grid;gap:6px}#whole .lab,#reads .lab{margin:0}#reads{display:flex;flex-wrap:wrap}#reads .lab{flex:0 0 100%;margin-top:4px}#reads button{flex:1 1 calc(50% - 3px);min-width:min-content;max-width:100%;overflow-wrap:break-word}#whole:not(:empty)+#reads .lab{margin-top:14px}
-#whole button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:18px/1.2 var(--serif);padding:7px 10px}#whole small{flex:none;font:13px/1.4 var(--sans)}#whole span{overflow-wrap:anywhere}
+.q{width:100%;font:20px/1.3 var(--serif);margin-bottom:10px}
+.whole:not(:empty){display:grid;gap:6px}.whole .lab,.reads .lab{margin:0}.reads{display:flex;flex-wrap:wrap}.reads .lab{flex:0 0 100%;margin-top:4px}.reads button{flex:1 1 calc(50% - 3px);min-width:min-content;max-width:100%;overflow-wrap:break-word}.whole:not(:empty)+.reads .lab{margin-top:14px}
+.whole button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:18px/1.2 var(--serif);padding:7px 10px}.whole small{flex:none;font:13px/1.4 var(--sans)}.whole span{overflow-wrap:anywhere}
 #any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}.cite{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;max-width:880px;margin:12px 0;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}.cite pre{margin:0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cite button{flex:none}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#pause:disabled{opacity:.5}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
 .words{display:flex;flex-wrap:wrap;gap:6px}.words button{font:18px/1.2 var(--serif);padding:4px 11px}.words a{display:flex;align-items:center;min-height:44px;font:18px/1.2 var(--serif);padding:4px 11px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;text-decoration:none;overflow-wrap:anywhere}.words a:hover{border-color:var(--acc)}.words .more{font:500 14px var(--sans);color:var(--acc);background:none}
 @media(max-width:700px){#kit{grid-template-columns:minmax(0,1fr)}#page{min-height:62vh}.two{grid-template-columns:minmax(0,1fr)!important}}
@@ -107,10 +107,13 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 .info strong{font-weight:500}.info p strong{font-weight:600}.info .dots p{margin:0}#verdict{margin-bottom:12px}
 .pat{display:flex;gap:9px;margin-top:14px}.pat div{display:grid;gap:3px;align-content:start}.pat span{width:34px;height:30px;display:grid;grid-auto-flow:column;place-content:center;font:500 15px/1 var(--sans);border:1px solid var(--line)}.pat sup{font-size:11px;line-height:1}
 .dots s{width:18px;height:18px;background:var(--navy)}
+#find{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px 40px;padding-block:20px}#find h2{grid-column:1/-1;font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0}#find .q{font-size:24px}#find .hits h3:first-child{margin-top:0}#find .hits>.note{margin-top:0}
+@media(max-width:700px){#find{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){header div{flex-wrap:wrap;padding-block:12px 4px}nav{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
-<header><div><h1><a href="#tulkit"><svg class="neg" viewBox="0 0 322 320" aria-hidden="true"><path fill="#fff" d="M0 0h322v320H0z"/><g class="door"><path d="M141 96h156v224H141z"/></g><g class="ln"><path d="M152 107h133v213h-6V113H158v207h-6z"/><path class="gap" d="M278 143h8v12h-8zM278 281h8v12h-8z"/><circle cx="175" cy="206" r="6"/><circle cx="175" cy="230" r="6"/><path d="M173.500 206h3v24h-3z"/></g></svg><span>Tula Tulkit</span></a></h1><nav aria-label="Pages"><a href="#tulkit">Tulkit</a><a href="#info">Info</a><a href="#about">About</a></nav></div></header>
+<header><div><h1><a href="#tulkit"><svg class="neg" viewBox="0 0 322 320" aria-hidden="true"><path fill="#fff" d="M0 0h322v320H0z"/><g class="door"><path d="M141 96h156v224H141z"/></g><g class="ln"><path d="M152 107h133v213h-6V113H158v207h-6z"/><path class="gap" d="M278 143h8v12h-8zM278 281h8v12h-8z"/><circle cx="175" cy="206" r="6"/><circle cx="175" cy="230" r="6"/><path d="M173.500 206h3v24h-3z"/></g></svg><span>Tula Tulkit</span></a></h1><nav aria-label="Pages"><a href="#tulkit">Tulkit</a><a href="#hanap-tugma">Hanap-Tugma</a><a href="#info">Info</a><a href="#about">About</a></nav></div></header>
 <main>
 <div id="kit" data-view="tulkit">
 <div>
@@ -139,13 +142,19 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 </section>
 <section>
 <h2>Hanap-Tugma</h2>
-<input id="q" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
-<div id="whole" role="group" aria-label="Variation"></div><div id="reads" role="group" aria-label="Bigkas"></div><p class="note" id="known"></p>
+<input id="q" class="q" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
+<div id="whole" class="whole" role="group" aria-label="Variation"></div><div id="reads" class="reads" role="group" aria-label="Bigkas"></div><p class="note" id="known"></p>
 <div id="hits"></div>
 </section>
 </aside>
 </div>
 
+<div id="find" data-view="hanap-tugma" hidden>
+<h2>Hanap-Tugma</h2>
+<div><input id="fq" class="q" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
+<div id="fwhole" class="whole" role="group" aria-label="Variation"></div><div id="freads" class="reads" role="group" aria-label="Bigkas"></div><p class="note" id="fknown"></p></div>
+<div id="fhits" class="hits"></div>
+</div>
 <div class="jump" data-view="info" hidden><a href="#bigkas">Bigkas</a><a href="#tugma">Tugma</a><a href="#sukat">Sukat</a><a href="#anyo">Anyo</a></div>
 <article class="info" id="bigkas" data-view="info" hidden>
 <div class="step"><div>
@@ -496,17 +505,24 @@ function side(L){
   const l=L[cur],w=typed??l?.last??'',q=words(w).at(-1);
   if(typed===null)$('q').value=w;
   if(!$('pop').hidden&&!$('fix').hidden)rows(l);
-  if(!q){$('whole').innerHTML=$('reads').innerHTML=$('hits').innerHTML='';$('known').textContent='';return}
-  const r=typed===null?l.r:reading(q,{w:q,b:typedB,cut:typedCut,ini:typedIni});$('whole').innerHTML=ends(q,r);
-  const many=LEX.get(r.k)?.length>1;$('reads').innerHTML=typed!==null||ready&&!r.sure||many?'<span class="lab">Bigkas</span>'+choices(r):'';
-  $('known').textContent=!ready?(failed?'The word list did not load. Reload the page to try again.':'Loading the word list…'):r.sure?'':lettered(r.k)?'Pick its bigkas.':'Not in the word list. Pick its bigkas. For accurate results, respell foreign words by sound, such as selfi for selfie.';
+  const r=q&&(typed===null?l.r:reading(q,{w:q,b:typedB,cut:typedCut,ini:typedIni}));
+  shown=paint('',q,r,typed!==null||r&&(ready&&!r.sure||LEX.get(r.k)?.length>1),shown,PAGE)}
+// Hanap-Tugma, in the side panel and on its own page; the ids of the page start with f
+function paint(at0,q,r,pick,shown,page){const $$=x=>$(at0+x);
+  if(!q){$$('whole').innerHTML=$$('reads').innerHTML=$$('hits').innerHTML='';$$('known').textContent='';return shown}
+  $$('whole').innerHTML=ends(q,r);$$('reads').innerHTML=pick?'<span class="lab">Bigkas</span>'+choices(r):'';
+  $$('known').textContent=!ready?(failed?'The word list did not load. Reload the page to try again.':'Loading the word list…'):r.sure?'':lettered(r.k)?'Pick its bigkas.':'Not in the word list. Pick its bigkas. For accurate results, respell foreign words by sound, such as selfi for selfie.';
   const me=keys(r.k,r.b),id=r.k+r.b;if(shown.id!==id)shown={id};
   const at=n=>n<4&&IDX[n].get(me[n])||[],own=n=>(LEX.get(r.k)||[]).filter(p=>n<4&&p.K[n]===me[n]).length;
-  $('hits').innerHTML=[3,2,1,0].map(n=>{
+  $$('hits').innerHTML=[3,2,1,0].map(n=>{
     const total=at(n).length-own(n)-at(n+1).length+own(n+1);if(total<1)return'';
-    const max=shown[n]||PAGE,out=[];for(const p of at(n)){if(p.k===r.k||n<3&&p.K[n+1]===me[n+1])continue;out.push(p);if(out.length>=max)break}
+    const max=shown[n]||page,out=[];for(const p of at(n)){if(p.k===r.k||n<3&&p.K[n+1]===me[n+1])continue;out.push(p);if(out.length>=max)break}
+    out.sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:a.r-b.r); // the most common words are picked first, then listed alphabetically
     return`<h3>${LV[n][0]}</h3><div class="words">${out.map(p=>`<a href="${define(p.f)}" target="_blank" rel="noopener" title="Definition">${esc(p.f)}</a>`).join('')}${total>out.length?`<button class="more" data-n="${n}">Show more</button>`:''}</div>`}).join('')||(ready?'<p class="note">No rhymes in the word list.</p>':'');
-}
+  return shown}
+// the page keeps its own word, so looking one up never changes the poem
+const F0={b:null,cut:null,ini:undefined},WIDE_PAGE=60;let look={...F0},seen={};
+function find(){if($('find').hidden)return;const q=words($('fq').value).at(-1);seen=paint('f',q,q&&reading(q,{w:q,...look}),true,seen,WIDE_PAGE)}
 const save=()=>{try{localStorage.tugma=JSON.stringify(S)}catch{}};
 const caret=()=>{const n=T.value.slice(0,T.selectionStart).split('\n').length-1;if(n!==cur||typed!==null){cur=n;typed=null;draw()}};
 function put(s,all){T.focus();if(all)T.select();
@@ -538,6 +554,10 @@ $('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('pop').
 document.addEventListener('pointerdown',e=>{if(!$('pop').contains(e.target))$('pop').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').hidden=true});
 $('q').oninput=e=>{typed=e.target.value;typedB=typedCut=null;typedIni=undefined;side(parse())};
+$('fq').oninput=()=>{look={...F0};find()};
+$('fwhole').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ini='ini'in b.dataset;look={b:null,cut:ini?null:+b.dataset.cut,ini};find();$('fwhole').querySelector(ini?'[data-ini]':`[data-cut="${look.cut}"]`)?.focus()};
+$('freads').onclick=e=>{const b=e.target.closest('button');if(!b)return;look.b=b.dataset.b;find();$('freads').querySelector(`[data-b="${look.b}"]`)?.focus()};
+$('fhits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;seen[n]=(seen[n]||WIDE_PAGE)+100;find()};
 for(const id of['whole','reads','hits'])$(id).onmousedown=e=>e.preventDefault(); // as with the mirror: a blur would redraw the buttons before the click lands
 $('whole').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ini='ini'in b.dataset,n=ini?undefined:+b.dataset.cut;
   if(typed===null){if(ini)flip(base(parse()[cur].last),true);else choose(undefined,n)}else{typedB=null;typedCut=n;typedIni=ini;side(parse())}$('whole').querySelector(ini?'[data-ini]':`[data-cut="${n}"]`)?.focus()};
@@ -664,12 +684,12 @@ tabs('kinds',Object.keys(NOTE).map(k=>[k,FORMS[k][0]]),'tanaga',k=>{const[n,a,b,
   if(b||lens)pic=`<div class="dots" role="img" aria-label="${a} lines of ${lens?lens.join(', '):b} syllables">${(lens||Array(a).fill(b)).map(x=>`<p>${'<s></s>'.repeat(x)}</p>`).join('')}</div><p class="cap">One square is one syllable.${a===4?' It can be isahan, sunuran, inipitan or salitan.':''}</p>`;
   else{const p=w.ends||w.pat[0];pic=`<div class="pat" role="img" aria-label="${n} pattern">${w.st.map((c,s)=>`<div>${Array.from({length:c},()=>{const x=i++,end=w.ends&&s===6,t=end?['be','dc','fa'][x-36]:p[x],o=w.rep&&(w.rep[x]??(x in{0:1,2:1}&&k==='villanelle'?x:undefined)),m=end?10:MIX['abcdefg'.indexOf(t)];return`<span style="background:color-mix(in srgb,var(--navy) ${m}%,var(--sheet));color:${m>50?'#f6f4ee':'var(--ink)'}">${w.ends?t.toUpperCase():t}${o!==undefined?`<sup>${o+1}</sup>`:''}</span>`}).join('')}</div>`).join('')}</div><p class="cap">Each column is a stanza, read downward. ${w.ends?'Each capital letter is an end word.':'Lines with the same letter rhyme.'}</p>`}
   const v=POEM[k];$('kind').innerHTML=`<p>${NOTE[k]}</p><div class="both">${v?`<blockquote>${v[1].replace(/\n/g,'<br>')}<cite>${v[0]}, from 21st Century Maligno by Láyon</cite></blockquote>`:''}<div>${pic}</div></div>`});
-const route=()=>{const id=location.hash.slice(1),part=['bigkas','tugma','sukat','anyo'].includes(id),v=part?'info':['info','about'].includes(id)?id:'tulkit';
+const route=()=>{const id=location.hash.slice(1),part=['bigkas','tugma','sukat','anyo'].includes(id),v=part?'info':['hanap-tugma','info','about'].includes(id)?id:'tulkit';
   for(const x of document.querySelectorAll('[data-view]'))x.hidden=x.dataset.view!==v;
   for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  if(v==='info')test();if(part)$(id).scrollIntoView();else scrollTo(0,0)};
+  if(v==='info')test();find();if(part)$(id).scrollIntoView();else scrollTo(0,0)};
 addEventListener('hashchange',route);route();
-fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(load).catch(()=>{failed=true}).then(()=>{draw();test()});
+fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(load).catch(()=>{failed=true}).then(()=>{draw();find();test()});
 window.claude?.hot?.snapshot?.(()=>S);
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
