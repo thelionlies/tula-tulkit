@@ -7,17 +7,19 @@
     python scrape_diksiyonaryo.py dph        diksiyonaryo.ph (UP) only
     python scrape_diksiyonaryo.py kwf --letters K --pages 2     quick test
 
-Every page is saved in raw/ first, so stop it any time (Ctrl+C) and run it again to carry on.
+Each entry has its definitions, bigkas (from the tuldik; empty if there is none), source and link.
+Every page is saved in raw/ first (or in the folder given with --raw), so stop it any time (Ctrl+C) and run it again to carry on.
 It uses only the A-Z lists, which both sites' robots.txt allow, one page at a time.
 For personal use: the definitions belong to the dictionaries.
 """
-import argparse, json, re, sys, time
+import argparse, json, re, sys, time, unicodedata
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 import requests
 from bs4 import BeautifulSoup
 
 OUT = Path("diksiyonaryo-data")
+RAW = OUT / "raw"
 LETTERS = "A B C D E F G H I J K L M N Ñ Ng O P Q R S T U V W X Y Z".split()
 WEB = requests.Session()
 WEB.headers["User-Agent"] = "Mozilla/5.0 (personal dictionary backup; one request at a time)"
@@ -26,7 +28,7 @@ last = {}
 
 def get(site, name, url, delay):
     """Return a page, from disk if it was already saved."""
-    path = OUT / "raw" / site / (name + ".html")
+    path = RAW / site / (name + ".html")
     if path.exists():
         return path.read_text("utf-8")
     for attempt in range(4):
@@ -58,13 +60,24 @@ def plain(w):
     return re.sub("[•·]", "", w).strip()
 
 
+def bigkas(w):
+    """malumay, mabilis, malumi or maragsa, read from the tuldik of the last word; empty when it has none"""
+    w = unicodedata.normalize("NFD", w.lower().strip(" !?.,()")).split(" ")[-1]
+    v = re.findall("[aeiou]([\u0300-\u0302]?)", w)
+    if not v:
+        return ""
+    if v[-1]:
+        return {"\u0300": "malumi", "\u0302": "maragsa", "\u0301": "mabilis"}[v[-1]]
+    return "malumay" if len(v) > 1 and v[-2] == "\u0301" else ""
+
+
 # ---------- KWF: 40 entries a page, ?letter=K&page=2
-def kwf_entries(soup):
+def kwf_entries(soup, url):
     for card in soup.select("div.feature-new"):
         h, body = card.find("h4"), card.select_one(".card-body")
         if not h or not body:
             continue
-        e = {"word": plain(text(h)), "syllables": text(h), "pos": "", "root": "", "senses": [], "derived": []}
+        e = {"word": plain(text(h)), "syllables": text(h), "bigkas": bigkas(plain(text(h))), "pos": "", "senses": [], "derived": []}
         labels = []
         for block in body.find_all("div", recursive=False):
             for li in block.find_all("li"):
@@ -86,20 +99,28 @@ def kwf_entries(soup):
             if not ps and not block.find("li") and text(block):
                 labels.append(text(block))
         e["pos"] = labels[0] if labels else ""
-        e["root"] = labels[1] if len(labels) > 1 else ""
+        if len(labels) > 1:  # a word without tuldik is followed by how it is said, any other by its root
+            if e["bigkas"] or not bigkas(plain(labels[1])):
+                e["root"] = labels[1]
+            else:
+                e["pronunciation"], e["bigkas"] = labels[1], bigkas(plain(labels[1]))
         if len(labels) > 2:
-            e["notes"] = labels[2:]
+            e["etymology"] = labels[2]
+        if len(labels) > 3:
+            e["notes"] = labels[3:]
+        e["source"], e["url"] = "KWF Diksiyonaryo ng Wikang Filipino", url
         yield e
 
 
 def kwf(letter, limit):
     page, pages, out = 1, 1, []
     while page <= pages and (not limit or page <= limit):
-        soup = BeautifulSoup(get("kwf", f"{letter}-{page:04}", f"https://kwfdiksiyonaryo.ph/?letter={quote(letter)}&page={page}", 5), "html.parser")
+        url = f"https://kwfdiksiyonaryo.ph/?letter={quote(letter)}&page={page}"
+        soup = BeautifulSoup(get("kwf", f"{letter}-{page:04}", url, 5), "html.parser")
         m = re.search(r"sa\s+([\d,]+)\s+lahok", soup.get_text(" "))
         total = int(m[1].replace(",", "")) if m else 0
         pages = max(1, -(-total // 40))
-        found = list(kwf_entries(soup))
+        found = list(kwf_entries(soup, url))
         if total and not found:
             sys.exit(f"KWF {letter} page {page} has no entries. The site's layout may have changed.")
         out += found
@@ -114,10 +135,17 @@ def dph_entries(soup):
         name = a.find(itemprop="name")
         if not name:
             continue
-        e = {"word": plain(text(name)), "syllables": text(name), "pos": text(a.find(itemprop="termCode")), "senses": []}
+        link, said = name.find("a", href=True), text(name.find(itemprop="alternateName")).strip("()")
+        head = text(link) or text(name)
+        e = {"word": plain(head), "syllables": head, "bigkas": bigkas(plain(head)) or bigkas(plain(said)), "pos": text(a.find(itemprop="termCode")), "senses": []}
+        if said:
+            e["pronunciation"] = said
+        origin = text(a.select_one('header [aria-label="Etymology"]'))
+        if origin:
+            e["etymology"] = origin.strip("[] ")
         header = a.find("header")
         meta = [text(s) for s in header.select("aside > *")] if header else []
-        meta = [m for m in meta if m and m not in ("|", e["pos"])]
+        meta = [m for m in meta if m and m not in ("|", e["pos"], origin)]
         if meta:
             e["notes"] = meta
         for li in a.select("ol > li"):
@@ -128,6 +156,7 @@ def dph_entries(soup):
             e["senses"].append(sense)
         if not e["senses"]:
             e["text"] = text(a)
+        e["source"], e["url"] = "UP Diksiyonaryong Filipino, diksiyonaryo.ph", urljoin("https://diksiyonaryo.ph/", link["href"]) if link else ""
         yield e
 
 
@@ -153,11 +182,14 @@ def save(path, data):
 
 
 def main():
+    global RAW
     ap = argparse.ArgumentParser()
     ap.add_argument("site", nargs="?", choices=["kwf", "dph", "both"], default="both")
     ap.add_argument("--letters", nargs="+", default=LETTERS)
     ap.add_argument("--pages", type=int, default=0, help="pages per letter, for a quick test")
+    ap.add_argument("--raw", type=Path, default=RAW, help="where to keep the saved pages")
     a = ap.parse_args()
+    RAW = a.raw
     for key, folder, fn in [("kwf", "kwf", kwf), ("dph", "diksiyonaryo-ph", dph)]:
         if a.site not in (key, "both"):
             continue

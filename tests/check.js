@@ -4,7 +4,7 @@ const root=path.join(__dirname,'../site');let bad=0;
 const ok=(name,got,want)=>{const pass=want instanceof RegExp?want.test(got):got===want;if(!pass)bad++;console.log(pass?'ok  ':'FAIL',name,pass?'':`\n     got  ${got}\n     want ${want}`)};
 const FORM='https://docs.google.com/forms/d/e/TEST/viewform?usp=pp_url&entry.1=SUGGESTION';
 // the page is served with a test form link, so the suggestion links can be checked without a real form
-const server=http.createServer((q,s)=>{const f=['/words.json','/multi.html'].includes(q.url)?q.url.slice(1):'index.html';s.setHeader('content-type',f.endsWith('json')?'application/json':'text/html');const t=fs.readFileSync(path.join(root,f),'utf8');s.end(f==='index.html'?t.replace(/const FORM='[^']*'/,()=>`const FORM='${FORM}'`):t)}).listen(0,async()=>{
+const server=http.createServer((q,s)=>{const f=['/words.json','/kwf.json','/multi.html'].includes(q.url)?q.url.slice(1):'index.html';s.setHeader('content-type',f.endsWith('json')?'application/json':'text/html');const t=fs.readFileSync(path.join(root,f),'utf8');s.end(f==='index.html'?t.replace(/const FORM='[^']*'/,()=>`const FORM='${FORM}'`):t)}).listen(0,async()=>{
   const b=await chromium.launch(),p=await b.newPage({viewport:{width:1180,height:860}});p.setDefaultTimeout(8000);p.on('pageerror',e=>ok('no script errors',e.message,''));
   await p.goto(`http://localhost:${server.address().port}/`);await p.waitForFunction(()=>!/Loading/.test(document.getElementById('known').textContent));await p.waitForTimeout(1200);
   const report=async()=>(await p.innerText('#report')).replace(/\s+/g,' ');
@@ -90,6 +90,16 @@ ok('the awit example is 6/6',await verse(),/6\/6 falls between words in every li
   const lit=s=>p.$$eval(s+' [aria-pressed=true]',a=>a.map(x=>x.textContent).join());ok('with its variations',await lit('#fwhole'),'bayanBA yan (+ g)');
   await p.click('#fwhole [data-ini]');ok('which can be changed',await lit('#fwhole'),'B.A.Y.A.N.G.bi ey way ey en dyi (initialism)');await p.fill('#fq','bata');await p.click('#freads [data-b=mabilis]');ok('and its bigkas',await lit('#freads'),'batába TAH (mabilis)');
   const few=await p.locator('#fhits a').count();await p.click('#fhits .more >> nth=0');ok('and it shows more',String(await p.locator('#fhits a').count()>few),'true');ok('without touching the poem',await p.inputValue('#text'),'ang bata');
+  await p.fill('#fq','kahoy');ok('a word only KWF has opens there',decodeURIComponent(await p.getAttribute('#freads .rd a','href')),'https://kwfdiksiyonaryo.ph/?query=káhoy');await p.fill('#fq','bahay');ok('any other opens diksiyonaryo.ph',await p.getAttribute('#freads .rd a','href'),/^https:\/\/diksiyonaryo\.ph\/search\/bahay/);
+  await p.click('nav a[href="#tulkit"]');await p.click('#clear');await p.fill('#text','aswang');if(!await p.isVisible('#f-terza'))await p.click('#an');await p.click('#f-terza');
+  const tz=async(name,t,want)=>{await p.fill('#text',t);ok('terza rima '+name,await report(),want)};
+  const t1='bayan\npusò\nharáyan\n\nbukò\nbundok\ntukò'; // aba bcb
+  await tz('waits for its next line',t1,/^Terza Rima: aba bcb.*6 lines\. Line 7 rhymes with line 5\. It can also be the last line\.$/);
+  await tz('closes with one line',t1+'\n\nlundok',/^Terza Rima: aba bcb c.*Fits the Terza Rima\.$/);
+  await tz('closes with a couplet',t1+'\n\nlundok\nusok',/^Terza Rima: aba bcb cc.*Fits the Terza Rima\.$/);
+  await tz('catches a broken link','bayan\npusò\nharáyan\n\nbundok\nulan\nusok',/Line 4 should rhyme with line 2\./);
+  await tz('needs stanzas of three','bayan\npusò\n\nharáyan\nbukò',/Stanza 1 has 2 lines, needs 3\./);
+  await p.click('#f-terza');await p.click('#clear');await p.click('nav a[href="#hanap-tugma"]');
   // Tugmaang Pa-rap: patinigan is two or more matching vowels with the same bigkas; other long matches are assonance
   const under=w=>p.$$eval('#fhits h3',(a,w)=>a.filter(h=>[...h.nextElementSibling.querySelectorAll('a span')].some(x=>x.textContent===w)).map(h=>h.textContent).join(),w);
   await p.click('#mode [data-m=rap]');await p.fill('#fq','buhay');await p.click('#rap [data-s="0"]');ok('pa-rap finds patinigan',await under('úlam'),'Patinigan: 2 syllables match');ok('and keeps a different bigkas apart',await under('buwán'),'Assonance, different bigkas: 2 syllables match');

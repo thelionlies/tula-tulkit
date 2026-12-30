@@ -7,7 +7,7 @@
 <title>Tula Tulkit</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Tula Tulkit, a Filipino poem writing page. You type or paste a poem with its title, copy it out again, and it counts syllables per line, letters the rhyme scheme and finds its level as you write (karaniwan, tudlikan, pantigan, dalisay), checks tanaga, dalit, diyona, awit, haiku, tanka, villanelle, sonnets and sestina, lets you tap a line's last word to choose its tuldik, and suggests rhymes from a list of about 46,000 words. An info tab is a hands-on explainer of stress, rhyme, meter and forms, and another introduces the developer. Navy header, warm paper, white writing sheet. Also: rhyme finder, meter checker, poetry editor.">
+<meta name="claude:search" content="Tula Tulkit, a Filipino poem writing page. You type or paste a poem with its title, copy it out again, and it counts syllables per line, letters the rhyme scheme and finds its level as you write (karaniwan, tudlikan, pantigan, dalisay), checks tanaga, dalit, diyona, awit, haiku, tanka, terza rima, villanelle, sonnets and sestina, lets you tap a line's last word to choose its tuldik, and suggests rhymes from a list of about 58,000 words. An info tab is a hands-on explainer of stress, rhyme, meter and forms, and another introduces the developer. Navy header, warm paper, white writing sheet. Also: rhyme finder, meter checker, poetry editor.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <style>
@@ -274,7 +274,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <article class="info" data-view="about" hidden>
 <h2>About</h2>
 <p>Tula Tulkit is a tool for writing traditional Filipino poems. It counts syllables, checks rhyme and form, and suggests words that rhyme.</p>
-<p>This is an early version with a small word list, which comes from the UP Diksiyonaryong Filipino through diksiyonaryo.ph.</p>
+<p>This is an early version with a small word list, which comes from the UP Diksiyonaryong Filipino through diksiyonaryo.ph, and from the KWF Diksiyonaryo ng Wikang Filipino.</p>
 <p id="suggest" hidden><a target="_blank" rel="noopener">Suggest a correction</a></p>
 <h3>The developer</h3>
 <p><a href="https://thelionlies.github.io/">Ivan Yuri De Leon</a> is an AI safety researcher and an AI engineer. He advocates for AI safety and Filipino intellectualization in the development of emerging technologies.</p>
@@ -370,6 +370,8 @@ const FORMS={malaya:[''],tanaga:['Tanaga',4,7],dalit:['Dalit',4,8],diyona:['Diyo
   // unrhymed forms, with the syllables of each line
   haiku:['Haiku',3,0,null,[5,7,5]],tanka:['Tanka',5,0,null,[5,7,5,7,7]],
   villanelle:['Villanelle',19,0,{pat:['abaabaabaabaabaabaa'],rep:{5:0,11:0,17:0,8:2,14:2,18:2},st:[3,3,3,3,3,4],say:'19 lines. Lines 1 and 3 keep coming back.'}],
+  // any length: each stanza's middle line gives the next stanza its rhyme; pat and st are only for the picture in Gabay
+  terza:['Terza Rima',10,0,{chain:1,pat:['ababcbcdcd'],rep:{},st:[3,3,3,1],say:'Any number of 3-line stanzas: aba, bcb, cdc. One last line, or two, can close it.'}],
   shakespearean:['Sonetong Shakespearean',14,0,{pat:['ababcdcdefefgg'],rep:{},even:1,st:[4,4,4,2],say:'14 lines: 4, 4, 4 and 2, all the same length.'}],
   petrarchan:['Sonetong Petrarchan',14,0,{pat:['abbaabbacdecde','abbaabbacdcdcd'],rep:{},even:1,st:[4,4,3,3],say:'14 lines: 8 and 6, all the same length.'}],
   sestina:['Sestina',39,0,{ends:'abcdeffaebdccfdabeecbfadd'.slice(0,24)+'deacfb'+'bdfeca',st:[6,6,6,6,6,6,3],say:'39 lines. Six end words take turns.'}]};
@@ -408,7 +410,12 @@ function reused(s,t){const P=x=>x.a.p||(x.length===3&&x.a.n>=0&&x.every(l=>l.key
   return p&&q?['a','b'].filter(c=>p.includes(c)&&q.includes(c)&&level(s[p.indexOf(c)].keys,t[q.indexOf(c)].keys)>=0).map(c=>p.includes('b')||q.includes('b')?c==='a'?'first ':'second ':''):[]}
 // Whole-poem forms: compare each line with the line it answers to, then find the highest antas every pair holds.
 function whole(s,F){
-  const w=F[3],no=l=>s.indexOf(l)+1,bad=[],rest=F[1]-s.length;let n=-1,block=[],next='';
+  let w=F[3],shut=false;const N=s.length;
+  if(w.chain){ // the last stanza is a full tercet, one closing line, or a couplet on the middle rhyme before it
+    const p=Array.from({length:N+1},(_,i)=>String.fromCharCode(97+Math.floor(i/3)+(i%3===1))).join(''),c=p.slice(0,N-1)+p[N-2],
+      rhymes=N>4&&N%3===2&&level(s[N-4].keys,s[N-2].keys)>=0&&level(s[N-2].keys,s[N-1].keys)>=0;
+    shut=N>3&&N%3===1||rhymes;w={...w,pat:[rhymes?c:p]};F=[F[0],N+(shut?0:1),0,w]}
+  const no=l=>s.indexOf(l)+1,bad=[],rest=F[1]-s.length;let n=-1,block=[],next='';
   if(w.ends){
     s.forEach((l,i)=>{if(i>5&&i<36){const o=s['abcdef'.indexOf(w.ends[i])];if(bare(l.last)!==bare(o.last))bad.push(`Line ${i+1} should end with \u201c${esc(bare(o.last))}\u201d.`)}});
     if(s.length>=39){const e=new Set(s.slice(36,39).flatMap(l=>l.w.map(bare)));for(const o of s.slice(0,6))if(!e.has(bare(o.last)))bad.push(`The last three lines still need \u201c${esc(bare(o.last))}\u201d.`)}
@@ -422,6 +429,7 @@ function whole(s,F){
     for(const l of off(p,aim)){const i=no(l)-1;if(w.rep[i]===undefined)bad.push(`Line ${i+1} should rhyme with line ${p.indexOf(p[i])+1}${S.level>0?' at '+LV[S.level][0].toLowerCase():''}.`)}
     if(rest>0){const i=s.length,o=w.rep[i],q=p.indexOf(p[i]);next=`Line ${i+1} ${o!==undefined?`repeats line ${o+1}`:q<i?`rhymes with line ${q+1}`:'starts a new rhyme'}.`}
   }
+  if(w.chain){if(N%3===0)next+=' It can also be the last line.';s.sizes.slice(0,-1).forEach((x,i)=>{if(x!==3)bad.push(`Stanza ${i+1} has ${x} line${x>1?'s':''}, needs 3.`)})}
   if(w.even&&!sized())s.forEach((l,i)=>{if(l.n!==s[0].n)bad.push(`Line ${i+1} has ${l.n} syllables, but line 1 has ${s[0].n}.`)});
   if(rest<0)bad.unshift(`${s.length} lines here, the form has ${F[1]}.`);
   return{n,block,bad,next,rest};
@@ -490,7 +498,7 @@ function draw(){
   
   const st=[];let g=null;for(const l of L){if(!l.t.trim()){g=null;continue}if(!l.last)continue;if(!g)st.push(g=[]);g.push(l)}
   let no=0;for(const s of st)for(const l of s)l.no=++no;$('verse').innerHTML=meter(st.flat());
-  const W=F[3];if(W&&st.length){const all=st.flat();all.a=whole(all,F);all.breaks=new Set(st.map(s=>s[0]));st.splice(0,st.length,all)}
+  const W=F[3];if(W&&st.length){const all=st.flat();all.sizes=st.map(s=>s.length);all.a=whole(all,F);all.breaks=new Set(st.map(s=>s[0]));st.splice(0,st.length,all)}
   const quad=F[1]===4,lead=W?'':settle(st,quad);
   for(const s of st){s.a??=antas(s,!!F[2]);for(const l of s){const k=W?.ends?bare(l.last):l.keys[S.level<0?Math.max(s.a.n,0):S.level];if(!map.has(k))map.set(k,map.size);l.c=map.get(k)}}
   cur=Math.min(cur,L.length-1);const lens=new Map;if(F[4])for(const s of st)s.forEach((l,i)=>lens.set(l,F[4][i]));
@@ -502,7 +510,7 @@ function draw(){
   const here=F[4]?-1:(st.find(s=>s.some(l=>l.i===cur))||st.at(-1))?.a.n??-1;LV.forEach((_,i)=>$('lv'+i).classList.toggle('now',i===here));
   $('report').innerHTML=st.map((s,j)=>{
     if(W){const{bad,next,rest,n,block}=s.a,more=bad.length-5;
-      return`<div><strong>${F[0]}</strong>: ${s.map(l=>(s.breaks.has(l)&&l.no>1?' ':'')+letter(l.c)).join('')}${n>=0?`, <strong>${LV[n][0].toLowerCase()}</strong>`:''}${block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${s.length} of ${F[1]} lines. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}</div>`}
+      return`<div><strong>${F[0]}</strong>: ${s.map(l=>(s.breaks.has(l)&&l.no>1?' ':'')+letter(l.c)).join('')}${n>=0?`, <strong>${LV[n][0].toLowerCase()}</strong>`:''}${block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${W.chain?`${s.length} line${s.length>1?'s':''}`:`${s.length} of ${F[1]} lines`}. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}</div>`}
     let top=3;for(const l of s)top=Math.min(top,level(s[0].keys,l.keys));
     const bad=[];
     if(F[1]){
@@ -519,7 +527,9 @@ function draw(){
   side(L);save();
 }
 // definitions belong to the dictionary, so each word links to its entry there; entries are named by their marked syllables, as in ba•kâ
-const define=({f,b})=>'https://diksiyonaryo.ph/search/'+encodeURIComponent(nfd(f.toLowerCase()).replace(/[\u0300-\u0302]/g,'').normalize('NFC'))+'#'+encodeURIComponent(mark(split(f).replace(/·/g,'•'),b));
+// diksiyonaryo.ph comes first; a form that only KWF lists opens there
+let KWF=new Set;
+const define=({f,b})=>KWF.has(f)?'https://kwfdiksiyonaryo.ph/?query='+encodeURIComponent(f):'https://diksiyonaryo.ph/search/'+encodeURIComponent(nfd(f.toLowerCase()).replace(/[\u0300-\u0302]/g,'').normalize('NFC'))+'#'+encodeURIComponent(mark(split(f).replace(/·/g,'•'),b));
 function side(L){
   const l=L[cur],w=typed??l?.last??'',q=words(w).at(-1);
   if(typed===null)$('q').value=w;
@@ -665,7 +675,7 @@ $('forms').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.da
 let applied=null;const wiped=()=>{$('wipe').hidden=($('size').readOnly||!$('size').value)&&!$('pause').value};
 const seg=()=>{const F=FORMS[S.form];if(F[1])$('any').open=true;
   $('need').textContent=F[3]?F[3].say:S.form==='awit'?'Stanzas of 4 lines, 12 syllables each.':F[4]?`${F[1]} lines of ${F[4].join('/')} syllables.`:F[1]?`${F[1]} lines of ${F[2]} syllables.`:'';
-  $('forms').innerHTML=[['tanaga'],['dalit'],['diyona'],['awit'],['haiku'],['tanka'],['villanelle'],['shakespearean'],['petrarchan'],['sestina']].map(([k])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${k===S.form}">${FORMS[k][0]}</button>`).join('');
+  $('forms').innerHTML=[['tanaga'],['dalit'],['diyona'],['awit'],['haiku'],['tanka'],['terza'],['villanelle'],['shakespearean'],['petrarchan'],['sestina']].map(([k])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${k===S.form}">${FORMS[k][0]}</button>`).join('');
   const c=pauses(),n=sized();
   const now=`${S.sukat}|${S.sesura}`;if(applied!==now){applied=now;$('size').value=S.sukat||'';$('pause').value=S.sesura}
   // a form with its own sukat shows it, locked; the typed one comes back when the form is turned off
@@ -733,6 +743,7 @@ $('cut').oninput=cutLine;cutLine();
 // anyo
 const NOTE={tanaga:'Four lines of seven syllables, or <strong>pipituhin</strong>.',dalit:'Four lines of eight syllables, or <strong>wawaluhin</strong>.',diyona:'Three lines of seven syllables, all on one rhyme.',awit:'Stanzas of four lines, twelve syllables each.',
   haiku:'Three lines of five, seven and five syllables.',tanka:'Five lines of five, seven, five, seven and seven syllables.',
+  terza:'Stanzas of three lines, linked by rhyme. The middle line of each stanza gives the next one its first and third rhyme, and a single line can close the poem.',
   villanelle:'Nineteen lines on two rhymes. Lines 1 and 3 keep returning, marked 1 and 3 here, and close the poem together.',shakespearean:'Three stanzas of four, then a couplet, where the turn in thought usually comes.',petrarchan:'Eight lines, then six, with the turn between them. The last six can also go cdcdcd.',sestina:'Built on six repeating <strong>end words</strong>. The words that end the lines of the first stanza also end the lines of every other stanza, in a new order each time, and the last three lines use all six.'},MIX=[100,10,74,20,88,34,64];
 tabs('kinds',Object.keys(NOTE).map(k=>[k,FORMS[k][0]]),'tanaga',k=>{const[n,a,b,w,lens]=FORMS[k];let i=0,pic;
   if(b||lens)pic=`<div class="dots" role="img" aria-label="${a} lines of ${lens?lens.join(', '):b} syllables">${(lens||Array(a).fill(b)).map(x=>`<p>${'<s></s>'.repeat(x)}</p>`).join('')}</div><p class="cap">One square is one syllable.${a===4?' It can be isahan, sunuran, inipitan or salitan.':''}</p>`;
@@ -745,7 +756,8 @@ const route=()=>{$('pop').hidden=true;const id=location.hash.slice(1),part=['big
   find();if(part)$(id).scrollIntoView();else scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 fetch('multi.html').then(r=>r.ok?r.text():'').then(x=>{$('multitext').innerHTML=x});
-fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(load).catch(()=>{failed=true}).then(()=>{draw();find()});
+const json=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([json('words.json'),json('kwf.json').catch(()=>[])]).then(([w,k])=>{KWF=new Set(k);load(w)}).catch(()=>{failed=true}).then(()=>{draw();find()});
 window.claude?.hot?.snapshot?.(()=>S);
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
