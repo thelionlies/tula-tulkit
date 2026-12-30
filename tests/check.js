@@ -10,9 +10,9 @@ const server=http.createServer((q,s)=>{const f=q.url==='/words.json'?'words.json
   const report=async()=>(await p.innerText('#report')).replace(/\s+/g,' ');
   ok('empty page offers Paste',await p.innerText('#copy'),'Paste');
   for(const[i,n]of[[0,'tanaga'],[1,'dalit'],[2,'diyona'],[3,'awit']]){await p.click('#s'+i).catch(()=>{});ok(`example fits the ${n}`,await report(),new RegExp(`Fits the ${n}`));await p.click('#clear')}
-  const pair=async(a,c,want)=>{await p.fill('#w1',a);await p.fill('#w2',c);ok(`${a} / ${c}`,await p.innerText('#verdict'),want)};
+  const pair=async(a,c,want)=>{await p.fill('#text',a+'\n'+c);ok(`${a} / ${c}`,await report(),new RegExp('^Stanza 1: aa,.*? '+want))};
+  await pair('ánim','balíw','karaniwan');await pair('sagíp','panhík','tudlikan');await pair('bagà','sigà','pantigan');await pair('inalám','pahám','dalisay');await pair("kapre't",'kampánte','tudlikan');await pair('bayang','lában','dalisay');await p.click('#clear');
   await p.click('nav a[href="#info"]');
-  await pair('ánim','balíw',/^Karaniwan/);await pair('sagíp','panhík',/^Tudlikan/);await pair('bagà','sigà',/^Pantigan/);await pair('inalám','pahám',/^Dalisay/);await pair("kapre't",'kampánte',/^Tudlikan/);await pair('bayang','lában',/^Dalisay/);
   await p.click('h1 a');ok('four tabs',(await p.innerText('nav')).trim().split(/\s+/).join(),'Tulkit,Hanap-Tugma,Info,About');ok('logo opens the Tulkit',await p.evaluate(()=>location.hash),'#tulkit');
   const def=async(w,want)=>{await p.fill('#q',w);ok(`default reading of ${w}`,(await p.innerText('#reads [aria-pressed=true]')).split('\n')[0],want)};
   await def('hindi','hindî');await def('ikaw','ikáw');await def('bata','batà');await def('inasal','inasál');

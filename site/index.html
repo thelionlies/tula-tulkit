@@ -84,8 +84,7 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 .info h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}.info h3{font:500 23px/1.3 var(--serif);color:var(--ink);margin:38px 0 8px}
 .info p,.info li,.info dd{font:18px/1.6 var(--serif);max-width:66ch}.info p+p{margin-top:12px}.info .cap+h2{margin-top:14px}.info a{color:var(--acc);text-underline-offset:3px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}.info dl{display:grid;grid-template-columns:max-content minmax(0,1fr)}.info dt{font:600 15px/1.9 var(--sans);color:var(--acc)}.info dd{margin:0;max-width:none}.info dl{gap:12px 24px;margin:20px 0}.info .more{margin-top:24px}@media(max-width:520px){.info dl{grid-template-columns:minmax(0,1fr);gap:0}.info dd+dt{margin-top:12px}}
-.pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}.pair input{font:21px/1.3 var(--serif);width:min(220px,100%);flex:1 1 140px;max-width:260px}
-#verdict{min-height:29px}
+
 .sq{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.sq span{font:17px/1 var(--serif);padding:9px 10px;background:var(--side)}.sq span.w{margin-left:10px}.sq span.w:first-child{margin-left:0}
 .sq strong{font:500 22px/36px var(--serif);margin-left:14px}.sq span.w{margin-left:8px}
 .wide{width:100%;max-width:560px;font:21px/1.3 var(--serif);margin-top:14px}
@@ -102,9 +101,9 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 .duo ul{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0}.duo li{font-size:17px;max-width:none;border-top:1px solid var(--line);padding:7px 0;display:flex;flex-wrap:wrap;gap:0 12px}.duo li strong{font:500 14px/27px var(--sans)}.duo li em{margin-left:auto;font:500 14px/27px var(--sans);color:var(--acc)}.duo .no em{color:var(--bad)}
 .cut{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0}.cut strong{font:600 15px var(--sans);width:54px}.cut span{display:flex;flex-wrap:wrap;gap:6px}.cut b{font:400 19px var(--serif);background:var(--side);padding:7px 11px}.cut em{font:14px var(--sans);color:var(--soft)}
 .both{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:14px}blockquote{margin:0;font:20px/1.6 var(--serif)}blockquote cite{display:block;font:14px/2.2 var(--sans);color:var(--soft)}
-#kind{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:14px}.info .end{margin:44px 0 0!important}.info .cap{font:14px/1.5 var(--sans);color:var(--soft);margin:12px 0 18px}.info .seg{margin-top:16px}
+#kind{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:14px}.info .cap{font:14px/1.5 var(--sans);color:var(--soft);margin:12px 0 18px}.info .seg{margin-top:16px}
 .dots{display:grid;gap:4px;margin-top:12px}.dots p{display:flex;gap:4px;margin:0}
-.info strong{font-weight:500}.info p strong{font-weight:600}.info .dots p{margin:0}#verdict{margin-bottom:12px}
+.info strong{font-weight:500}.info p strong{font-weight:600}.info .dots p{margin:0}
 .pat{display:flex;gap:9px;margin-top:14px}.pat div{display:grid;gap:3px;align-content:start}.pat span{width:34px;height:30px;display:grid;grid-auto-flow:column;place-content:center;font:500 15px/1 var(--sans);border:1px solid var(--line)}.pat sup{font-size:11px;line-height:1}
 .dots s{width:18px;height:18px;background:var(--navy)}
 #find{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px 40px;padding-block:20px}#find h2{grid-column:1/-1;font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0}#find .q{font-size:24px}#find .hits h3:first-child{margin-top:0}#find .hits>.note{margin-top:0}
@@ -157,6 +156,7 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 </div>
 <div class="jump" data-view="info" hidden><a href="#bigkas">Bigkas</a><a href="#tugma">Tugma</a><a href="#sukat">Sukat</a><a href="#anyo">Anyo</a></div>
 <article class="info" id="bigkas" data-view="info" hidden>
+<p class="cap">This explainer draws on Virgilio Almario's Taludtod at Talinghaga, which builds on Jose Rizal's Tagalische Verskunst. This section is written with AI from Láyon's personal notes.</p>
 <div class="step"><div>
 <h2>Bigkas</h2>
 <p>Traditional Filipino poetry is built on sound, so it helps to begin with <strong>bigkas</strong>, or the way a word is pronounced. Bigkas has two aspects. The first is <strong>diin</strong>, or stress, which falls on either the last syllable (ultima) or the second to last (penultima). The second is <strong>impit</strong>, or the glottal stop, which is a catch in the throat after a final vowel.</p>
@@ -205,13 +205,6 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 <div class="duo" id="duo" aria-live="polite"></div>
 </div></div>
 <div class="step"><div>
-<h3>Comparing two words</h3>
-<p>The same steps apply to any pair of words.</p>
-</div><div>
-<div class="pair"><input id="w1" value="báso" aria-label="First word" autocomplete="off" autocapitalize="none" spellcheck="false"><span>and</span><input id="w2" value="píso" aria-label="Second word" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
-<p id="verdict" aria-live="polite"></p>
-</div></div>
-<div class="step"><div>
 <h3>Padron ng tugma</h3>
 <p>So far, the examples have been pairs of words. In a poem, these pairs are spread across a stanza, and the arrangement they form is called the <strong>padron</strong>. A stanza of four lines has four common patterns.</p>
 </div><div>
@@ -257,7 +250,6 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 <div class="seg" id="kinds" role="group" aria-label="Anyo"></div>
 <div id="kind" aria-live="polite"></div>
 </div></div>
-<p class="cap end">This explainer draws on Virgilio Almario's Taludtod at Talinghaga, which builds on Jose Rizal's Tagalische Verskunst. This section is written with AI from Láyon's personal notes.</p>
 </article>
 
 <article class="info" data-view="about" hidden>
@@ -654,11 +646,6 @@ const STEP=[["á' n =i ~m","b a l =í' ~w",[['Tugma','both end in i and a mahina
   ["i n =a l =á' =m","p =a h =á' =m",[['Tugma','both end in a and a mahina consonant',1],['Bigkas','both mabilis',1],['Last consonant and vowel','both am',1],['Second-to-last vowel','both a',1]]]];
 const segs=s=>s.split(' ').map(c=>`<span class="${c[0]==='='?'same':c[0]==='~'?'kind':''}${c.endsWith("'")?' st':''}">${c.replace(/[=~']/g,'')}</span>`).join('');
 tabs('steps',LV.map((l,i)=>[String(i),l[0]]),'0',k=>{const[a,b,c]=STEP[k];$('duo').innerHTML=`<div>${segs(a)}</div><div>${segs(b)}</div><ul>${c.map(([n,t,ok])=>`<li class="${ok?'yes':'no'}"><strong>${n}</strong> ${t}<em>${ok?'match':'no match'}</em></li>`).join('')}</ul>${k==='3'?'<p>Dalisay is the highest level. One-syllable words do not reach it.</p>':''}<p class="key"><span class="same">a</span> same sound <span class="kind">m</span> same kind of sound <span class="st">á</span> stressed</p>`});
-function test(){
-  const w=['w1','w2'].map(i=>words($(i).value).at(-1)),R=w.map(x=>x&&reading(x)),n=R[0]&&R[1]?level(...R.map(x=>keys(x.k,x.b))):-1;
-  const off=R.map((x,i)=>x&&!x.sure?w[i]:'').filter(Boolean);
-  $('verdict').textContent=!R[0]||!R[1]?'Two words are needed.':(n<0?'No rhyme.':`${LV[n][0]}.`)+(off.length?` Read here as malumay: ${off.join(', ')}. A tuldik can show a different bigkas.`:'')}
-$('w1').oninput=$('w2').oninput=test;
 const PUT={a:['báyan','lában','kánan','tahánan'],b:['pusò','punò']},WIDE=[62,48,56,40];
 tabs('ways',Object.entries(SCHEMES).map(([p,n])=>[p,`${n[0].toUpperCase()+n.slice(1)} (${p})`]),'aaaa',p=>{const n={a:0,b:0};$('stz').innerHTML=`<div>${[...p].map((c,i)=>`<p class="${c}"><s style="width:${WIDE[i]}%"></s><b>${PUT[c][n[c]++]}</b><i>${c}</i></p>`).join('')}</div>`});
 // sukat
@@ -687,9 +674,9 @@ tabs('kinds',Object.keys(NOTE).map(k=>[k,FORMS[k][0]]),'tanaga',k=>{const[n,a,b,
 const route=()=>{const id=location.hash.slice(1),part=['bigkas','tugma','sukat','anyo'].includes(id),v=part?'info':['hanap-tugma','info','about'].includes(id)?id:'tulkit';
   for(const x of document.querySelectorAll('[data-view]'))x.hidden=x.dataset.view!==v;
   for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  if(v==='info')test();find();if(part)$(id).scrollIntoView();else scrollTo(0,0)};
+  find();if(part)$(id).scrollIntoView();else scrollTo(0,0)};
 addEventListener('hashchange',route);route();
-fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(load).catch(()=>{failed=true}).then(()=>{draw();find();test()});
+fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(load).catch(()=>{failed=true}).then(()=>{draw();find()});
 window.claude?.hot?.snapshot?.(()=>S);
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
