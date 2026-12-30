@@ -18,7 +18,7 @@ const server=http.createServer((q,s)=>{const f=q.url==='/words.json'?'words.json
   await def('hindi','hindî');await def('ikaw','ikáw');await def('bata','batà');await def('inasal','inasál');
   await p.fill('#q','nagpapakatatagong');ok('long words stay on one line',String(await p.$$eval('#reads button',a=>a.every(b=>{const r=document.createRange();r.selectNodeContents(b.firstChild);return r.getClientRects().length===1}))),'true');
   await p.fill('#text','quota\nquarantine\nQuezon\nParañaque\nQuiapo\nquickie');ok('qu and its vowel are one syllable',(await p.$$eval('#mirror i',a=>a.map(x=>x.textContent))).join(),'2,4,2,4,3,2');
-  await p.fill('#q','pusò');ok('a rhyme links to its definition',await p.getAttribute('#hits .hit a','href'),/^https:\/\/diksiyonaryo\.ph\/search\/[a-z-]+$/);
+  await p.fill('#q','pusò');ok('a rhyme links to its definition',await p.getAttribute('#hits .words a','href'),/^https:\/\/diksiyonaryo\.ph\/search\/[a-z-]+$/);
   await p.context().grantPermissions(['clipboard-read','clipboard-write']);await p.fill('#title','Pusò & <Diwa>');await p.fill('#text','Una\nIkalawa\n\nIkatlo');await p.click('#copy');await p.waitForSelector('#msg:not([hidden])');
   const clip=await p.evaluate(async()=>{const[i]=await navigator.clipboard.read(),get=async t=>(await i.getType(t)).text();return{html:await get('text/html'),text:(await get('text/plain')).replace(/\r/g,'')}});
   ok('the copied title is bold',clip.html,/<b[^>]*>Pusò &amp; &lt;Diwa&gt;<\/b><br><br>Una<br>Ikalawa<br><br>Ikatlo/);ok('plain text is copied too',clip.text,'Pusò & <Diwa>\n\nUna\nIkalawa\n\nIkatlo');
@@ -52,7 +52,8 @@ ok('the awit example is 6/6',await verse(),/6\/6 falls between words in every li
   // the first click must land while the poem still has the cursor
   await p.fill('#text','ang bata');await p.click('#reads [data-b=mabilis]');ok('first click picks a bigkas',await p.getAttribute('#reads [data-b=mabilis]','aria-pressed'),'true');
   await p.fill('#text','ang unibersong');await p.click('#whole [data-cut="0"]');ok('first click picks a reading',await p.getAttribute('#whole [data-cut="0"]','aria-pressed'),'true');
-  await p.fill('#text','ang bata ');await p.click('#hits .words button');ok('first click adds a rhyme',await p.inputValue('#text'),/^ang bata \S+/);
+  await p.fill('#text','ang bata');const[dict]=await Promise.all([p.context().waitForEvent('page'),p.click('#hits .words a')]);ok('a rhyme opens the dictionary',dict.url()||'',/^(about:blank|https:\/\/diksiyonaryo\.ph)/);await dict.close();ok('and leaves the poem alone',await p.inputValue('#text'),'ang bata');
+  const many=await p.locator('#hits .words a').count();await p.click('#hits .more');ok('Show more works',String(await p.locator('#hits .words a').count()>many),'true');
   const link=async s=>new URL(await p.getAttribute(s,'href')).searchParams.get('entry.1');
   await p.fill('#text','ang selfie');await p.click('#mirror i');ok('no suggestion before a correction',String(await p.isVisible('#send')),'false');
   await p.click('#rows [data-k=selfie][data-d="-1"]');ok('a corrected count fills in the form',String(await p.isVisible('#send'))+' '+await link('#send'),'true selfie: counted as 3, should be 2');
