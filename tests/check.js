@@ -18,6 +18,27 @@ const server=http.createServer((q,s)=>{const f=q.url==='/words.json'?'words.json
   await def('hindi','hindî');await def('ikaw','ikáw');await def('bata','batà');
   await p.fill('#q','nagpapakatatagong');ok('long words stay on one line',String(await p.$$eval('#reads button',a=>a.every(b=>{const r=document.createRange();r.selectNodeContents(b.firstChild);return r.getClientRects().length===1}))),'true');
   await p.fill('#text','quota\nquarantine\nQuezon\nParañaque\nQuiapo\nquickie');ok('qu and its vowel are one syllable',(await p.$$eval('#mirror i',a=>a.map(x=>x.textContent))).join(),'2,4,2,4,3,2');
+  await p.fill('#q','pusò');ok('a rhyme links to its definition',await p.getAttribute('#hits .hit a','href'),/^https:\/\/diksiyonaryo\.ph\/search\/[a-z-]+$/);
+  await p.context().grantPermissions(['clipboard-read','clipboard-write']);await p.fill('#title','Pusò & <Diwa>');await p.fill('#text','Una\nIkalawa\n\nIkatlo');await p.click('#copy');await p.waitForSelector('#msg:not([hidden])');
+  const clip=await p.evaluate(async()=>{const[i]=await navigator.clipboard.read(),get=async t=>(await i.getType(t)).text();return{html:await get('text/html'),text:(await get('text/plain')).replace(/\r/g,'')}});
+  ok('the copied title is bold',clip.html,/<b[^>]*>Pusò &amp; &lt;Diwa&gt;<\/b><br><br>Una<br>Ikalawa<br><br>Ikatlo/);ok('plain text is copied too',clip.text,'Pusò & <Diwa>\n\nUna\nIkalawa\n\nIkatlo');
+  // sukat and sesura, typed in, with and without an anyo
+  await p.click('#clear');await p.fill('#text','Doon po sa amin, bayan ng San Roque\nMay apat na pulubi');await p.fill('#size','12');await p.click('#apply');
+  ok('sukat is checked on its own',await report(),/Line 2 has 7 syllables, needs 12/);
+  await p.fill('#text','Doon po sa amin, bayan ng San Roque');await p.fill('#pause','6/6');await p.click('#apply');ok('a good sesura passes',await report(),/Every line has 12 syllables, 6\/6/);
+  await p.fill('#pause','4/4/4');await p.click('#apply');ok('a sesura only has to fall between words',await report(),/Every line has 12 syllables, 4\/4\/4/);
+  await p.fill('#pause','5 - 7');await p.click('#apply');ok('a sesura inside a word is named',await report(),/Line 1: the sesura \(5\/7\) divides a word/);
+  await p.fill('#pause','6/4');await p.click('#apply');ok('a sesura must add up',await p.innerText('#sum2'),'6/4 adds up to 10, not 12.');
+  await p.fill('#pause','6/a');await p.click('#apply');ok('invalid characters are named',await p.innerText('#sum2'),/^Invalid characters/);
+  await p.fill('#size','');await p.fill('#pause','6/6');await p.click('#apply');ok('the message clears',await p.textContent('#sum2'),'');ok('a sesura alone sets the sukat',await report(),/Every line has 12 syllables, 6\/6/);
+  await p.fill('#pause','4/8');ok('nothing changes before Apply',await report(),/12 syllables, 6\/6/);await p.press('#pause','Enter');ok('Enter applies too',await report(),/4\/8/);
+  await p.click('#wipe');ok('Delete turns the checks off',(await p.inputValue('#pause'))+/syllables/.test(await report())+await p.isVisible('#wipe'),'falsefalse');
+  await p.fill('#size','1x');await p.click('#apply');ok('a sukat must be a number',await p.innerText('#sum2'),/^Invalid characters/);
+  await p.click('#clear');ok('a new poem turns the checks off',await p.inputValue('#size')+await p.inputValue('#pause'),'');
+  await p.click('#s3');await p.fill('#pause','6/6');await p.click('#apply');ok('the awit example is 6/6',await report(),/Fits the awit, 6\/6/);ok('the awit keeps its own sukat',String(await p.isVisible('#size')),'false');await p.click('#clear');
+  await p.fill('#text','aswang');if(!await p.isVisible('#f-shakespearean'))await p.click('#an');for(const[f,n]of[['shakespearean','Sonetong Shakespearean'],['petrarchan','Sonetong Petrarchan']]){await p.click('#f-'+f);ok(`${n} has its own button`,await p.innerText('#forms [aria-pressed=true]')+' | '+await p.innerText('#an'),`${n} | Checking: ${n}`)}await p.click('#clear');
+  await p.hover('#lv3');ok('hovering an antas defines it',await p.innerText('#tip'),/^Pantigan, plus/);await p.fill('#text','aswang');if(!await p.isVisible('#f-dalit'))await p.click('#an');
+  await p.hover('#f-dalit');ok('hovering an anyo defines it',await p.innerText('#tip'),/^Four lines of eight syllables/);await p.hover('#title');ok('the definition goes away',String(await p.isVisible('#tip')),'false');
   // the first click must land while the poem still has the cursor
   await p.fill('#text','ang bata');await p.click('#reads [data-b=mabilis]');ok('first click picks a bigkas',await p.getAttribute('#reads [data-b=mabilis]','aria-pressed'),'true');
   await p.fill('#text','ang unibersong');await p.click('#whole [data-cut="0"]');ok('first click picks a reading',await p.getAttribute('#whole [data-cut="0"]','aria-pressed'),'true');
