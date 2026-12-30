@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use Tula Tulkit, please cite it as below.
+type: software
+title: Tula Tulkit
+abstract: A web tool for writing traditional Filipino poems. It counts syllables, checks rhyme and form, and suggests words that rhyme.
+authors:
+  - family-names: De Leon
+    given-names: Ivan Yuri
+date-released: "2026-12-30"
+url: https://thelionlies.github.io/tula-tulkit/
+repository-code: https://github.com/thelionlies/tula-tulkit

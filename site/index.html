@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Tula Tulkit</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Tula Tulkit, a Filipino poem writing page. You type or paste a poem with its title, copy it out again, and it counts syllables per line, letters the rhyme scheme and finds its level as you write (karaniwan, tudlikan, pantigan, dalisay), checks tanaga, dalit, diyona, awit, villanelle, sonnets and sestina, lets you tap a line's last word to choose its tuldik, and suggests rhymes from a list of about 46,000 words. An info tab is a hands-on explainer of stress, rhyme, meter and forms, and another introduces the developer. Navy header, warm paper, white writing sheet. Also: rhyme finder, meter checker, poetry editor.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
@@ -71,11 +73,11 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 #q{width:100%;font:20px/1.3 var(--serif);margin-bottom:10px}
 #whole:not(:empty){display:grid;gap:6px}#whole .lab,#reads .lab{margin:0}#reads{display:flex;flex-wrap:wrap}#reads .lab{flex:0 0 100%;margin-top:4px}#reads button{flex:1 1 calc(50% - 3px);min-width:min-content;max-width:100%;overflow-wrap:break-word}#whole:not(:empty)+#reads .lab{margin-top:14px}
 #whole button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:18px/1.2 var(--serif);padding:7px 10px}#whole small{flex:none;font:13px/1.4 var(--sans)}#whole span{overflow-wrap:anywhere}
-#any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
+#any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}.cite{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;max-width:880px;margin:12px 0;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}.cite pre{margin:0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cite button{flex:none}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
 .words{display:flex;flex-wrap:wrap;gap:6px}.words button{font:18px/1.2 var(--serif);padding:4px 11px}.hit{display:flex;max-width:100%}.hit button{border-radius:4px 0 0 4px;overflow-wrap:anywhere}.hit a{display:grid;place-items:center;flex:none;width:32px;border:1px solid var(--line);border-left:0;border-radius:0 4px 4px 0;background:var(--sheet);color:var(--soft);font-size:14px;text-decoration:none}.hit a:hover{color:var(--ink);border-color:var(--acc)}.words .more{font:500 14px var(--sans);color:var(--acc);background:none}
 @media(max-width:700px){#kit{grid-template-columns:minmax(0,1fr)}#page{min-height:62vh}.two{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 16px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror{font-size:18px;padding-right:74px}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -16px}#mirror b{right:-66px}}
-.info{padding-block:20px}.info[data-view=about]{max-width:880px}
+.info{padding-block:20px}.info[data-view=about] p{max-width:none}
 .step{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.step+.step{margin-top:52px}.info .step h2,.info .step h3{margin-top:0}.info .step>div+div>:first-child{margin-top:4px}#paso{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.info[data-view=info] p{max-width:none}.info #line,.info #cut{max-width:none}.info+.info[data-view=info]{border-top:1px solid var(--line);margin-top:36px;padding-top:44px}
 .jump{display:flex;flex-wrap:wrap;gap:0 24px;padding-top:8px}.jump span{margin-left:auto;color:var(--soft);line-height:44px}.jump a{color:var(--acc);font-weight:500;line-height:44px;text-underline-offset:4px}
 .info h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}.info h3{font:500 23px/1.3 var(--serif);color:var(--ink);margin:38px 0 8px}
@@ -98,7 +100,6 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 20px;margin:12px 0 18px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:16px 20px}.cols>p{grid-column:1/-1;color:var(--soft)}.cols strong{display:block;font:600 15px/2 var(--sans);color:var(--acc)}.cols span{display:block;font:19px/1.55 var(--serif)}
 .duo ul{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0}.duo li{font-size:17px;max-width:none;border-top:1px solid var(--line);padding:7px 0;display:flex;flex-wrap:wrap;gap:0 12px}.duo li strong{font:500 14px/27px var(--sans)}.duo li em{margin-left:auto;font:500 14px/27px var(--sans);color:var(--acc)}.duo .no em{color:var(--bad)}
 .cut{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0}.cut strong{font:600 15px var(--sans);width:54px}.cut span{display:flex;flex-wrap:wrap;gap:6px}.cut b{font:400 19px var(--serif);background:var(--side);padding:7px 11px}.cut em{font:14px var(--sans);color:var(--soft)}
-.poems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:30px 40px;margin-top:20px}.poems h4{font:500 21px/1.4 var(--serif);margin:0 0 4px}.series{font:500 32px/1.2 var(--serif);letter-spacing:-.01em;margin:30px 0 0}
 .both{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:14px}blockquote{margin:0;font:20px/1.6 var(--serif)}blockquote cite{display:block;font:14px/2.2 var(--sans);color:var(--soft)}
 #kind{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:14px}.info .cap{font:14px/1.5 var(--sans);color:var(--soft);margin:12px 0 18px}.info .seg{margin-top:16px}
 .dots{display:grid;gap:4px;margin-top:12px}.dots p{display:flex;gap:4px;margin:0}
@@ -145,7 +146,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 
 <div class="jump" data-view="info" hidden><a href="#bigkas">Bigkas</a><a href="#tugma">Tugma</a><a href="#sukat">Sukat</a><a href="#anyo">Anyo</a></div>
 <article class="info" id="bigkas" data-view="info" hidden>
-<p class="cap">This explainer draws on Virgilio Almario's Taludtod at Talinghaga, which builds on Jose Rizal's Tagalische Verskunst, and on a lecture by Michael Coroza at the Palihang LIRA. It was written with AI from Láyon's personal notes.</p>
+<p class="cap">This explainer draws on Virgilio Almario's Taludtod at Talinghaga, which builds on Jose Rizal's Tagalische Verskunst, and on a lecture by Michael Coroza at the Palihang LIRA. This section is written with AI from Láyon's personal notes.</p>
 <div class="step"><div>
 <h2>Bigkas</h2>
 <p>Traditional Filipino poetry is built on sound, so it helps to begin with <strong>bigkas</strong>, or the way a word is pronounced. Bigkas has two aspects. The first is <strong>diin</strong>, or stress, which falls on either the last syllable (ultima) or the second to last (penultima). The second is <strong>impit</strong>, or the glottal stop, which is a catch in the throat after a final vowel.</p>
@@ -255,8 +256,30 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <p><a href="https://thelionlies.github.io/layon/">Website</a></p>
 <h3>Sample poems</h3>
 <p>The sample poems used here are from Láyon's series, 21st Century Maligno, which was first published in <em>Metro Meka Mega</em>, Bente-Bente Zine (2024). He chose his own poems because he is narcissistic.</p>
-<h4 class="series">21st Century Maligno</h4>
-<div class="poems" id="poems"></div>
+<h3>How to cite</h3>
+<p>To cite the Tulkit as a tool:</p>
+<div class="cite"><pre>@misc{deleon2026tulatulkit,
+  author = {De Leon, Ivan Yuri},
+  title = {Tula Tulkit},
+  year = {2026},
+  howpublished = {\url{https://thelionlies.github.io/tula-tulkit/}},
+  note = {Web application}
+}</pre><button aria-label="Copy the Tulkit citation">Copy</button></div>
+<p>For specific information about Filipino poetry, please consult and cite Virgilio Almario or Jose Rizal instead:</p>
+<div class="cite"><pre>@book{almario2017taludtod,
+  author = {Almario, Virgilio S.},
+  title = {Taludtod at Talinghaga: Mga Sangkap ng Katutubong Pagtula},
+  publisher = {Komisyon sa Wikang Filipino},
+  address = {Manila},
+  year = {2017}
+}</pre><button aria-label="Copy the Almario citation">Copy</button></div>
+<div class="cite"><pre>@article{rizal1887tagalische,
+  author = {Rizal, Jos{\'e}},
+  title = {Tagalische Verskunst},
+  journal = {Verhandlungen der Berliner Gesellschaft f{\"u}r Anthropologie, Ethnologie und Urgeschichte},
+  year = {1887},
+  pages = {293--295}
+}</pre><button aria-label="Copy the Rizal citation">Copy</button></div>
 </article>
 </main>
 <div id="tip" role="tooltip" hidden></div>
@@ -330,7 +353,8 @@ const FORMS={malaya:[''],tanaga:['Tanaga',4,7],dalit:['Dalit',4,8],diyona:['Diyo
   petrarchan:['Sonetong Petrarchan',14,0,{pat:['abbaabbacdecde','abbaabbacdcdcd'],rep:{},even:1,st:[4,4,3,3],say:'14 lines: 8 and 6, all the same length.'}],
   sestina:['Sestina',39,0,{ends:'abcdeffaebdccfdabeecbfadd'.slice(0,24)+'deacfb'+'bdfeca',st:[6,6,6,6,6,6,3],say:'39 lines. Six end words take turns.'}]};
 const level=(a,b)=>{let n=-1;for(let i=0;i<4&&a[i]===b[i];i++)n=i;return n};
-const letter=n=>String.fromCharCode(97+n%26)+(n>25?Math.floor(n/26):'');
+// small letters are rhymes; the sestina repeats whole words, so its letters are capitals
+const letter=n=>{const c=String.fromCharCode(97+n%26);return(FORMS[S.form][3]?.ends?c.toUpperCase():c)+(n>25?Math.floor(n/26):'')};
 function mark(raw,b){if(say(bare(raw))!==bare(raw))return raw;
   const k=nfd(raw).replace(/[\u0300-\u0302]/g,''),p=[...k].map((c,i)=>V.includes(c.toLowerCase())?i:-1).filter(i=>i>=0);if(!p.length)return k;
   const i=b==='malumay'&&p.length>1?p.at(-2):p.at(-1),m={malumay:'\u0301',mabilis:'\u0301',malumi:'\u0300',maragsa:'\u0302'}[b];return(k.slice(0,i+1)+m+k.slice(i+1)).normalize('NFC')}
@@ -529,10 +553,15 @@ SAMPLE.forEach(([t,f,n],i)=>$('s'+i).onclick=()=>{const u=S.text.trim()||S.title
 $('clear').onclick=()=>{if(!S.text&&!S.title)return T.focus();const u=keep();S.form='malaya';S.sukat=0;S.sesura='';applied=null;seg();put('',true);title('');tell('Started a new poem.',u);$('title').focus()};
 // copied twice: with a bold title for apps that keep formatting, and as plain text for the rest
 const rich=()=>[S.title.trim()&&`<b>${esc(S.title.trim())}</b>`,esc(S.text.trimEnd()).replace(/\n/g,'<br>')].filter(Boolean).join('<br><br>');
+async function clip(t,html){let ok=true;
+  try{const as=(x,type)=>new Blob([x],{type});try{await navigator.clipboard.write([new ClipboardItem({'text/html':as(html,'text/html'),'text/plain':as(t,'text/plain')})])}catch{await navigator.clipboard.writeText(t)}}
+  catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
+  return ok}
+for(const b of document.querySelectorAll('.cite button'))b.onclick=async()=>{const t=b.previousElementSibling.textContent;tell(await clip(t,`<pre>${esc(t)}</pre>`)?'Citation copied.':'Copying was blocked. Select the citation and copy it by hand.')};
 $('copy').onclick=async()=>{const t=[S.title.trim(),S.text.trimEnd()].filter(Boolean).join('\n\n');
   if(!t){let c='';try{c=await navigator.clipboard.readText()}catch{}
     if(c.trim())return fill(c);T.focus();return tell(matchMedia('(pointer:coarse)').matches?'Press and hold on the page, then tap Paste.':'Press Ctrl+V or ⌘V to paste here.')}
-  let ok=true;try{const as=(x,type)=>new Blob([x],{type});try{await navigator.clipboard.write([new ClipboardItem({'text/html':as(rich(),'text/html'),'text/plain':as(t,'text/plain')})])}catch{await navigator.clipboard.writeText(t)}}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
+  const ok=await clip(t,rich());
   tell(ok?S.title.trim()?'Copied with the title.':'Copied.':'Copying was blocked. Select the poem and copy it by hand.')};
 // a pasted poem whose first line stands alone above a blank line brings its own title
 const clean=t=>t.replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').trim(),headed=t=>t.match(/^([^\n]+)\n[^\S\n]*\n\s*([\s\S]+)$/);
@@ -619,12 +648,11 @@ const cutLine=()=>{const t=$('cut').value,ws=t.trim().split(/\s+/).filter(Boolea
     return`<div class="cut"><strong>${c.join('/')}</strong>${ok?`<span>${parts.map(p=>`<b>${esc(p.join(' '))}</b>`).join('')}</span>`:''}<em>${why||'Valid.'}</em></div>`}).join('')};
 $('cut').oninput=cutLine;cutLine();
 // anyo
-$('poems').innerHTML=Object.entries(POEM).map(([f,[n,t]])=>`<blockquote><h4>${n}</h4>${t.replace(/\n/g,'<br>')}<cite>${FORMS[f][0]}</cite></blockquote>`).join('');
 const NOTE={tanaga:'Four lines of seven syllables, or <strong>pipituhin</strong>.',dalit:'Four lines of eight syllables, or <strong>wawaluhin</strong>.',diyona:'Three lines of seven syllables, all on one rhyme.',awit:'Stanzas of four lines, twelve syllables each.',
-  villanelle:'Nineteen lines on two rhymes. Lines 1 and 3 keep returning, marked 1 and 3 here, and close the poem together.',shakespearean:'Three stanzas of four, then a couplet, where the turn in thought usually comes.',petrarchan:'Eight lines, then six, with the turn between them. The last six can also go cdcdcd.',sestina:'No rhyme. The six words that end the first stanza end every other stanza in a new order, and the last three lines use all six.'},MIX=[100,10,74,20,88,34,64];
+  villanelle:'Nineteen lines on two rhymes. Lines 1 and 3 keep returning, marked 1 and 3 here, and close the poem together.',shakespearean:'Three stanzas of four, then a couplet, where the turn in thought usually comes.',petrarchan:'Eight lines, then six, with the turn between them. The last six can also go cdcdcd.',sestina:'Built on six repeating <strong>end words</strong>. The words that end the lines of the first stanza also end the lines of every other stanza, in a new order each time, and the last three lines use all six.'},MIX=[100,10,74,20,88,34,64];
 tabs('kinds',Object.keys(NOTE).map(k=>[k,FORMS[k][0]]),'tanaga',k=>{const[n,a,b,w]=FORMS[k];let i=0,pic;
   if(b)pic=`<div class="dots" role="img" aria-label="${a} lines of ${b} syllables">${`<p>${'<s></s>'.repeat(b)}</p>`.repeat(a)}</div><p class="cap">One square is one syllable.${a===4?' It can be isahan, sunuran, inipitan or salitan.':''}</p>`;
-  else{const p=w.ends||w.pat[0];pic=`<div class="pat" role="img" aria-label="${n} pattern">${w.st.map((c,s)=>`<div>${Array.from({length:c},()=>{const x=i++,end=w.ends&&s===6,t=end?['be','dc','fa'][x-36]:p[x],o=w.rep&&(w.rep[x]??(x in{0:1,2:1}&&k==='villanelle'?x:undefined)),m=end?10:MIX['abcdefg'.indexOf(t)];return`<span style="background:color-mix(in srgb,var(--navy) ${m}%,var(--sheet));color:${m>50?'#f6f4ee':'var(--ink)'}">${t}${o!==undefined?`<sup>${o+1}</sup>`:''}</span>`}).join('')}</div>`).join('')}</div><p class="cap">Each column is a stanza, read downward. ${w.ends?'The same letter is the same end word.':'Lines with the same letter rhyme.'}</p>`}
+  else{const p=w.ends||w.pat[0];pic=`<div class="pat" role="img" aria-label="${n} pattern">${w.st.map((c,s)=>`<div>${Array.from({length:c},()=>{const x=i++,end=w.ends&&s===6,t=end?['be','dc','fa'][x-36]:p[x],o=w.rep&&(w.rep[x]??(x in{0:1,2:1}&&k==='villanelle'?x:undefined)),m=end?10:MIX['abcdefg'.indexOf(t)];return`<span style="background:color-mix(in srgb,var(--navy) ${m}%,var(--sheet));color:${m>50?'#f6f4ee':'var(--ink)'}">${w.ends?t.toUpperCase():t}${o!==undefined?`<sup>${o+1}</sup>`:''}</span>`}).join('')}</div>`).join('')}</div><p class="cap">Each column is a stanza, read downward. ${w.ends?'Each capital letter is an end word.':'Lines with the same letter rhyme.'}</p>`}
   const v=POEM[k];$('kind').innerHTML=`<p>${NOTE[k]}</p><div class="both">${v?`<blockquote>${v[1].replace(/\n/g,'<br>')}<cite>${v[0]}, from 21st Century Maligno by Láyon</cite></blockquote>`:''}<div>${pic}</div></div>`});
 const route=()=>{const id=location.hash.slice(1),part=['bigkas','tugma','sukat','anyo'].includes(id),v=part?'info':['info','about'].includes(id)?id:'tulkit';
   for(const x of document.querySelectorAll('[data-view]'))x.hidden=x.dataset.view!==v;

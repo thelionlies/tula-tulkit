@@ -13,7 +13,7 @@ const server=http.createServer((q,s)=>{const f=q.url==='/words.json'?'words.json
   const pair=async(a,c,want)=>{await p.fill('#w1',a);await p.fill('#w2',c);ok(`${a} / ${c}`,await p.innerText('#verdict'),want)};
   await p.click('nav a[href="#info"]');
   await pair('ánim','balíw',/^Karaniwan/);await pair('sagíp','panhík',/^Tudlikan/);await pair('bagà','sigà',/^Pantigan/);await pair('inalám','pahám',/^Dalisay/);await pair("kapre't",'kampánte',/^Tudlikan/);await pair('bayang','lában',/^Dalisay/);
-  await p.click('h1 a');ok('logo opens the Tulkit',await p.evaluate(()=>location.hash),'#tulkit');
+  await p.click('h1 a');ok('three tabs',(await p.innerText('nav')).trim().split(/\s+/).join(),'Tulkit,Info,About');ok('logo opens the Tulkit',await p.evaluate(()=>location.hash),'#tulkit');
   const def=async(w,want)=>{await p.fill('#q',w);ok(`default reading of ${w}`,(await p.innerText('#reads [aria-pressed=true]')).split('\n')[0],want)};
   await def('hindi','hindî');await def('ikaw','ikáw');await def('bata','batà');await def('inasal','inasál');
   await p.fill('#q','nagpapakatatagong');ok('long words stay on one line',String(await p.$$eval('#reads button',a=>a.every(b=>{const r=document.createRange();r.selectNodeContents(b.firstChild);return r.getClientRects().length===1}))),'true');
@@ -44,6 +44,8 @@ ok('the awit example is 6/6',await verse(),/6\/6 falls between words in every li
   await p.hover('#lv3');ok('hovering an antas defines it',await p.innerText('#tip'),/^Pantigan, plus/);await p.fill('#text','aswang');if(!await p.isVisible('#f-dalit'))await p.click('#an');
   await p.hover('#f-dalit');ok('hovering an anyo defines it',await p.innerText('#tip'),/^Four lines of eight syllables/);await p.hover('#title');ok('the definition goes away',String(await p.isVisible('#tip')),'false');
   await p.click('#clear');await p.click('#s3');const open=await p.innerText('#forms [aria-pressed=true]');await p.click('#an');await p.waitForTimeout(100);ok('closing the anyo turns it off',open+' > '+await p.locator('#forms [aria-pressed=true]').count()+/awit/i.test(await report())+await p.inputValue('#size'),'Awit > 0false');
+  await p.evaluate(()=>location.hash='about');for(const[i,k]of[[0,'@misc{deleon2026tulatulkit,'],[1,'@book{almario2017taludtod,'],[2,'@article{rizal1887tagalische,']]){await p.locator('.cite button').nth(i).click();await p.waitForFunction(async k=>(await navigator.clipboard.readText()).startsWith(k),k);const t=(await p.evaluate(()=>navigator.clipboard.readText())).replace(/\r/g,'');ok('BibTeX copies whole: '+k,String(t.endsWith('\n}')&&(t.match(/\{/g).length===t.match(/\}/g).length)),'true')}await p.evaluate(()=>location.hash='tulkit');
+  await p.fill('#text','isa\ndalawa');if(!await p.isVisible('#f-sestina'))await p.click('#an');await p.click('#f-sestina');ok('sestina words have capital letters',(await p.$$eval('#mirror b',a=>a.map(x=>x.textContent))).join('')+(await report()).match(/: (\w+)/)[1],'ABAB');await p.click('#f-sestina');ok('rhymes have small letters',(await p.$$eval('#mirror b',a=>a.map(x=>x.textContent))).join(''),'aa');
   // the first click must land while the poem still has the cursor
   await p.fill('#text','ang bata');await p.click('#reads [data-b=mabilis]');ok('first click picks a bigkas',await p.getAttribute('#reads [data-b=mabilis]','aria-pressed'),'true');
   await p.fill('#text','ang unibersong');await p.click('#whole [data-cut="0"]');ok('first click picks a reading',await p.getAttribute('#whole [data-cut="0"]','aria-pressed'),'true');
