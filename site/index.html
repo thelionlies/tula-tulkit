@@ -546,7 +546,7 @@ const pick=f=>{S.form=S.form===f?'malaya':f;seg();draw()};
 $('any').ontoggle=()=>{if(!$('any').open&&S.form!=='malaya'){S.form='malaya';seg();draw()}};
 $('forms').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.f);$(b.id).focus()};
 let applied=null;const wiped=()=>{$('wipe').hidden=($('size').readOnly||!$('size').value)&&!$('pause').value};
-const seg=()=>{const F=FORMS[S.form];$('an').textContent=F[1]?`Checking: ${F[0]}`:'Check the anyo';if(F[1])$('any').open=true;
+const seg=()=>{const F=FORMS[S.form];if(F[1])$('any').open=true;
   $('need').textContent=F[3]?F[3].say:S.form==='awit'?'Stanzas of 4 lines, 12 syllables each.':F[1]?`${F[1]} lines of ${F[2]} syllables.`:'';
   $('forms').innerHTML=[['tanaga'],['dalit'],['diyona'],['awit'],['villanelle'],['shakespearean'],['petrarchan'],['sestina']].map(([k])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${k===S.form}">${FORMS[k][0]}</button>`).join('');
   const c=pauses(),n=sized();
