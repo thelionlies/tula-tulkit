@@ -258,11 +258,11 @@ const ACC=/[\u0300\u0301\u0302]/, V='aeiou';
 const nfd=s=>s.normalize('NFD'), bare=s=>nfd(s.toLowerCase()).replace(/[\u0300-\u036f'’\-]/g,'');
 // ---------- sukat
 const RESPELL={ng:'nang',mga:'manga',baguio:'bagyo',quiapo:'kiyapo',miguel:'migel',aguinaldo:'aginaldo',guimaras:'gimaras',aurora:'awrora',laurel:'lawrel',laoag:'lawag',juan:'hwan'};
-// spellings that differ from the sound; the u in que and qui is silent everywhere (Quezon, Parañaque)
+// spellings that differ from the sound; qu and the vowel after it are one syllable everywhere: k in que and qui (Quezon, Parañaque), kw in qua and quo (quota)
 // Common English words count as spoken, and a word with no vowels is read letter by letter (SM, BGC).
 const ENG={vape:'veyp',cute:'kyut',floor:'flor',zoom:'zum',room:'rum',quickie:'kwiki'},ENDS=new RegExp(`(${Object.keys(ENG).join('|')})$`),
   NAME={b:'bi',c:'si',d:'di',f:'ef',g:'dyi',h:'eyts',j:'dyey',k:'key',l:'el',m:'em',n:'en',p:'pi',q:'kyu',r:'ar',s:'es',t:'ti',v:'vi',w:'dobolyu',x:'eks',y:'way',z:'zi'};
-const say=k=>RESPELL[k]||(/^[^aeiou]{2,5}$/.test(k)&&!/(.)\1/.test(k)?[...k].map(c=>NAME[c]||'').join(''):k.replace(ENDS,m=>ENG[m]).replace(/qu(?=[ei])/g,'k')), vowels=k=>[...say(k)].filter(c=>V.includes(c)).length;
+const say=k=>RESPELL[k]||(/^[^aeiou]{2,5}$/.test(k)&&!/(.)\1/.test(k)?[...k].map(c=>NAME[c]||'').join(''):k.replace(ENDS,m=>ENG[m]).replace(/qu(?=[ei])/g,'k').replace(/qu(?=[ao])/g,'kw')), vowels=k=>[...say(k)].filter(c=>V.includes(c)).length;
 // corrections are kept per word, so fixing one fixes it everywhere in the poem
 const count=k=>S.syl[k]??vowels(k);
 // break a word for display: one consonant between vowels opens the next syllable, of two or more the first closes the last one
