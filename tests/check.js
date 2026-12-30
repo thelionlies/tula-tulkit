@@ -18,6 +18,7 @@ const server=http.createServer((q,s)=>{const f=q.url==='/words.json'?'words.json
   await def('hindi','hindî');await def('ikaw','ikáw');await def('bata','batà');await def('inasal','inasál');
   await p.fill('#q','nagpapakatatagong');ok('long words stay on one line',String(await p.$$eval('#reads button',a=>a.every(b=>{const r=document.createRange();r.selectNodeContents(b.firstChild);return r.getClientRects().length===1}))),'true');
   await p.fill('#text','quota\nquarantine\nQuezon\nParañaque\nQuiapo\nquickie');ok('qu and its vowel are one syllable',(await p.$$eval('#mirror i',a=>a.map(x=>x.textContent))).join(),'2,4,2,4,3,2');
+  await p.fill('#text','selfie\nnag-selfie\nselfieng\nMichael\nheaven');ok('English words count as spoken',(await p.$$eval('#mirror i',a=>a.map(x=>x.textContent))).join(),'2,3,2,2,2');
   await p.fill('#q','pusò');ok('a rhyme links to its definition',await p.getAttribute('#hits .words a','href'),/^https:\/\/diksiyonaryo\.ph\/search\/[a-z-]+$/);
   await p.context().grantPermissions(['clipboard-read','clipboard-write']);await p.fill('#title','Pusò & <Diwa>');await p.fill('#text','Una\nIkalawa\n\nIkatlo');await p.click('#copy');await p.waitForSelector('#msg:not([hidden])');
   const clip=await p.evaluate(async()=>{const[i]=await navigator.clipboard.read(),get=async t=>(await i.getType(t)).text();return{html:await get('text/html'),text:(await get('text/plain')).replace(/\r/g,'')}});
@@ -51,12 +52,28 @@ ok('the awit example is 6/6',await verse(),/6\/6 falls between words in every li
   await p.click('#f-tanka');ok('tanka needs five lines',await report(),/3 lines here, the form needs 5/);await p.fill('#text','aso pusa ko\nmahal ko ang bayan ko\naso pusa ka\nmahal ko ang bayan ko\nmahal ko ang bayan');ok('tanka counts each line',await report(),/Line 5 has 6 syllables, needs 7/);await p.click('#f-tanka');ok('rhymes come back after a tanka',String(await p.locator('#mirror b').count())+await p.isDisabled('#pause'),'5false');
   // the first click must land while the poem still has the cursor
   await p.fill('#text','ang bata');await p.click('#reads [data-b=mabilis]');ok('first click picks a bigkas',await p.getAttribute('#reads [data-b=mabilis]','aria-pressed'),'true');
+  const caps=async()=>[await p.innerText('#mirror i'),(await p.$$eval('#whole button',a=>a.map(b=>b.firstChild.textContent+(b.getAttribute('aria-pressed')==='true'?'*':'')))).join(' ')].join(' | ');
+  await p.fill('#text','sa GMA');ok('a word can be initials',await caps(),'2 | GMA* G.M.A.');
+  await p.click('#whole [data-ini]');ok('initials are read by letter',await caps(),'4 | GMA G.M.A.*');ok('and the poem keeps its word',await p.inputValue('#text'),'sa GMA');
+  await p.fill('#text',"sa GMA't");ok("initials keep their reading with 't",(await caps()).slice(0,1),'4');
+  await p.fill('#text','sa gma');ok('small letters work too',await caps(),'4 | gma G.M.A.*');await p.click('#whole [data-cut="0"]');ok('initials can be turned off',await caps(),'2 | gma* G.M.A.');
+  await p.fill('#text','ang saging');await p.click('#whole [data-ini]');ok('a word in -ng can be initials',(await caps()).split(' | ')[1],'saging sagin sagi S.A.G.I.N.G.*');await p.click('#whole [data-cut="0"]');ok('and a whole word again',(await caps()).split(' | ')[1],'saging* sagin sagi S.A.G.I.N.G.');
+  for(const[t,root,joined]of[["ang kapre't","kapre+ 't","kapretcontraction"],["ang hindi'y","hindi+ 'y","hindiycontraction"],["ang ba't","ba+ 't","batcontraction"]]){
+    const on=()=>p.$$eval('#whole button',a=>a.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent).join());
+    await p.fill('#text',t);ok('default variation of '+t,await on(),t==="ang ba't"?joined:root);await p.click('#whole [data-cut="9"]');ok('its contraction',await on(),joined);await p.click('#whole [data-cut="0"]');ok('and its root',await on(),root)}
+  await p.fill('#text','sa BGC');ok('no vowels means initials',await caps(),'4 | B.G.C.*');
+  await p.fill('#text','Ang gma ay bata');await p.click('#mirror i');ok('every word gets the option',(await p.$$eval('#rows [data-ini]',a=>a.map(x=>x.textContent))).join(),'A.N.G.,G.M.A.,A.Y.,B.A.T.A.');
+  await p.click('#rows [data-ini=gma]');ok('a word inside the line can be initials',await p.innerText('#mirror i'),'7');await p.click('#rows [data-ini=gma]');ok('and back',await p.innerText('#mirror i'),'5');
+  await p.fill('#text','sa GMA');{const m=await p.locator('#mirror mark').boundingBox();await p.mouse.click(m.x+m.width/2,m.y+m.height/2)}
+  await p.click('#link [data-ini]');ok('the last word gets the option where it is tapped',await p.innerText('#mirror i')+' '+await p.getAttribute('#link [data-ini]','aria-pressed'),'4 true');await p.click('#link [data-cut="0"]');ok('and it turns off there',await p.innerText('#mirror i'),'2');await p.keyboard.press('Escape');
+  await p.fill('#q','SSS');await p.click('#whole [data-ini]');ok('initials work in a typed word',await p.getAttribute('#whole [data-ini]','aria-pressed'),'true');
   await p.fill('#text','ang unibersong');await p.click('#whole [data-cut="0"]');ok('first click picks a reading',await p.getAttribute('#whole [data-cut="0"]','aria-pressed'),'true');
   await p.fill('#text','ang bata');const[dict]=await Promise.all([p.context().waitForEvent('page'),p.click('#hits .words a')]);ok('a rhyme opens the dictionary',dict.url()||'',/^(about:blank|https:\/\/diksiyonaryo\.ph)/);await dict.close();ok('and leaves the poem alone',await p.inputValue('#text'),'ang bata');
   const many=await p.locator('#hits .words a').count();await p.click('#hits .more');ok('Show more works',String(await p.locator('#hits .words a').count()>many),'true');
   const link=async s=>new URL(await p.getAttribute(s,'href')).searchParams.get('entry.1');
-  await p.fill('#text','ang selfie');await p.click('#mirror i');ok('no suggestion before a correction',String(await p.isVisible('#send')),'false');
-  await p.click('#rows [data-k=selfie][data-d="-1"]');ok('a corrected count fills in the form',String(await p.isVisible('#send'))+' '+await link('#send'),'true selfie: counted as 3, should be 2');
+  ok('feedback link below the sheet',String(await p.isVisible('#early a'))+(await link('#early a')),'true');
+  await p.fill('#text','ang movie');await p.click('#mirror i');ok('no suggestion before a correction',String(await p.isVisible('#send')),'false');
+  await p.click('#rows [data-k=movie][data-d="-1"]');ok('a corrected count fills in the form',String(await p.isVisible('#send'))+' '+await link('#send'),'true movie: counted as 3, should be 2');
   await p.evaluate(()=>location.hash='about');ok('About links to an empty form',String(await p.isVisible('#suggest a'))+(await link('#suggest a')),'true');
   await p.setViewportSize({width:390,height:800});for(const v of['tulkit','info','about']){await p.evaluate(x=>location.hash=x,v);await p.waitForTimeout(150);ok(`${v} fits a phone`,String(await p.evaluate(()=>document.documentElement.scrollWidth)),'390')}
   console.log(bad?`${bad} failed`:'All passed');process.exit(bad?1:0)});

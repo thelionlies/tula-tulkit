@@ -60,9 +60,10 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #rows{max-height:330px;overflow:auto}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 44px 2ch 44px;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
 .row span{font:18px/1.2 var(--serif)}.row small{display:block;font-size:15px;color:var(--soft)}.row output{text-align:center}.row button{padding:0}
+#rows [data-ini]{display:block;width:auto;height:auto;min-height:0;margin-top:5px;padding:4px 9px;font:15px/1.3 var(--serif);overflow-wrap:anywhere;text-align:left}
 #send{display:block;margin-top:10px;padding:10px 12px;text-align:center;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px}#send:hover{border-color:var(--acc)}
 #pop #sum{color:var(--ink);font-weight:600;margin:8px 0 0}
-.under{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--soft);margin-top:12px}
+#early{margin-bottom:0}#early a{color:var(--acc);font-weight:500;text-underline-offset:3px}.under{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--soft);margin-top:12px}
 #msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--navy);color:#f6f4ee;padding:6px 8px 6px 18px;border-radius:6px;z-index:3;box-shadow:0 6px 20px #0003}#msg button{background:none;color:inherit;border-color:#ffffff59}
 #report>div{margin-top:12px}#report>div+div{border-top:1px solid var(--line);padding-top:12px}#report strong{font-weight:600}
 #report ul{margin:2px 0 0;padding-left:18px;color:var(--bad)}#report .good{color:var(--soft)}
@@ -82,7 +83,7 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 .jump{display:flex;flex-wrap:wrap;gap:0 24px;padding-top:8px}.jump span{margin-left:auto;color:var(--soft);line-height:44px}.jump a{color:var(--acc);font-weight:500;line-height:44px;text-underline-offset:4px}
 .info h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}.info h3{font:500 23px/1.3 var(--serif);color:var(--ink);margin:38px 0 8px}
 .info p,.info li,.info dd{font:18px/1.6 var(--serif);max-width:66ch}.info p+p{margin-top:12px}.info .cap+h2{margin-top:14px}.info a{color:var(--acc);text-underline-offset:3px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}.info dl{margin:14px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px}.info dt{font:600 15px/1.9 var(--sans);color:var(--acc)}.info dd{margin:0;max-width:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}.info dl{display:grid;grid-template-columns:max-content minmax(0,1fr)}.info dt{font:600 15px/1.9 var(--sans);color:var(--acc)}.info dd{margin:0;max-width:none}.info dl{gap:12px 24px;margin:20px 0}.info .more{margin-top:24px}@media(max-width:520px){.info dl{grid-template-columns:minmax(0,1fr);gap:0}.info dd+dt{margin-top:12px}}
 .pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}.pair input{font:21px/1.3 var(--serif);width:min(220px,100%);flex:1 1 140px;max-width:260px}
 #verdict{min-height:29px}
 .sq{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.sq span{font:17px/1 var(--serif);padding:9px 10px;background:var(--side)}.sq span.w{margin-left:10px}.sq span.w:first-child{margin-left:0}
@@ -96,12 +97,12 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 .duo .key{font:14px/28px var(--sans);color:var(--soft);padding-top:8px}.key span{display:inline-block;padding:0 7px;line-height:24px;margin-left:12px}.key span:first-child{margin-left:0}.key .st{border-bottom:3px solid var(--bad);color:var(--ink)}
 .stz{max-width:440px;margin:18px 0}.stz p{display:flex;align-items:center;gap:10px;margin:0!important;height:40px}.stz s{height:6px;border-radius:3px;background:var(--line);flex:0 1 auto}.stz b{font:500 19px var(--serif);padding:3px 9px;background:var(--side)}.stz .a b{background:var(--navy);color:#f6f4ee}.stz i{margin-left:auto;font:500 15px var(--sans);color:var(--soft)}
 .info ol{padding-left:22px;margin:0}.info button{background:var(--sheet)}.info button[aria-pressed=true]{background:var(--navy)}
-table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:16px/1.4 var(--serif)}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}thead th{background:var(--navy);color:#f6f4ee;font:600 15px var(--sans)}tbody th{font:500 14px var(--sans);color:var(--soft)}.scroll{overflow-x:auto}
+
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 20px;margin:12px 0 18px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:16px 20px}.cols>p{grid-column:1/-1;color:var(--soft)}.cols strong{display:block;font:600 15px/2 var(--sans);color:var(--acc)}.cols span{display:block;font:19px/1.55 var(--serif)}
 .duo ul{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0}.duo li{font-size:17px;max-width:none;border-top:1px solid var(--line);padding:7px 0;display:flex;flex-wrap:wrap;gap:0 12px}.duo li strong{font:500 14px/27px var(--sans)}.duo li em{margin-left:auto;font:500 14px/27px var(--sans);color:var(--acc)}.duo .no em{color:var(--bad)}
 .cut{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0}.cut strong{font:600 15px var(--sans);width:54px}.cut span{display:flex;flex-wrap:wrap;gap:6px}.cut b{font:400 19px var(--serif);background:var(--side);padding:7px 11px}.cut em{font:14px var(--sans);color:var(--soft)}
 .both{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:14px}blockquote{margin:0;font:20px/1.6 var(--serif)}blockquote cite{display:block;font:14px/2.2 var(--sans);color:var(--soft)}
-#kind{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:14px}.info .cap{font:14px/1.5 var(--sans);color:var(--soft);margin:12px 0 18px}.info .seg{margin-top:16px}
+#kind{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:14px}.info .end{margin:44px 0 0!important}.info .cap{font:14px/1.5 var(--sans);color:var(--soft);margin:12px 0 18px}.info .seg{margin-top:16px}
 .dots{display:grid;gap:4px;margin-top:12px}.dots p{display:flex;gap:4px;margin:0}
 .info strong{font-weight:500}.info p strong{font-weight:600}.info .dots p{margin:0}#verdict{margin-bottom:12px}
 .pat{display:flex;gap:9px;margin-top:14px}.pat div{display:grid;gap:3px;align-content:start}.pat span{width:34px;height:30px;display:grid;grid-auto-flow:column;place-content:center;font:500 15px/1 var(--sans);border:1px solid var(--line)}.pat sup{font-size:11px;line-height:1}
@@ -119,6 +120,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 </section>
 <div class="under" id="try"><span>Or open an example:</span><button id="s0">Tanaga</button><button id="s1">Dalit</button><button id="s2">Diyona</button><button id="s3">Awit</button></div>
 <div class="under" id="hint"><span>Tap the last word of a line to change its tuldik. Tap the number of syllables if it is not correct.</span><button id="clear">New poem</button></div>
+<p class="under" id="early" hidden><span>Tula Tulkit is still an early version. <a target="_blank" rel="noopener">Send feedback</a></span></p>
 </div>
 <aside>
 <section>
@@ -138,7 +140,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <section>
 <h2>Hanap-Tugma</h2>
 <input id="q" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
-<div id="whole" role="group" aria-label="Rhyme as"></div><div id="reads" role="group" aria-label="Bigkas"></div><p class="note" id="known"></p>
+<div id="whole" role="group" aria-label="Variation"></div><div id="reads" role="group" aria-label="Bigkas"></div><p class="note" id="known"></p>
 <div id="hits"></div>
 </section>
 </aside>
@@ -146,7 +148,6 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 
 <div class="jump" data-view="info" hidden><a href="#bigkas">Bigkas</a><a href="#tugma">Tugma</a><a href="#sukat">Sukat</a><a href="#anyo">Anyo</a></div>
 <article class="info" id="bigkas" data-view="info" hidden>
-<p class="cap">This explainer draws on Virgilio Almario's Taludtod at Talinghaga, which builds on Jose Rizal's Tagalische Verskunst, and on a lecture by Michael Coroza at the Palihang LIRA. This section is written with AI from Láyon's personal notes.</p>
 <div class="step"><div>
 <h2>Bigkas</h2>
 <p>Traditional Filipino poetry is built on sound, so it helps to begin with <strong>bigkas</strong>, or the way a word is pronounced. Bigkas has two aspects. The first is <strong>diin</strong>, or stress, which falls on either the last syllable (ultima) or the second to last (penultima). The second is <strong>impit</strong>, or the glottal stop, which is a catch in the throat after a final vowel.</p>
@@ -156,31 +157,34 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 </div></div>
 <div class="step"><div>
 <h3>Four types of bigkas</h3>
-<p>As the example shows, diin and impit combine in four ways, and each combination has its own name. In writing, they are marked by the <strong>tuldik</strong>. A word without impit takes a pahilis on its stressed vowel. A word with impit, on the other hand, takes only one mark, placed on its last vowel.</p>
-</div><div>
-<div class="scroll"><table>
-<thead><tr><th></th><th>Malumay</th><th>Mabilis</th><th>Malumi</th><th>Maragsa</th></tr></thead>
-<tbody><tr><th>Impit</th><td>none</td><td>none</td><td>yes</td><td>yes</td></tr>
-<tr><th>Diin</th><td>penultima</td><td>ultima</td><td>penultima</td><td>ultima</td></tr>
-<tr><th>Tuldik</th><td>pahilis (á)</td><td>pahilis (á)</td><td>paiwa (à)</td><td>pakupya (â)</td></tr>
-<tr><th>Last letter</th><td>any</td><td>any</td><td>vowel</td><td>vowel</td></tr>
-<tr><th>Examples</th><td>úlam, báso</td><td>ikáw, silá</td><td>panà</td><td>dugô</td></tr></tbody></table></div>
+<p>As the example shows, diin and impit combine in four ways. Each has its own name and its own mark, or <strong>tuldik</strong>.</p>
+<dl>
+<dt>Malumay</dt><dd>The stress is on the second-to-last syllable, and there is no impit. It is marked with a pahilis (á), as in úlam and báso.</dd>
+<dt>Mabilis</dt><dd>The stress is on the last syllable, and there is no impit. It is also marked with a pahilis (á), as in ikáw and silá.</dd>
+<dt>Malumi</dt><dd>The stress is on the second-to-last syllable, and the word ends in an impit. It is marked with a paiwa (à), as in panà.</dd>
+<dt>Maragsa</dt><dd>The stress is on the last syllable, and the word ends in an impit. It is marked with a pakupya (â), as in dugô.</dd>
+</dl>
+<p>The pahilis goes on the stressed vowel, while the paiwa and pakupya always go on the last vowel. Since impit only follows a vowel, words that end in a consonant are either malumay or mabilis.</p>
 </div></div>
 </article>
 
 <article class="info" id="tugma" data-view="info" hidden>
 <div class="step"><div>
 <h2>Tugma</h2>
-<p>Once the bigkas of a word is clear, its rhyme follows. <strong>Tugma</strong> is the likeness of sound at the ends of two or more lines, and it depends on how the last word of each line ends. If the words end in a vowel, the rhyme is called <strong>tugmang patinig</strong>, and what matters is whether they have impit. If they end in a consonant, it is called <strong>tugmang katinig</strong>, and what matters is whether that consonant is mahina or malakas.</p>
-<p>In both cases, the last vowels must also match, although e and i can stand in for each other, and so can o and u. The words in each column here therefore rhyme with one another.</p>
-<p>There is one more thing to consider. Endings that only connect a word to the next one, such as 't, 'y and the linkers ‑ng and ‑g, do not affect the rhyme. This is why kapre't and kapreng both rhyme as kapre, while bayang rhymes as bayan.</p>
+<p>Once the bigkas of a word is clear, its rhyme follows. <strong>Tugma</strong> is the likeness of sound at the ends of two or more lines. It has two kinds, depending on how the rhyming words end.</p>
+<dl>
+<dt>Tugmang patinig</dt><dd>The words end in a vowel. Either all of them have impit, or none do.</dd>
+<dt>Tugmang katinig</dt><dd>The words end in a consonant. Either all of the consonants are malakas (b, k, d, g, p, s, t), or all are mahina (l, m, n, ng, r, w, y).</dd>
+</dl>
+<p>In both kinds, the last vowels must also match, although e and i count as one vowel, and so do o and u. The words in each column here therefore rhyme with one another.</p>
 </div><div>
 <div class="seg" id="uri" role="group" aria-label="Type of rhyme"></div>
 <div class="cols" id="uris"></div>
+<p class="more">Endings that only connect a word to the next one, such as 't, 'y and the linkers ‑ng and ‑g, do not affect the rhyme. Kapre't and kapreng both rhyme as kapre, while bayang rhymes as bayan.</p>
 </div></div>
 <div class="step"><div>
 <h3>Antas ng tugma</h3>
-<p>Not all rhymes are equally close, however. Words that pass the test above have already reached the first of four levels, called <strong>karaniwan</strong>. From there, each level keeps the requirements of the one before it and adds another.</p>
+<p>Not all rhymes are equally close, however. There are four levels, and each one keeps the requirements of the level before it and adds another.</p>
 <dl>
 <dt>Karaniwan</dt><dd>The words have the same last vowel and the same kind of ending: with or without impit, mahina or malakas.</dd>
 <dt>Tudlikan</dt><dd>They also have the same bigkas.</dd>
@@ -244,6 +248,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div class="seg" id="kinds" role="group" aria-label="Anyo"></div>
 <div id="kind" aria-live="polite"></div>
 </div></div>
+<p class="cap end">This explainer draws on Virgilio Almario's Taludtod at Talinghaga, which builds on Jose Rizal's Tagalische Verskunst. This section is written with AI from Láyon's personal notes.</p>
 </article>
 
 <article class="info" data-view="about" hidden>
@@ -279,13 +284,18 @@ const nfd=s=>s.normalize('NFD'), bare=s=>nfd(s.toLowerCase()).replace(/[\u0300-\
 const RESPELL={ng:'nang',mga:'manga',baguio:'bagyo',quiapo:'kiyapo',miguel:'migel',aguinaldo:'aginaldo',guimaras:'gimaras',aurora:'awrora',laurel:'lawrel',laoag:'lawag',juan:'hwan'};
 // spellings that differ from the sound; qu and the vowel after it are one syllable everywhere: k in que and qui (Quezon, Parañaque), kw in qua and quo (quota)
 // Common English words count as spoken, and a word with no vowels is read letter by letter (SM, BGC).
-const ENG={vape:'veyp',cute:'kyut',floor:'flor',zoom:'zum',room:'rum',quickie:'kwiki'},ENDS=new RegExp(`(${Object.keys(ENG).join('|')})$`),
-  NAME={b:'bi',c:'si',d:'di',f:'ef',g:'dyi',h:'eyts',j:'dyey',k:'key',l:'el',m:'em',n:'en',p:'pi',q:'kyu',r:'ar',s:'es',t:'ti',v:'vi',w:'dobolyu',x:'eks',y:'way',z:'zi'};
-const say=k=>RESPELL[k]||(/^[^aeiou]{2,5}$/.test(k)&&!/(.)\1/.test(k)?[...k].map(c=>NAME[c]||'').join(''):k.replace(ENDS,m=>ENG[m]).replace(/qu(?=[ei])/g,'k').replace(/qu(?=[ao])/g,'kw')), vowels=k=>[...say(k)].filter(c=>V.includes(c)).length;
+const ENG={vape:'veyp',cute:'kyut',floor:'flor',zoom:'zum',room:'rum',quickie:'kwiki',selfie:'selfi',selfieng:'selfing',michael:'maykel',heaven:'heven'},ENDS=new RegExp(`(${Object.keys(ENG).join('|')})$`),
+  NAME={a:'ey',e:'i',i:'ay',o:'o',u:'yu',b:'bi',c:'si',d:'di',f:'ef',g:'dyi',h:'eyts',j:'dyey',k:'key',l:'el',m:'em',n:'en',p:'pi',q:'kyu',r:'ar',s:'es',t:'ti',v:'vi',w:'dobolyu',x:'eks',y:'way',z:'zi'};
+const lettered=k=>k.includes('.')||!RESPELL[k]&&/^[^aeiou]{2,5}$/.test(k)&&!/(.)\1/.test(k);
+const say=k=>RESPELL[k]||(lettered(k)?[...k].map(c=>NAME[c]||'').join(''):k.replace(ENDS,m=>ENG[m]).replace(/qu(?=[ei])/g,'k').replace(/qu(?=[ao])/g,'kw')), vowels=k=>[...say(k)].filter(c=>V.includes(c)).length;
 // corrections are kept per word, so fixing one fixes it everywhere in the poem
 const count=k=>S.syl[k]??vowels(k);
+// Any word can be read as initials. The choice is kept per word, and its key gets dots (g.m.a), so the two readings stay apart.
+const base=w=>{const k=bare(w.replace(/^(.{2,})['’][ty]$/i,'$1'));return k.length>1?k:''},initials=w=>S.ini[base(w)]===1;
+const dotted=c=>[...c.toUpperCase()].join('.')+'.';
+const key=(w,ini)=>base(w)&&(ini??initials(w))?[...base(w)].join('.'):bare(w);
 // break a word for display: one consonant between vowels opens the next syllable, of two or more the first closes the last one
-function split(raw){const k=bare(raw),out=[];
+function split(raw,k=bare(raw)){const out=[];if(k.includes('.'))return k.split('.').map(c=>split(NAME[c])).join('·');
   for(const part of (say(k)!==k?say(k):nfd(raw).replace(/[\u0300-\u0302]/g,'')).split('-')){
     const u=part.match(/ng|.\u0303?['’]?/giu)||[],v=u.map((x,i)=>V.includes(x[0].toLowerCase())?i:-1).filter(i=>i>=0);let a=0;
     v.forEach((x,n)=>{const y=v[n+1],e=y===undefined?u.length:y-x<=2?x+1:x+2;out.push(u.slice(a,e).join(''));a=e})}
@@ -301,22 +311,25 @@ const LEX=new Map,IDX=[new Map,new Map,new Map,new Map],PAGE=30;let ready=false,
 const file=(m,k,v)=>{const a=m.get(k);a?a.push(v):m.set(k,[v])};
 function load(list){let r=0;for(const f of list){const k=bare(f),b=fromMarks(f);if(!k||LEX.get(k)?.some(x=>x.b===b))continue;
   const o={f,k,b,r:r++,K:keys(k,b)};file(LEX,k,o);o.K.forEach((x,n)=>typeof x==='string'&&file(IDX[n],x,o))}ready=true}
-const S={title:'',text:'',form:'malaya',level:-1,sukat:0,sesura:'',v:2,big:{},syl:{},pick:[]};
+const S={title:'',text:'',form:'malaya',level:-1,sukat:0,sesura:'',v:2,big:{},syl:{},ini:{},pick:[]};
 const G={e:'i',i:'i',o:'u',u:'u',a:'a'}, CM={c:'k',q:'k',x:'s',z:'s',f:'p',v:'b',j:'s'};
 // A word in -ng can be a whole word (saging), a root plus -ng (kapre + ng) or a root in -n plus -g (bayan + g).
 // All three readings are always offered: the ones in the word list first, the most common first, then the rest.
 function endings(k){if(!k.endsWith('ng')||k.length<4)return[];
   const at=x=>LEX.get(x[1])?.[0].r??1e9;
   return[[0,k],[2,k.slice(0,-2)],[1,k.slice(0,-1)]].sort((a,b)=>at(a)-at(b))}
+const JOINED=9; // stands in for the number of letters cut, when 't or 'y is kept
 function reading(w,p){
   // 't and 'y don't change the rhyme, and neither does -ng when it only links a known word to the next
-  const raw=w,cut=w.match(/^(.{2,})['’][ty]$/i);if(cut&&bare(w)!=='bat')w=cut[1];
-  let k=bare(w);const ends=endings(k);if(ends.length)k=k.slice(0,k.length-(p?.w===raw&&p.cut!=null?p.cut:ends[0][0]));
+  // unless the writer picks the contraction, which rhymes as it is spelled (kapret)
+  const raw=w,cut=w.match(/^(.{2,})['’][ty]$/i),set=p?.w===raw?p.cut:null;if(cut&&(set==null?bare(w)!=='bat':set!==JOINED))w=cut[1];
+  let k=key(w,p?.ini);const ends=endings(k);if(ends.length)k=k.slice(0,k.length-(p?.w===raw&&p.cut!=null?p.cut:ends[0][0]));
   const n=vowels(k),closed=!V.includes(say(k).at(-1));let b,sure=true;
   if(p?.w===raw&&p.b)b=p.b;
   else if(ACC.test(nfd(w)))b=fromMarks(w);
   else if(S.big[k])b=S.big[k];
   else if(LEX.has(k))b=LEX.get(k)[0].b;
+  else if(cut&&w===raw&&LEX.has(bare(cut[1])))b=LEX.get(bare(cut[1]))[0].b; // a contraction keeps the diin of its root
   else if(n<2)b='mabilis';
   else{b='malumay';sure=false}
   if(closed)b=b==='malumi'?'malumay':b==='maragsa'?'mabilis':b;
@@ -343,7 +356,7 @@ const FORMS={malaya:[''],tanaga:['Tanaga',4,7],dalit:['Dalit',4,8],diyona:['Diyo
 const level=(a,b)=>{let n=-1;for(let i=0;i<4&&a[i]===b[i];i++)n=i;return n};
 // small letters are rhymes; the sestina repeats whole words, so its letters are capitals
 const letter=n=>{const c=String.fromCharCode(97+n%26);return(FORMS[S.form][3]?.ends?c.toUpperCase():c)+(n>25?Math.floor(n/26):'')};
-function mark(raw,b){if(say(bare(raw))!==bare(raw))return raw;
+function mark(raw,b){const own=key(raw);if(raw.includes('.')||say(own)!==own)return raw;
   const k=nfd(raw).replace(/[\u0300-\u0302]/g,''),p=[...k].map((c,i)=>V.includes(c.toLowerCase())?i:-1).filter(i=>i>=0);if(!p.length)return k;
   const i=b==='malumay'&&p.length>1?p.at(-2):p.at(-1),m={malumay:'\u0301',mabilis:'\u0301',malumi:'\u0300',maragsa:'\u0302'}[b];return(k.slice(0,i+1)+m+k.slice(i+1)).normalize('NFC')}
 // Antas of a stanza: the highest level the whole stanza can hold, looked at all at once rather than line by line.
@@ -394,25 +407,31 @@ function whole(s,F){
   return{n,block,bad,next,rest};
 }
 function parse(){
-  return S.text.split('\n').map((t,i)=>{const w=words(t),per=w.map(x=>count(bare(x))),auto=per.reduce((a,b)=>a+b,0),last=w.at(-1);
+  return S.text.split('\n').map((t,i)=>{const w=words(t),per=w.map(x=>count(key(x))),auto=per.reduce((a,b)=>a+b,0),last=w.at(-1);
     let c=0;const cuts=per.map(x=>c+=x);
     const r=last&&reading(last,S.pick[i]);return{t,i,w,n:auto,cuts,last,r,keys:r&&keys(r.k,r.b)}});
 }
 // the bigkas a word can take, and the buttons for choosing one
 const options=r=>vowels(r.k)<2?(r.closed?['mabilis']:['mabilis','maragsa']):r.closed?['malumay','mabilis']:['malumay','mabilis','malumi','maragsa'];
-const choices=r=>options(r).map(b=>`<button data-b="${b}" aria-pressed="${b===r.b}">${esc(mark(r.k,b))}<small>${b}</small></button>`).join('');
+const choices=r=>options(r).map(b=>`<button data-b="${b}" aria-pressed="${b===r.b}">${esc(lettered(r.k)?dotted(r.k.replace(/\./g,'')):mark(r.k,b))}<small>${b}</small></button>`).join('');
 // picks belong to a line; keep them with it when lines are added or removed
 function setText(t){const a=S.text.split('\n'),b=t.split('\n');let p=0,q=0;
   while(p<a.length&&p<b.length&&a[p]===b[p])p++;
   while(q<a.length-p&&q<b.length-p&&a[a.length-1-q]===b[b.length-1-q])q++;
   S.pick=b.map((_,i)=>{const e=i-b.length+a.length;return S.pick[i<p?i:e>=p?e:i<a.length-q?i:-1]??null});S.text=t}
-const linker=l=>{const k=bare(l.last),e=endings(k);if(e.length<2)return'';
-  return`<p>Ending</p><div class="lk">${e.map(([n,x])=>`<button data-cut="${n}" aria-pressed="${x===l.r.k}">${esc(x)}${['',' + g',' + ng'][n]}</button>`).join('')}</div>`};
+// the ways a word can be read: as it is, without its linker, or as an initialism; a word with no vowels is always an initialism
+const plain=w=>w.replace(/['’][ty]$/i,''),ways=w=>{const c=base(w),e=endings(bare(plain(w)));if(!c||lettered(c))return e;
+  return[...(e.length?e:[[0,c]]),...(plain(w)===w?[]:[[JOINED,bare(w)]])]};
+const shape=(w,n,x)=>n===JOINED?w.replace(/['’]/,''):n?x:plain(w),plus=(w,n)=>n===JOINED?'':n?['','+ g','+ ng'][n]:plain(w)===w?'':'+ '+w.slice(-2);
+const linker=l=>{const e=ways(l.last),c=base(l.last);if(!e.length&&!c)return'';
+  return`<p>Variation</p><div class="lk">${e.map(([n,x])=>`<button data-cut="${n}" aria-pressed="${x===l.r.k}">${esc(shape(l.last,n,x)+' '+plus(l.last,n)).trim()}</button>`).join('')}${c?`<button data-ini aria-pressed="${lettered(l.r.k)}">${dotted(c)}</button>`:''}</div>`};
 // the same choice in Hanap-Tugma: one row per reading, always in this order, whichever is selected
-const ends=(w,r)=>{const e=endings(bare(w)).sort((a,b)=>a[0]-b[0]);
-  return e.length?'<span class="lab">Rhyme as</span>'+e.map(([n,x])=>`<button data-cut="${n}" aria-pressed="${x===r.k}"><span>${esc(x)}</span><small>${['whole word','+ g','+ ng'][n]}</small></button>`).join(''):''};
-function choose(b,cut){const l=parse()[cur];if(!l?.last)return;const o=S.pick[cur];S.pick[cur]={w:l.last,b,cut:cut??(o?.w===l.last?o.cut:undefined)};if(b&&!LEX.has(l.r.k))S.big[l.r.k]=b;draw()}
-let cur=0,typed=null,typedB=null,typedCut=null;
+const ends=(w,r)=>{const e=ways(w).sort((a,b)=>a[0]-b[0]),c=base(w),row=(at,on,t,say)=>`<button ${at} aria-pressed="${on}"><span>${esc(t)}</span><small>${say}</small></button>`;
+  return e.length||c?'<span class="lab">Variation</span>'+e.map(([n,x])=>row(`data-cut="${n}"`,x===r.k,shape(w,n,x),n===JOINED?'contraction':esc(plus(w,n))||'whole word')).join('')+(c?row('data-ini',lettered(r.k),dotted(c),'initialism'):''):''};
+// a bigkas picked for one reading of a word does not carry over to the other
+function flip(c,on=S.ini[c]!==1){if(on)S.ini[c]=1;else delete S.ini[c];S.pick=S.pick.map(p=>p&&base(p.w)===c?null:p);draw()}
+function choose(b,cut){const l=parse()[cur];if(!l?.last)return;const o=S.pick[cur];if(cut!=null)delete S.ini[base(l.last)];S.pick[cur]={w:l.last,b,cut:cut??(o?.w===l.last?o.cut:undefined)};if(b&&!LEX.has(l.r.k))S.big[l.r.k]=b;draw()}
+let cur=0,typed=null,typedB=null,typedCut=null,typedIni;
 const T=$('text');
 // Optional sukat and sesura, typed in, for any poem. A form with its own sukat keeps it, and a sesura alone sets the sukat to its sum.
 // The one rule for the sesura here is that it falls between words.
@@ -420,13 +439,13 @@ const odd=()=>/[^\d\s\/-]/.test(S.sesura);
 const pauses=()=>{if(odd())return[];const c=(S.sesura.match(/\d+/g)||[]).map(Number);return c.length>1&&c.every(Boolean)?c:[]},total=c=>c.reduce((a,b)=>a+b,0);
 const sized=()=>FORMS[S.form][4]?0:FORMS[S.form][2]||S.sukat||total(pauses()),fitting=()=>{const c=pauses();return c.length&&total(c)===sized()?c:null};
 // where a syllable ends inside a word, as a position in its letters; spellings that differ from the sound are split evenly
-function inside(w,k){const of=count(bare(w)),ends=[];let from=0;
+function inside(w,k){const of=count(key(w)),ends=[];let from=0;
   for(const part of w.split('-')){const u=[...part.matchAll(/qu(?=[aeiou])|ng|\p{L}\p{M}*['’]?|./giu)],v=u.map((m,i)=>!/^qu$/i.test(m[0])&&V.includes(bare(m[0])[0])?i:-1).filter(i=>i>=0);
     v.forEach((x,n)=>{const y=v[n+1],e=y===undefined?u.length:y-x<=2?x+1:x+2;ends.push(from+(u[e]?.index??part.length))});from+=part.length+1}
   return ends.length===of?ends[k-1]:Math.max(1,Math.min(w.length-1,Math.round(w.length*k/of)))}
 // each pause of the applied sesura in a line: its place in the text, and the word it divides, if any
 function pausesIn(l){const out=[],at=[];let sum=0,n=0,end=0;for(const x of(fitting()||[]).slice(0,-1))at.push(sum+=x);
-  if(at.length)for(const m of l.t.matchAll(/\p{L}[\p{L}\p{M}'’\-]*/gu)){const c=count(bare(m[0]));let p=m.index;while(p>end&&!/\s/.test(l.t[p-1]))p--;
+  if(at.length)for(const m of l.t.matchAll(/\p{L}[\p{L}\p{M}'’\-]*/gu)){const c=count(key(m[0]));let p=m.index;while(p>end&&!/\s/.test(l.t[p-1]))p--;
     for(const x of at){if(x===n&&end)out.push({p});else if(x>n&&x<n+c)out.push({p:m.index+inside(m[0],x-n),w:m[0]})}
     n+=c;end=m.index+m[0].length}
   return out}
@@ -478,9 +497,9 @@ function side(L){
   if(typed===null)$('q').value=w;
   if(!$('pop').hidden&&!$('fix').hidden)rows(l);
   if(!q){$('whole').innerHTML=$('reads').innerHTML=$('hits').innerHTML='';$('known').textContent='';return}
-  const r=typed===null?l.r:reading(q,{w:q,b:typedB,cut:typedCut});$('whole').innerHTML=ends(q,r);
+  const r=typed===null?l.r:reading(q,{w:q,b:typedB,cut:typedCut,ini:typedIni});$('whole').innerHTML=ends(q,r);
   const many=LEX.get(r.k)?.length>1;$('reads').innerHTML=typed!==null||ready&&!r.sure||many?'<span class="lab">Bigkas</span>'+choices(r):'';
-  $('known').textContent=!ready?(failed?'The word list did not load. Reload the page to try again.':'Loading the word list…'):r.sure?'':'Not in the word list. Pick its bigkas. For accurate results, respell foreign words by sound, such as selfi for selfie.';
+  $('known').textContent=!ready?(failed?'The word list did not load. Reload the page to try again.':'Loading the word list…'):r.sure?'':lettered(r.k)?'Pick its bigkas.':'Not in the word list. Pick its bigkas. For accurate results, respell foreign words by sound, such as selfi for selfie.';
   const me=keys(r.k,r.b),id=r.k+r.b;if(shown.id!==id)shown={id};
   const at=n=>n<4&&IDX[n].get(me[n])||[],own=n=>(LEX.get(r.k)||[]).filter(p=>n<4&&p.K[n]===me[n]).length;
   $('hits').innerHTML=[3,2,1,0].map(n=>{
@@ -497,29 +516,31 @@ function put(s,all){T.focus();if(all)T.select();
 T.oninput=()=>{$('pop').hidden=true;$('msg').hidden=true;setText(T.value);typed=null;cur=T.value.slice(0,T.selectionStart).split('\n').length-1;draw()};
 T.onkeyup=caret;T.onfocus=T.onblur=()=>draw();
 T.onclick=e=>{caret();const m=$('mirror').children[cur]?.querySelector('mark'),l=parse()[cur],P=$('pop');P.hidden=true;
-  if(!m||options(l.r).length<2&&endings(bare(l.last)).length<2||T.selectionStart!==T.selectionEnd)return;
+  if(!m||options(l.r).length<2&&!linker(l)||T.selectionStart!==T.selectionEnd)return;
   const at=[...m.getClientRects()].find(c=>e.clientX>=c.left-4&&e.clientX<=c.right+4&&e.clientY>=c.top-6&&e.clientY<=c.bottom+6);if(!at)return;
   $('picks').innerHTML=choices(l.r);$('link').innerHTML=linker(l);open(at,true)};
-$('link').onclick=e=>{const b=e.target.closest('button');if(!b)return;choose(undefined,+b.dataset.cut);const l=parse()[cur];$('picks').innerHTML=choices(l.r);$('link').innerHTML=linker(l)};
+$('link').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('ini'in b.dataset)flip(base(parse()[cur].last),true);else choose(undefined,+b.dataset.cut);const l=parse()[cur];$('picks').innerHTML=choices(l.r);$('link').innerHTML=linker(l)};
 function open(at,word){const P=$('pop'),s=$('sheet').getBoundingClientRect();$('say').hidden=!word;$('fix').hidden=word;P.hidden=false;
   P.style.top=at.bottom-s.top+8+'px';P.style.left=`max(8px,min(${at.left-s.left}px,100% - min(310px,100% - 16px) - 8px))`}
 // Suggestions open a Google Form. FORM is its pre-filled link, made with the word SUGGESTION as the answer; while it is empty, the links stay hidden.
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdz_wHWC-7EQ9A70XSgEH5zDjehvDWl7_-dFXJrRbRfzBKEQQ/viewform?usp=pp_url&entry.551764728=SUGGESTION',formLink=t=>FORM.replace('SUGGESTION',encodeURIComponent(t));
-const fixes=l=>[...new Map(l.w.map(w=>[bare(w),w.toLowerCase()]))].filter(([k])=>count(k)!==vowels(k)).map(([k,w])=>`${w}: counted as ${vowels(k)}, should be ${count(k)}`).join('; ');
-if(FORM){$('suggest').hidden=false;$('suggest').firstChild.href=formLink('')}
+const fixes=l=>[...new Map(l.w.map(w=>[key(w),initials(w)?w:w.toLowerCase()]))].filter(([k])=>count(k)!==vowels(k)).map(([k,w])=>`${w}: counted as ${vowels(k)}, should be ${count(k)}`).join('; ');
+if(FORM){$('suggest').hidden=false;$('suggest').firstChild.href=formLink('');$('early').hidden=false;$('early').querySelector('a').href=formLink('')}
 function rows(l){if(!l?.last){$('pop').hidden=true;return}
-  $('rows').innerHTML=l.w.map(w=>{const k=bare(w),n=count(k),t=esc(w);return`<div class="row"><span>${t}<small>${n!==vowels(k)?'corrected':esc(split(w))}</small></span><button data-k="${k}" data-d="-1" aria-label="Fewer for ${t}"${n?'':' disabled'}>−</button><output>${n}</output><button data-k="${k}" data-d="1" aria-label="More for ${t}">+</button></div>`}).join('');
+  $('rows').innerHTML=l.w.map(w=>{const k=key(w),n=count(k),t=esc(w),c=base(w);return`<div class="row"><span>${t}<small>${n!==vowels(k)?'corrected':esc(split(w,k))}</small>${c&&!lettered(c)?`<button data-ini="${c}" aria-pressed="${initials(w)}">${dotted(c)}</button>`:''}</span><button data-k="${k}" data-d="-1" aria-label="Fewer for ${t}"${n?'':' disabled'}>−</button><output>${n}</output><button data-k="${k}" data-d="1" aria-label="More for ${t}">+</button></div>`}).join('');
   $('sum').textContent=`Line total: ${l.n}`;const f=fixes(l);$('send').hidden=!FORM||!f;$('send').href=formLink(f)}
-$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,d}=b.dataset,n=count(k)+ +d,y=$('rows').scrollTop,at=[...$('rows').querySelectorAll('button')].indexOf(b);
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,d,ini}=b.dataset;if(ini){const y=$('rows').scrollTop;flip(ini);$('rows').scrollTop=y;$('rows').querySelector(`[data-ini="${ini}"]`)?.focus({preventScroll:true});return}
+  const n=count(k)+ +d,y=$('rows').scrollTop,at=[...$('rows').querySelectorAll('button')].indexOf(b);
   if(n===vowels(k))delete S.syl[k];else S.syl[k]=n;draw();$('rows').scrollTop=y;$('rows').querySelectorAll('button')[at]?.focus({preventScroll:true})};
 $('mirror').onmousedown=e=>e.preventDefault(); // a blur here would redraw the number before the click lands
 $('mirror').onclick=e=>{const i=e.target.closest('i');if(!i)return;const at=i.getBoundingClientRect(),n=[...$('mirror').children].indexOf(i.parentElement);T.blur();cur=n;typed=null;draw();rows(parse()[cur]);open(at,false)};
 $('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('pop').hidden=true;T.blur();choose(b.dataset.b)};
 document.addEventListener('pointerdown',e=>{if(!$('pop').contains(e.target))$('pop').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').hidden=true});
-$('q').oninput=e=>{typed=e.target.value;typedB=typedCut=null;side(parse())};
+$('q').oninput=e=>{typed=e.target.value;typedB=typedCut=null;typedIni=undefined;side(parse())};
 for(const id of['whole','reads','hits'])$(id).onmousedown=e=>e.preventDefault(); // as with the mirror: a blur would redraw the buttons before the click lands
-$('whole').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.cut;if(typed===null)choose(undefined,n);else{typedB=null;typedCut=n;side(parse())}$('whole').querySelector(`[data-cut="${n}"]`)?.focus()};
+$('whole').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ini='ini'in b.dataset,n=ini?undefined:+b.dataset.cut;
+  if(typed===null){if(ini)flip(base(parse()[cur].last),true);else choose(undefined,n)}else{typedB=null;typedCut=n;typedIni=ini;side(parse())}$('whole').querySelector(ini?'[data-ini]':`[data-cut="${n}"]`)?.focus()};
 $('reads').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(typed===null)choose(b.dataset.b);else{typedB=b.dataset.b;side(parse())}};
 $('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;shown[n]=(shown[n]||PAGE)+100;side(parse())};
 // poems by Láyon, used as the examples in the Tulkit and the Info tab
@@ -592,7 +613,7 @@ function start(d){
   if(s&&typeof s.text==='string')Object.assign(S,s);
   if(S.title==='Tahanan'&&S.text.startsWith('Sa dilim ng daanan'))S.title=S.text=''; // the old opening sample, not anyone's draft
   
-  if(S.form==='diona')S.form='diyona';if(!FORMS[S.form])S.form='malaya';if(s?.v!==2||!LV[S.level])S.level=-1;S.v=2;if(!Array.isArray(S.pick))S.pick=[];S.syl??={};if(!Number.isInteger(S.sukat))S.sukat=0;if(typeof S.sesura!=='string')S.sesura='';delete S.count;
+  if(S.form==='diona')S.form='diyona';if(!FORMS[S.form])S.form='malaya';if(s?.v!==2||!LV[S.level])S.level=-1;S.v=2;if(!Array.isArray(S.pick))S.pick=[];S.syl??={};S.ini??={};if(!Number.isInteger(S.sukat))S.sukat=0;if(typeof S.sesura!=='string')S.sesura='';delete S.count;
   T.value=S.text;$('title').value=S.title||='';seg();draw();
 }
 // ---------- the other pages
