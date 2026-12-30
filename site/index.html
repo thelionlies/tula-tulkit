@@ -7,7 +7,7 @@
 <title>Tula Tulkit</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Tula Tulkit, a Filipino poem writing page. You type or paste a poem with its title, copy it out again, and it counts syllables per line, letters the rhyme scheme and finds its level as you write (karaniwan, tudlikan, pantigan, dalisay), checks tanaga, dalit, diyona, awit, villanelle, sonnets and sestina, lets you tap a line's last word to choose its tuldik, and suggests rhymes from a list of about 46,000 words. An info tab is a hands-on explainer of stress, rhyme, meter and forms, and another introduces the developer. Navy header, warm paper, white writing sheet. Also: rhyme finder, meter checker, poetry editor.">
+<meta name="claude:search" content="Tula Tulkit, a Filipino poem writing page. You type or paste a poem with its title, copy it out again, and it counts syllables per line, letters the rhyme scheme and finds its level as you write (karaniwan, tudlikan, pantigan, dalisay), checks tanaga, dalit, diyona, awit, haiku, tanka, villanelle, sonnets and sestina, lets you tap a line's last word to choose its tuldik, and suggests rhymes from a list of about 46,000 words. An info tab is a hands-on explainer of stress, rhyme, meter and forms, and another introduces the developer. Navy header, warm paper, white writing sheet. Also: rhyme finder, meter checker, poetry editor.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <style>
@@ -73,7 +73,7 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 #q{width:100%;font:20px/1.3 var(--serif);margin-bottom:10px}
 #whole:not(:empty){display:grid;gap:6px}#whole .lab,#reads .lab{margin:0}#reads{display:flex;flex-wrap:wrap}#reads .lab{flex:0 0 100%;margin-top:4px}#reads button{flex:1 1 calc(50% - 3px);min-width:min-content;max-width:100%;overflow-wrap:break-word}#whole:not(:empty)+#reads .lab{margin-top:14px}
 #whole button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:18px/1.2 var(--serif);padding:7px 10px}#whole small{flex:none;font:13px/1.4 var(--sans)}#whole span{overflow-wrap:anywhere}
-#any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}.cite{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;max-width:880px;margin:12px 0;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}.cite pre{margin:0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cite button{flex:none}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
+#any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}.cite{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;max-width:880px;margin:12px 0;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}.cite pre{margin:0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cite button{flex:none}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#pause:disabled{opacity:.5}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
 .words{display:flex;flex-wrap:wrap;gap:6px}.words button{font:18px/1.2 var(--serif);padding:4px 11px}.hit{display:flex;max-width:100%}.hit button{border-radius:4px 0 0 4px;overflow-wrap:anywhere}.hit a{display:grid;place-items:center;flex:none;width:32px;border:1px solid var(--line);border-left:0;border-radius:0 4px 4px 0;background:var(--sheet);color:var(--soft);font-size:14px;text-decoration:none}.hit a:hover{color:var(--ink);border-color:var(--acc)}.words .more{font:500 14px var(--sans);color:var(--acc);background:none}
 @media(max-width:700px){#kit{grid-template-columns:minmax(0,1fr)}#page{min-height:62vh}.two{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 16px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror{font-size:18px;padding-right:74px}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -16px}#mirror b{right:-66px}}
@@ -348,6 +348,8 @@ function keys(k,b){
 const LV=[['Karaniwan','Same last vowel (a, e/i, o/u) and same kind of ending: with or without impit, malakas or mahina. Bigkas may differ.'],['Tudlikan','Karaniwan, plus the same bigkas, meaning the same diin (stress) and impit (glottal stop). Both words are malumay, mabilis, malumi or maragsa.'],['Pantigan','Tudlikan, plus the same final vowel-consonant or consonant-vowel.'],['Dalisay','Pantigan, plus the same vowel in the second-to-last syllable.']];
 // name, lines, syllables per line, and for whole-poem forms: rhyme patterns, repeated lines, or rotating end words
 const FORMS={malaya:[''],tanaga:['Tanaga',4,7],dalit:['Dalit',4,8],diyona:['Diyona',3,7],awit:['Awit',4,12],
+  // unrhymed forms, with the syllables of each line
+  haiku:['Haiku',3,0,null,[5,7,5]],tanka:['Tanka',5,0,null,[5,7,5,7,7]],
   villanelle:['Villanelle',19,0,{pat:['abaabaabaabaabaabaa'],rep:{5:0,11:0,17:0,8:2,14:2,18:2},st:[3,3,3,3,3,4],say:'19 lines. Lines 1 and 3 keep coming back.'}],
   shakespearean:['Sonetong Shakespearean',14,0,{pat:['ababcdcdefefgg'],rep:{},even:1,st:[4,4,4,2],say:'14 lines: 4, 4, 4 and 2, all the same length.'}],
   petrarchan:['Sonetong Petrarchan',14,0,{pat:['abbaabbacdecde','abbaabbacdcdcd'],rep:{},even:1,st:[4,4,3,3],say:'14 lines: 8 and 6, all the same length.'}],
@@ -430,7 +432,7 @@ const T=$('text');
 // The one rule for the sesura here is that it falls between words.
 const odd=()=>/[^\d\s\/-]/.test(S.sesura);
 const pauses=()=>{if(odd())return[];const c=(S.sesura.match(/\d+/g)||[]).map(Number);return c.length>1&&c.every(Boolean)?c:[]},total=c=>c.reduce((a,b)=>a+b,0);
-const sized=()=>FORMS[S.form][2]||S.sukat||total(pauses()),fitting=()=>{const c=pauses();return c.length&&total(c)===sized()?c:null};
+const sized=()=>FORMS[S.form][4]?0:FORMS[S.form][2]||S.sukat||total(pauses()),fitting=()=>{const c=pauses();return c.length&&total(c)===sized()?c:null};
 // where a syllable ends inside a word, as a position in its letters; spellings that differ from the sound are split evenly
 function inside(w,k){const of=count(bare(w)),ends=[];let from=0;
   for(const part of w.split('-')){const u=[...part.matchAll(/qu(?=[aeiou])|ng|\p{L}\p{M}*['’]?|./giu)],v=u.map((m,i)=>!/^qu$/i.test(m[0])&&V.includes(bare(m[0])[0])?i:-1).filter(i=>i>=0);
@@ -458,12 +460,13 @@ function draw(){
   const W=F[3];if(W&&st.length){const all=st.flat();all.a=whole(all,F);all.breaks=new Set(st.map(s=>s[0]));st.splice(0,st.length,all)}
   const quad=F[1]===4,lead=W?'':settle(st,quad);
   for(const s of st){s.a??=antas(s,!!F[2]);for(const l of s){const k=W?.ends?bare(l.last):l.keys[S.level<0?Math.max(s.a.n,0):S.level];if(!map.has(k))map.set(k,map.size);l.c=map.get(k)}}
-  cur=Math.min(cur,L.length-1);const size=sized()||(W?.even&&st[0]?.[0].n);
+  cur=Math.min(cur,L.length-1);const lens=new Map;if(F[4])for(const s of st)s.forEach((l,i)=>lens.set(l,F[4][i]));
+  const size=sized()||(W?.even&&st[0]?.[0].n);
   $('mirror').innerHTML=L.map(l=>{
     const edit=l.i===cur&&document.activeElement===T,on=l.i===cur?' class="on"':'';if(!l.last)return`<div${on}>${esc(l.t)}&#8203;</div>`;
     const cuts=pausesIn(l),at=l.t.lastIndexOf(l.last),a=at<0?l.t.length:at,z=at<0?a:a+l.last.length;
-    return`<div${on}><b${l.r.sure?'':' class="q"'}>${letter(l.c)}</b><i class="${size?l.n===size?'good':'bad':''}">${l.n}</i>${ruled(cuts,l.t.slice(0,a),0,a)}<mark${edit?'':' class="show"'}>${ruled(cuts.filter(c=>c.p>a&&c.p<z),l.r.sure&&vowels(l.r.k)>1?mark(l.t.slice(a,z),l.r.b):l.t.slice(a,z),a,z)}</mark>${esc(l.t.slice(z))}</div>`}).join('');
-  const here=(st.find(s=>s.some(l=>l.i===cur))||st.at(-1))?.a.n??-1;LV.forEach((_,i)=>$('lv'+i).classList.toggle('now',i===here));
+    return`<div${on}>${F[4]?'':`<b${l.r.sure?'':' class="q"'}>${letter(l.c)}</b>`}<i class="${lens.get(l)||size?l.n===(lens.get(l)||size)?'good':'bad':''}">${l.n}</i>${ruled(cuts,l.t.slice(0,a),0,a)}<mark${edit?'':' class="show"'}>${ruled(cuts.filter(c=>c.p>a&&c.p<z),l.r.sure&&vowels(l.r.k)>1?mark(l.t.slice(a,z),l.r.b):l.t.slice(a,z),a,z)}</mark>${esc(l.t.slice(z))}</div>`}).join('');
+  const here=F[4]?-1:(st.find(s=>s.some(l=>l.i===cur))||st.at(-1))?.a.n??-1;LV.forEach((_,i)=>$('lv'+i).classList.toggle('now',i===here));
   $('report').innerHTML=st.map((s,j)=>{
     if(W){const{bad,next,rest,n,block}=s.a,more=bad.length-5;
       return`<div><strong>${F[0]}</strong>: ${s.map(l=>(s.breaks.has(l)&&l.no>1?' ':'')+letter(l.c)).join('')}${n>=0?`, <strong>${LV[n][0].toLowerCase()}</strong>`:''}${block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${s.length} of ${F[1]} lines. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}</div>`}
@@ -471,15 +474,15 @@ function draw(){
     const bad=[];
     if(F[1]){
       if(s.length!==F[1])bad.push(`${s.length} line${s.length>1?'s':''} here, the form needs ${F[1]}.`);
-      for(const l of s){if(l.n!==F[2])bad.push(`Line ${l.no} has ${l.n} syllables, needs ${F[2]}.`);}
+      s.forEach((l,i)=>{const n=F[4]?F[4][i]:F[2];if(n&&l.n!==n)bad.push(`Line ${l.no} has ${l.n} syllables, needs ${n}.`)});
       const at=S.level>0?' at '+LV[S.level][0].toLowerCase():'';
       if(quad){if(s.length===4&&!s.a.p)bad.push(`This isn't isahan, sunuran, inipitan or salitan${at}.`);
         else if(s.a.p&&lead&&s.a.p!==lead)bad.push(`This is ${SCHEMES[s.a.p]}, but the poem starts as ${SCHEMES[lead]}.`)}
-      if(j)for(const w of reused(st[j-1],s))bad.push(`The ${w}rhyme is the same as the ${w}rhyme of stanza ${j}.`);
-      if(!quad&&top<Math.max(S.level,0))bad.push(`The lines don't all rhyme${S.level<0?'':' at '+LV[S.level][0].toLowerCase()}.`);
+      if(j&&!F[4])for(const w of reused(st[j-1],s))bad.push(`The ${w}rhyme is the same as the ${w}rhyme of stanza ${j}.`);
+      if(!quad&&!F[4]&&top<Math.max(S.level,0))bad.push(`The lines don't all rhyme${S.level<0?'':' at '+LV[S.level][0].toLowerCase()}.`);
     }
     const more=bad.length-5;
-    return`<div><strong>Stanza ${j+1}</strong>: ${s.map(l=>letter(l.c)).join('')}${s.a.p?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${s.a.n>=0?`, <strong>${LV[s.a.n][0].toLowerCase()}</strong>`:s.length>1?', no rhyme yet':''}${s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}</div>`}).join('');
+    return`<div><strong>Stanza ${j+1}</strong>: ${F[4]?s.map(l=>l.n).join('/'):s.map(l=>letter(l.c)).join('')}${s.a.p&&!F[4]?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${F[4]?'':s.a.n>=0?`, <strong>${LV[s.a.n][0].toLowerCase()}</strong>`:s.length>1?', no rhyme yet':''}${!F[4]&&s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}</div>`}).join('');
   side(L);save();
 }
 // definitions belong to the dictionary, so each word links to its entry there
@@ -576,13 +579,13 @@ $('any').ontoggle=()=>{if(!$('any').open&&S.form!=='malaya'){S.form='malaya';seg
 $('forms').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.f);$(b.id).focus()};
 let applied=null;const wiped=()=>{$('wipe').hidden=($('size').readOnly||!$('size').value)&&!$('pause').value};
 const seg=()=>{const F=FORMS[S.form];if(F[1])$('any').open=true;
-  $('need').textContent=F[3]?F[3].say:S.form==='awit'?'Stanzas of 4 lines, 12 syllables each.':F[1]?`${F[1]} lines of ${F[2]} syllables.`:'';
-  $('forms').innerHTML=[['tanaga'],['dalit'],['diyona'],['awit'],['villanelle'],['shakespearean'],['petrarchan'],['sestina']].map(([k])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${k===S.form}">${FORMS[k][0]}</button>`).join('');
+  $('need').textContent=F[3]?F[3].say:S.form==='awit'?'Stanzas of 4 lines, 12 syllables each.':F[4]?`${F[1]} lines of ${F[4].join('/')} syllables.`:F[1]?`${F[1]} lines of ${F[2]} syllables.`:'';
+  $('forms').innerHTML=[['tanaga'],['dalit'],['diyona'],['awit'],['haiku'],['tanka'],['villanelle'],['shakespearean'],['petrarchan'],['sestina']].map(([k])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${k===S.form}">${FORMS[k][0]}</button>`).join('');
   const c=pauses(),n=sized();
   const now=`${S.sukat}|${S.sesura}`;if(applied!==now){applied=now;$('size').value=S.sukat||'';$('pause').value=S.sesura}
   // a form with its own sukat shows it, locked; the typed one comes back when the form is turned off
-  const z=$('size');if(F[2])z.value=F[2];else if(z.readOnly)z.value=S.sukat||'';z.readOnly=!!F[2];wiped();
-  $('sum2').textContent=odd()?'Invalid characters. Use numbers and /, such as 6/6.':S.sesura.trim()&&!c.length?'A sesura needs at least two parts, such as 6/6.':c.length&&total(c)!==n?`${c.join('/')} adds up to ${total(c)}, not ${n}.`:'';
+  const z=$('size');const own=F[4]?.join('/')||F[2];if(own)z.value=own;else if(z.readOnly)z.value=S.sukat||'';z.readOnly=!!own;$('pause').disabled=!!F[4];wiped();
+  $('sum2').textContent=F[4]?'':odd()?'Invalid characters. Use numbers and /, such as 6/6.':S.sesura.trim()&&!c.length?'A sesura needs at least two parts, such as 6/6.':c.length&&total(c)!==n?`${c.join('/')} adds up to ${total(c)}, not ${n}.`:'';
   $('levels').innerHTML=LV.map((l,i)=>`<button id="lv${i}" data-l="${i}" aria-pressed="${i===S.level}">${l[0]}</button>`).join('')};
 // typing changes nothing until Apply or Enter; what is typed stays in the boxes, even if it is wrong
 $('size').oninput=$('pause').oninput=()=>wiped();
@@ -649,9 +652,10 @@ const cutLine=()=>{const t=$('cut').value,ws=t.trim().split(/\s+/).filter(Boolea
 $('cut').oninput=cutLine;cutLine();
 // anyo
 const NOTE={tanaga:'Four lines of seven syllables, or <strong>pipituhin</strong>.',dalit:'Four lines of eight syllables, or <strong>wawaluhin</strong>.',diyona:'Three lines of seven syllables, all on one rhyme.',awit:'Stanzas of four lines, twelve syllables each.',
+  haiku:'Three lines of five, seven and five syllables.',tanka:'Five lines of five, seven, five, seven and seven syllables.',
   villanelle:'Nineteen lines on two rhymes. Lines 1 and 3 keep returning, marked 1 and 3 here, and close the poem together.',shakespearean:'Three stanzas of four, then a couplet, where the turn in thought usually comes.',petrarchan:'Eight lines, then six, with the turn between them. The last six can also go cdcdcd.',sestina:'Built on six repeating <strong>end words</strong>. The words that end the lines of the first stanza also end the lines of every other stanza, in a new order each time, and the last three lines use all six.'},MIX=[100,10,74,20,88,34,64];
-tabs('kinds',Object.keys(NOTE).map(k=>[k,FORMS[k][0]]),'tanaga',k=>{const[n,a,b,w]=FORMS[k];let i=0,pic;
-  if(b)pic=`<div class="dots" role="img" aria-label="${a} lines of ${b} syllables">${`<p>${'<s></s>'.repeat(b)}</p>`.repeat(a)}</div><p class="cap">One square is one syllable.${a===4?' It can be isahan, sunuran, inipitan or salitan.':''}</p>`;
+tabs('kinds',Object.keys(NOTE).map(k=>[k,FORMS[k][0]]),'tanaga',k=>{const[n,a,b,w,lens]=FORMS[k];let i=0,pic;
+  if(b||lens)pic=`<div class="dots" role="img" aria-label="${a} lines of ${lens?lens.join(', '):b} syllables">${(lens||Array(a).fill(b)).map(x=>`<p>${'<s></s>'.repeat(x)}</p>`).join('')}</div><p class="cap">One square is one syllable.${a===4?' It can be isahan, sunuran, inipitan or salitan.':''}</p>`;
   else{const p=w.ends||w.pat[0];pic=`<div class="pat" role="img" aria-label="${n} pattern">${w.st.map((c,s)=>`<div>${Array.from({length:c},()=>{const x=i++,end=w.ends&&s===6,t=end?['be','dc','fa'][x-36]:p[x],o=w.rep&&(w.rep[x]??(x in{0:1,2:1}&&k==='villanelle'?x:undefined)),m=end?10:MIX['abcdefg'.indexOf(t)];return`<span style="background:color-mix(in srgb,var(--navy) ${m}%,var(--sheet));color:${m>50?'#f6f4ee':'var(--ink)'}">${w.ends?t.toUpperCase():t}${o!==undefined?`<sup>${o+1}</sup>`:''}</span>`}).join('')}</div>`).join('')}</div><p class="cap">Each column is a stanza, read downward. ${w.ends?'Each capital letter is an end word.':'Lines with the same letter rhyme.'}</p>`}
   const v=POEM[k];$('kind').innerHTML=`<p>${NOTE[k]}</p><div class="both">${v?`<blockquote>${v[1].replace(/\n/g,'<br>')}<cite>${v[0]}, from 21st Century Maligno by Láyon</cite></blockquote>`:''}<div>${pic}</div></div>`});
 const route=()=>{const id=location.hash.slice(1),part=['bigkas','tugma','sukat','anyo'].includes(id),v=part?'info':['info','about'].includes(id)?id:'tulkit';
