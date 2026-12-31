@@ -23,7 +23,7 @@ h1{font:500 32px/1 var(--serif);letter-spacing:-.01em;margin:0}h1 a{display:flex
 h2{font:500 21px/1.3 var(--serif);margin:0 0 8px}
 h3{font:600 14px/1.4 var(--sans);color:var(--acc);margin:16px 0 6px}
 p{margin:0}
-button,input{font:500 15px/1.3 var(--sans);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:4px 12px}
+button,input,:where(textarea.wide){font:500 15px/1.3 var(--sans);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:4px 12px}
 button{cursor:pointer}button:hover{border-color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 header :focus-visible{outline-color:#fff}
@@ -86,7 +86,7 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 
 .sq{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.sq span{font:17px/1 var(--serif);padding:9px 10px;background:var(--side)}.sq span.w{margin-left:10px}.sq span.w:first-child{margin-left:0}
 .sq strong{font:500 22px/36px var(--serif);margin-left:14px}.sq span.w{margin-left:8px}
-.wide{width:100%;max-width:560px;font:21px/1.3 var(--serif);margin-top:14px}
+.wide{resize:none;display:block;width:100%;max-width:560px;font:21px/1.4 var(--serif);margin-top:14px}
 .odd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 28px;margin-top:18px}.odd .sq{margin:4px 0 0}.odd strong{font-size:18px}
 .four{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px 28px;margin-top:22px}.four h4{font:600 15px/1.4 var(--sans);color:var(--acc);margin:0}.four b{font:500 30px/1.3 var(--serif)}.four .sq{margin:4px 0 8px}.four .sq .hit{background:var(--navy);color:#f6f4ee}.four .sq i{width:5px;background:var(--bad)}.four p{font-size:16px;line-height:1.45;margin:0}
 .duo{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px 24px}.duo>p{grid-column:1/-1;margin:0!important}
@@ -240,9 +240,9 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <h2>Sukat</h2>
 <p>While tugma, or rhyme, concerns the end of a line, <strong>sukat</strong> concerns its whole length. It is the number of syllables, or <strong>pantig</strong>, in a line, and it can be either <strong>pares</strong> (even) or <strong>gansal</strong> (odd). Counting it is fairly simple, since almost every vowel in Filipino is one syllable.</p>
 </div><div>
-<input id="line" class="wide" value="Kung hindi ukol, hindi bubukol." aria-label="Line to count" autocomplete="off" spellcheck="false">
-<div class="sq" id="count1" aria-live="polite"></div>
-<p id="named" aria-live="polite"></p>
+<textarea id="line" class="wide" rows="2" aria-label="Lines to count" autocomplete="off" spellcheck="false">Kung hindi ukol,
+hindi bubukol.</textarea>
+<div id="count1" aria-live="polite"></div>
 </div></div>
 <div class="step"><div>
 <h3>Exceptions</h3>
@@ -289,7 +289,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
   howpublished = {\url{https://thelionlies.github.io/tula-tulkit/}},
   note = {Web application}
 }</pre><button aria-label="Copy the Tulkit citation">Copy</button></div>
-<p>For specific information about traditional Filipino poetry, please cite Almario or Rizal instead.</p>
+<p>For specific information about traditional Filipino poetry, please cite Almario, Santos, or Rizal instead.</p>
 </article>
 </main>
 <div id="tip" role="tooltip" hidden></div>
@@ -413,28 +413,33 @@ function settle(st,same){const all=st.map(schemes),top=o=>Object.keys(o).sort((a
 function reused(s,t){const P=x=>x.a.p||(x.length===3&&x.a.n>=0&&x.every(l=>l.keys[0]===x[0].keys[0])?'aaa':''),p=P(s),q=P(t);
   return p&&q?['a','b'].filter(c=>p.includes(c)&&q.includes(c)&&level(s[p.indexOf(c)].keys,t[q.indexOf(c)].keys)>=0).map(c=>p.includes('b')||q.includes('b')?c==='a'?'first ':'second ':''):[]}
 // Whole-poem forms: compare each line with the line it answers to, then find the highest antas every pair holds.
+// the place of a row of the sheet in a form: its line, stanza and position there; null for the empty row between stanzas
+const lay=(F,r)=>{const z=F[3]&&!F[3].chain?F[3].st:null,m=F[3]?3:F[1];if(!z){const k=Math.floor(r/(m+1)),i=r%(m+1);return i<m?{no:k*m+i,k,i}:null}
+  let n=0;for(let k=0;k<z.length;k++){if(r<z[k])return{no:n+r,k,i:r};if(r===z[k])return null;r-=z[k]+1;n+=z[k]}return null};
+// the first written line, other than line i, that shares its letter in the pattern
+const kin=(s,p,i)=>s.findIndex((l,j)=>l&&j!==i&&p[j]===p[i]);
 function whole(s,F){
   let w=F[3],shut=false;const N=s.length;
   if(w.chain){ // the last stanza is a full tercet, one closing line, or a couplet on the middle rhyme before it
     const p=Array.from({length:N+1},(_,i)=>String.fromCharCode(97+Math.floor(i/3)+(i%3===1))).join(''),c=p.slice(0,N-1)+p[N-2],
-      rhymes=N>4&&N%3===2&&level(s[N-4].keys,s[N-2].keys)>=0&&level(s[N-2].keys,s[N-1].keys)>=0;
+      rhymes=N>4&&N%3===2&&s[N-4]&&s[N-2]&&level(s[N-4].keys,s[N-2].keys)>=0&&level(s[N-2].keys,s[N-1].keys)>=0;
     shut=N>3&&N%3===1||rhymes;w={...w,pat:[rhymes?c:p]};F=[F[0],N+(shut?0:1),0,w]}
-  const no=l=>s.indexOf(l)+1,bad=[],rest=F[1]-s.length;let n=-1,block=[],next='',pat;
+  const no=l=>s.indexOf(l)+1,bad=[],rest=F[1]-s.filter(l=>l).length,h=[...s,0].findIndex(l=>!l);let n=-1,block=[],next='',pat;
   if(w.ends){
-    s.forEach((l,i)=>{if(i>5&&i<36){const o=s['abcdef'.indexOf(w.ends[i])];if(bare(l.last)!==bare(o.last))bad.push(`Line ${i+1} should end with \u201c${esc(bare(o.last))}\u201d.`)}});
-    if(s.length>=39){const e=new Set(s.slice(36,39).flatMap(l=>l.w.map(bare)));for(const o of s.slice(0,6))if(!e.has(bare(o.last)))bad.push(`The last three lines still need \u201c${esc(bare(o.last))}\u201d.`)}
-    if(s.length>5&&s.length<36)next=`Line ${s.length+1} ends with \u201c${esc(bare(s['abcdef'.indexOf(w.ends[s.length])].last))}\u201d.`;
-    else if(s.length>35&&rest>0)next='The last three lines use all six end words.';
+    s.forEach((l,i)=>{if(i>5&&i<36){const j=kin(s,w.ends,i),o=s[j];if(j>=0&&j<i&&bare(l.last)!==bare(o.last))bad.push(`Line ${i+1} should end with \u201c${esc(bare(o.last))}\u201d.`)}});
+    if(s[36]&&s[37]&&s[38]){const e=new Set(s.slice(36,39).flatMap(l=>l.w.map(bare)));for(const o of s.slice(0,6))if(o&&!e.has(bare(o.last)))bad.push(`The last three lines still need \u201c${esc(bare(o.last))}\u201d.`)}
+    if(h>5&&h<36)next=`Line ${h+1} ends with \u201c${esc(bare(s['abcdef'.indexOf(w.ends[h])].last))}\u201d.`;
+    else if(h>35&&rest>0)next='The last three lines use all six end words.';
   }else{
-    const text=l=>l.w.map(bare).join(' '),off=(p,n)=>s.filter((l,i)=>i<F[1]&&p.indexOf(p[i])<i&&level(s[p.indexOf(p[i])].keys,l.keys)<n);
-    const p=pat=w.pat.map(p=>[off(p,0).length,p]).sort((a,b)=>a[0]-b[0])[0][1],pairs=s.some((l,i)=>i<F[1]&&p.indexOf(p[i])<i),aim=Math.max(S.level,0);
+    const text=l=>l.w.map(bare).join(' '),mate=(p,i)=>{const j=i<F[1]?kin(s,p,i):-1;return j<i?j:-1},off=(p,n)=>s.filter((l,i)=>mate(p,i)>=0&&level(s[mate(p,i)].keys,l.keys)<n);
+    const p=pat=w.pat.map(p=>[off(p,0).length,p]).sort((a,b)=>a[0]-b[0])[0][1],pairs=s.some((l,i)=>mate(p,i)>=0),aim=Math.max(S.level,0);
     if(pairs&&!off(p,0).length){n=3;while(off(p,n).length)n--;if(n<3){block=off(p,n+1);if(block.length>2)block=[]}}
-    s.forEach((l,i)=>{const o=w.rep[i];if(o!==undefined&&text(l)!==text(s[o]))bad.push(`Line ${i+1} should repeat line ${o+1}.`)});
-    for(const l of off(p,aim)){const i=no(l)-1;if(w.rep[i]===undefined)bad.push(`Line ${i+1} should rhyme with line ${p.indexOf(p[i])+1}${S.level>0?' at '+LV[S.level][0].toLowerCase():''}.`)}
-    if(rest>0){const i=s.length,o=w.rep[i],q=p.indexOf(p[i]);next=`Line ${i+1} ${o!==undefined?`repeats line ${o+1}`:q<i?`rhymes with line ${q+1}`:'starts a new rhyme'}.`}
+    s.forEach((l,i)=>{const o=w.rep[i];if(s[o]&&text(l)!==text(s[o]))bad.push(`Line ${i+1} should repeat line ${o+1}.`)});
+    for(const l of off(p,aim)){const i=no(l)-1;if(w.rep[i]===undefined)bad.push(`Line ${i+1} should rhyme with line ${mate(p,i)+1}${S.level>0?' at '+LV[S.level][0].toLowerCase():''}.`)}
+    if(rest>0){const i=h,o=w.rep[i],q=kin(s,p,i);next=`Line ${i+1} ${o!==undefined?`repeats line ${o+1}`:q>=0?`rhymes with line ${q+1}`:'starts a new rhyme'}.`}
   }
-  if(w.chain){if(N%3===0)next+=' It can also be the last line.';s.sizes.slice(0,-1).forEach((x,i)=>{if(x!==3)bad.push(`Stanza ${i+1} has ${x} line${x>1?'s':''}, needs 3.`)})}
-  if(w.even&&!sized())s.forEach((l,i)=>{if(l.n!==s[0].n)bad.push(`Line ${i+1} has ${l.n} syllables, but line 1 has ${s[0].n}.`)});
+  if(w.chain){if(N%3===0&&h===N)next+=' It can also be the last line.';s.sizes.slice(0,-1).forEach((x,i)=>{if(x!==3)bad.push(`Stanza ${i+1} has ${x} line${x>1?'s':''}, needs 3.`)})}
+  if(w.even&&!sized()){const o=s.find(l=>l);s.forEach((l,i)=>{if(l.n!==o.n)bad.push(`Line ${i+1} has ${l.n} syllables, but line ${no(o)} has ${o.n}.`)})}
   if(rest<0)bad.unshift(`${s.length} lines here, the form has ${F[1]}.`);
   return{n,block,bad,next,rest,pat};
 }
@@ -497,56 +502,65 @@ function meter(all){const n=sized(),c=fitting(),own=FORMS[S.form][2],bad=[];if(!
     else for(const x of pausesIn(l))if(x.w)bad.push(`Line ${l.no}: ${c.join('/')} divides “${esc(x.w)}”.`)}
   if(bad.length)return`<ul class="sukat">${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${bad.length>5?`<li>And ${bad.length-5} more.</li>`:''}</ul>`;
   const every=all.every(l=>l.n===n);return`<p class="good sukat">${[own?'':`Every line has ${n} syllables.`,c&&`${c.join('/')} falls between words in ${every?'every line':`the lines with ${n} syllables`}.`].filter(Boolean).join(' ')}</p>`}
-// what the lines still to be written need, shown faintly in the sheet once an anyo is picked: {no, say}, or null for a stanza break
-function guide(st,L,lead){const F=FORMS[S.form],W=F[3];if(!F[1])return[];
-  let k=0;while(k<L.length&&!L[L.length-1-k].t.trim())k++;
-  const done=st.reduce((a,s)=>a+s.length,0),cap=t=>t&&t[0].toUpperCase()+t.slice(1),out=[],put=(i,no,n,rhyme)=>out.push({no,say:cap([n?`${n} syllables`:'',rhyme].filter(Boolean).join(', '))});
-  if(!W){let s=st.at(-1),full=s&&s.length>=F[1];if(s&&full&&k<2)return[];if(!s||k>1)s=[];
-    const p=F[1]===3&&!F[4]?'aaa':F[1]===4&&(lead||'');
-    for(let i=s.length;i<F[1];i++){const q=p?p.indexOf(p[i]):i;put(i,done+i-s.length+1,F[4]?F[4][i]:F[2],q<i?`rhymes with line ${done-s.length+q+1}`:'')}
-    return out}
-  const s=st[0]||[],N=s.length;if(N&&(s.a.rest<1))return[];
-  const total=W.chain?N+3-N%3:F[1],p=W.chain?Array.from({length:total},(_,i)=>String.fromCharCode(97+Math.floor(i/3)+(i%3===1))).join(''):W.ends||s.a?.pat||W.pat[0],starts=new Set;
-  if(W.chain)for(let i=3;i<total;i+=3)starts.add(i);else W.st.reduce((a,x)=>{starts.add(a);return a+x},0);starts.delete(0);
-  const n=sized()||(W.even&&s[0]?.n);
-  for(let i=N;i<total;i++){if(starts.has(i)&&(i>N||k<2))out.push(null);const r=W.rep?.[i];
-    if(W.ends){const o=i<36?'abcdef'.indexOf(p[i]):-1;put(i,i+1,n,i>35?'use two of the end words':i<6?'a new end word':s[o]?`ends with “${bare(s[o].last)}”`:`ends like line ${o+1}`);continue}
-    const q=p.indexOf(p[i]);put(i,i+1,n,r!==undefined?`repeats line ${r+1}`:q<i?`rhymes with line ${q+1}`:i?'new rhyme':n?'':'any length')}
-  return out}
+// what the lines still to be written need, shown faintly in the sheet once an anyo is picked: {no, say} for each row that has one.
+// When every line sits in a place of the form (placed), any empty place has a guide; otherwise only the lines after the last one do.
+function guide(st,L,lead){const F=FORMS[S.form],W=F[3],g=[];if(!F[1])return g;
+  const blank=r=>!L[r]?.t.trim(),end=L.length-1,line=(no,n,rhyme)=>{const t=[n?`${n} syllables`:'',rhyme].filter(Boolean).join(', ');return{no,say:t&&t[0].toUpperCase()+t.slice(1)}};
+  let k=0;while(k<L.length&&blank(end-k))k++;
+  if(!W){const p=F[1]===3&&!F[4]?'aaa':F[1]===4&&lead||'';
+    const ask=(s,i,base)=>{const o=p&&s.find(l=>l.at!==i&&p[l.at]===p[i]),q=p?p.indexOf(p[i]):i;return line(base+i+1,F[4]?F[4][i]:F[2],o?`rhymes with line ${o.no}`:q<i?`rhymes with line ${base+q+1}`:'')};
+    if(placed){const z=lay(F,end),to=z?end+F[1]-1-z.i:end;for(let r=0;r<=to;r++){const a=lay(F,r);if(a&&blank(r))g[r]=ask(st.find(s=>s.k===a.k)||[],a.i,a.no-a.i)}return g}
+    let s=st.at(-1);const done=st.reduce((a,s)=>a+s.length,0);if(s&&s.length>=F[1]&&k<2)return g;if(!s||k>1)s=[];
+    for(let i=s.length,r=k?end:end+1;i<F[1];i++)g[r++]=ask(s,i,done-s.length);
+    return g}
+  const s=st[0]||[],N=s.length,seen=placed&&lay(F,end)?.no+1||0;if(N&&s.a.rest<1)return g;
+  const total=W.chain?Math.max(N+3-N%3,Math.ceil(seen/3)*3):F[1],p=W.chain?Array.from({length:total},(_,i)=>String.fromCharCode(97+Math.floor(i/3)+(i%3===1))).join(''):W.ends||s.a?.pat||W.pat[0],
+    n=sized()||(W.even&&s.find(l=>l)?.n);
+  const ask=i=>{const q=p.indexOf(p[i]),o=kin(s,p,i),e=W.rep?.[i]??s.findIndex((l,j)=>l&&W.rep?.[j]===i);
+    if(W.ends)return line(i+1,n,i>35?'use two of the end words':o>=0&&o<36?`ends with “${bare(s[o].last)}”`:i<6?'a new end word':`ends like line ${q+1}`);
+    return line(i+1,n,e>=0?`repeats line ${e+1}`:o>=0?`rhymes with line ${o+1}`:q<i?`rhymes with line ${q+1}`:i?'new rhyme':n?'':'any length')};
+  if(placed){for(let r=0,i=0;i<total;r++){const a=lay(F,r);if(!a)continue;i=a.no+1;if(blank(r))g[r]=ask(a.no)}return g}
+  const starts=new Set;if(W.chain)for(let i=3;i<total;i+=3)starts.add(i);else W.st.reduce((a,x)=>{starts.add(a);return a+x},0);starts.delete(0);
+  for(let i=N,r=k?end:end+1;i<total;i++){if(starts.has(i)&&(i>N||k<2))r++;g[r++]=ask(i)}
+  return g}
+let placed=false; // whether every line of the poem sits in a place of the chosen form, so that empty rows count as lines still to be written
 function draw(){
   const L=parse(),F=FORMS[S.form],map=new Map;$('try').hidden=!!S.text.trim();$('hint').hidden=!S.text.trim();$('clear').hidden=!S.text.trim()&&!S.title.trim();label();
   
-  const st=[];let g=null;for(const l of L){if(!l.t.trim()){g=null;continue}if(!l.last)continue;if(!g)st.push(g=[]);g.push(l)}
-  let no=0;for(const s of st)for(const l of s)l.no=++no;
-  const W=F[3];if(W&&st.length){const all=st.flat();all.sizes=st.map(s=>s.length);all.a=whole(all,F);all.breaks=new Set(st.map(s=>s[0]));st.splice(0,st.length,all)}
+  const W=F[3],st=[],at=F[1]?L.map(l=>lay(F,l.i)):[];let g=null,no=0;placed=!!F[1]&&L.every(l=>!l.t.trim()||at[l.i]);
+  for(const l of L){if(!l.t.trim()){if(!placed)g=null;continue}if(!l.last)continue;const a=at[l.i];
+    if(!g||placed&&g.k!==a.k){st.push(g=[]);g.k=placed?a.k:st.length-1}
+    l.at=placed?a.i:g.length;l.no=placed?a.no+1:++no;g.push(l)}
+  if(W&&st.length){const all=[];for(const l of st.flat())all[l.no-1]=l;all.sizes=placed?[]:st.map(s=>s.length);all.a=whole(all,F);all.breaks=new Set(placed?at.filter(a=>a&&!a.i).map(a=>a.no):st.map(s=>s[0].no-1));st.splice(0,st.length,all)}
   const quad=F[1]===4,lead=W?'':settle(st,quad);
-  for(const s of st){s.a??=antas(s,!!F[2]);for(const l of s){const k=W?.ends?bare(l.last):l.keys[S.level<0?Math.max(s.a.n,0):S.level];if(!map.has(k))map.set(k,map.size);l.c=map.get(k)}}
-  cur=Math.min(cur,L.length-1);const lens=new Map;if(F[4])for(const s of st)s.forEach((l,i)=>lens.set(l,F[4][i]));
-  const size=sized()||(W?.even&&st[0]?.[0].n);
-  // the first guide fills the empty line the writer is on, like a placeholder; the rest follow it
-  const more=guide(st,L,lead),row=g=>g?`<em data-n="${g.no}">${esc(g.say)}</em>`:'',hold=more.length&&!L.at(-1).t.trim()?more.shift():null;T.placeholder=F[1]?'':FIRST;
+  for(const s of st){s.a??=antas(s,!!F[2]);for(const l of s){if(!l)continue;const k=W?.ends?bare(l.last):l.keys[S.level<0?Math.max(s.a.n,0):S.level];if(!map.has(k))map.set(k,map.size);l.c=map.get(k)}}
+  cur=Math.min(cur,L.length-1);const lens=new Map;if(F[4])for(const s of st)for(const l of s)lens.set(l,F[4][l.at]);
+  const size=sized()||(W?.even&&st[0]?.find(l=>l).n);
+  // a guide fills its empty row like a placeholder; the rows past the end of the text are added below
+  const more=guide(st,L,lead),row=g=>g?`<em data-n="${g.no}">${esc(g.say)}</em>`:'';T.placeholder=F[1]?'':FIRST;
   $('mirror').innerHTML=L.map(l=>{
-    const edit=l.i===cur&&document.activeElement===T,on=l.i===cur?' class="on"':'';if(!l.last)return`<div${on}>${esc(l.t)}&#8203;${l===L.at(-1)?row(hold):''}</div>`;
+    const edit=l.i===cur&&document.activeElement===T,on=l.i===cur?' class="on"':'';if(!l.last)return`<div${on}>${esc(l.t)}&#8203;${row(more[l.i])}</div>`;
     const cuts=pausesIn(l),at=l.t.lastIndexOf(l.last),a=at<0?l.t.length:at,z=at<0?a:a+l.last.length;
-    return`<div${on} data-n="${l.no}"><b${l.r.sure?'':' class="q"'}>${letter(l.c)}</b><i class="${lens.get(l)||size?l.n===(lens.get(l)||size)?'good':'bad':''}">${l.n}</i>${ruled(cuts,l.t.slice(0,a),0,a)}<mark${edit?'':' class="show"'}>${ruled(cuts.filter(c=>c.p>a&&c.p<z),l.r.sure&&vowels(l.r.k)>1?mark(l.t.slice(a,z),l.r.b):l.t.slice(a,z),a,z)}</mark>${esc(l.t.slice(z))}</div>`}).join('')+more.map(g=>`<div>${row(g)}</div>`).join('');
+    return`<div${on} data-n="${l.no}"><b${l.r.sure?'':' class="q"'}>${letter(l.c)}</b><i class="${lens.get(l)||size?l.n===(lens.get(l)||size)?'good':'bad':''}">${l.n}</i>${ruled(cuts,l.t.slice(0,a),0,a)}<mark${edit?'':' class="show"'}>${ruled(cuts.filter(c=>c.p>a&&c.p<z),l.r.sure&&vowels(l.r.k)>1?mark(l.t.slice(a,z),l.r.b):l.t.slice(a,z),a,z)}</mark>${esc(l.t.slice(z))}</div>`}).join('')+Array.from(more).slice(L.length).map(g=>`<div>${row(g)}</div>`).join('');
   const here=(st.find(s=>s.some(l=>l.i===cur))||st.at(-1))?.a.n??-1;LV.forEach((_,i)=>$('lv'+i).classList.toggle('now',i===here));
   $('report').innerHTML=st.map((s,j)=>{
-    if(W){const{bad,next,rest,n,block}=s.a,more=bad.length-5;
-      return`<div><strong>${F[0]}</strong>: ${s.map(l=>(s.breaks.has(l)&&l.no>1?' ':'')+letter(l.c)).join('')}${n>=Math.max(S.level,0)?`, <strong>${LV[S.level<0?n:S.level][0].toLowerCase()}</strong>`:''}${S.level<0&&block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${W.chain?`${s.length} line${s.length>1?'s':''}`:`${s.length} of ${F[1]} lines`}. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}${meter(s)}</div>`}
+    if(W){const{bad,next,rest,n,block}=s.a,more=bad.length-5,has=s.filter(l=>l);
+      return`<div><strong>${F[0]}</strong>: ${Array.from(s,(l,i)=>(i&&s.breaks.has(i)?' ':'')+(l?letter(l.c):'_')).join('')}${n>=Math.max(S.level,0)?`, <strong>${LV[S.level<0?n:S.level][0].toLowerCase()}</strong>`:''}${S.level<0&&block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${W.chain?`${has.length} line${has.length>1?'s':''}`:`${has.length} of ${F[1]} lines`}. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}${meter(has)}</div>`}
+    const each=f=>Array.from({length:s.at(-1).at+1},(_,i)=>{const l=s.find(l=>l.at===i);return l?f(l):'_'});
     let top=3;for(const l of s)top=Math.min(top,level(s[0].keys,l.keys));
     const bad=[];
     if(F[1]){
       if(s.length!==F[1])bad.push(`${s.length} line${s.length>1?'s':''} here, the form needs ${F[1]}.`);
-      s.forEach((l,i)=>{const n=F[4]?F[4][i]:F[2];if(n&&l.n!==n)bad.push(`Line ${l.no} has ${l.n} syllables, needs ${n}.`)});
+      s.forEach(l=>{const n=F[4]?F[4][l.at]:F[2];if(n&&l.n!==n)bad.push(`Line ${l.no} has ${l.n} syllables, needs ${n}.`)});
       const at=S.level>0?' at '+LV[S.level][0].toLowerCase():'';
       if(quad){if(s.length===4&&!s.a.p)bad.push(`This isn't isahan, sunuran, inipitan or salitan${at}.`);
         else if(s.a.p&&lead&&s.a.p!==lead)bad.push(`This is ${SCHEMES[s.a.p]}, but the poem starts as ${SCHEMES[lead]}.`)}
-      if(j&&!F[4])for(const w of reused(st[j-1],s))bad.push(`The ${w}rhyme is the same as the ${w}rhyme of stanza ${j}.`);
+      if(j&&!F[4]&&st[j-1].k===s.k-1)for(const w of reused(st[j-1],s))bad.push(`The ${w}rhyme is the same as the ${w}rhyme of stanza ${s.k}.`);
       if(!quad&&!F[4]&&top<Math.max(S.level,0))bad.push(`The lines don't all rhyme${S.level<0?'':' at '+LV[S.level][0].toLowerCase()}.`);
     }
     // a selected antas is the only one the stanza is read at; with none selected, the highest it reaches is named
     const more=bad.length-5,got=S.level<0?s.a.n:new Set(s.map(l=>l.keys[S.level])).size<s.length?S.level:-1;
-    return`<div><strong>Stanza ${j+1}</strong>: ${F[4]?s.map(l=>l.n).join('/')+', ':''}${s.map(l=>letter(l.c)).join('')}${s.a.p&&!F[4]?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${got>=0?`, <strong>${LV[got][0].toLowerCase()}</strong>`:s.length>1&&!F[4]?S.level<0?', no rhyme yet':`, no rhyme at ${LV[S.level][0].toLowerCase()}`:''}${!F[4]&&S.level<0&&s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}${meter(s)}</div>`}).join('');
+    return`<div><strong>Stanza ${s.k+1}</strong>: ${F[4]?each(l=>l.n).join('/')+', ':''}${each(l=>letter(l.c)).join('')}${s.a.p&&!F[4]?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${got>=0?`, <strong>${LV[got][0].toLowerCase()}</strong>`:s.length>1&&!F[4]?S.level<0?', no rhyme yet':`, no rhyme at ${LV[S.level][0].toLowerCase()}`:''}${!F[4]&&S.level<0&&s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}${meter(s)}</div>`}).join('');
   {const i=st.findIndex(s=>s.some(l=>l.i===cur)),d=$('report').children[i];if(d)$('puna').scrollTop=i?d.offsetTop-14:0} // the comments follow the stanza being written
   side(L);status();save();
 }
@@ -623,8 +637,16 @@ function put(s,all){T.focus();if(all)T.select();
   if(!ok)T.setRangeText(s,T.selectionStart,T.selectionEnd,'end');
   if(S.text!==T.value)setText(T.value);if(all)S.pick=[];typed=null;if(all){cur=0;T.setSelectionRange(0,0)}else cur=T.value.slice(0,T.selectionStart).split('\n').length-1;draw()}
 T.oninput=()=>{$('pop').hidden=true;$('msg').hidden=true;setText(T.value);typed=null;cur=T.value.slice(0,T.selectionStart).split('\n').length-1;draw()};
+// put the caret on a row, adding the empty rows before it when the text does not reach it yet
+function goto(r){const a=T.value.split('\n'),z=a.slice(0,r+1).join('\n').length;T.setSelectionRange(z,z);if(r<a.length)caret();else put('\n'.repeat(r-a.length+1))}
+// in a chosen form, Enter goes to the next line of the form, past the space between stanzas
+T.addEventListener('beforeinput',e=>{if(!placed||e.inputType!=='insertLineBreak'||T.selectionStart!==T.selectionEnd)return;
+  const F=FORMS[S.form],a=T.value.split('\n'),r=T.value.slice(0,T.selectionStart).split('\n').length-1;if(T.selectionStart!==a.slice(0,r+1).join('\n').length)return;
+  const n=lay(F,r+1)?r+1:r+2;if(!lay(F,n)||a[r].trim()&&a[n]?.trim())return;e.preventDefault();goto(n)});
 T.onkeyup=caret;T.onfocus=T.onblur=()=>draw();
 T.onclick=e=>{caret();const m=$('mirror').children[cur]?.querySelector('mark'),l=parse()[cur],P=$('pop');P.hidden=true;
+  if(T.selectionStart===T.selectionEnd){const d=[...$('mirror').children],guided=x=>x?.querySelector('em'),r=d.findIndex(x=>{const b=x.getBoundingClientRect();return e.clientY>=b.top&&e.clientY<b.bottom});
+    if(r>=T.value.split('\n').length&&guided(d[r]))return goto(placed?r:d.findIndex(guided))}
   if(!m||options(l.r).length<2&&!linker(l)||T.selectionStart!==T.selectionEnd)return;
   const at=[...m.getClientRects()].find(c=>e.clientX>=c.left-4&&e.clientX<=c.right+4&&e.clientY>=c.top-6&&e.clientY<=c.bottom+6);if(!at)return;
   $('picks').innerHTML=choices(l.r);$('link').innerHTML=linker(l);open(at,true)};
@@ -757,8 +779,8 @@ const PUT={a:['báyan','lában','kánan','tahánan'],b:['pusò','punò']},WIDE=[
 tabs('ways',Object.entries(SCHEMES).map(([p,n])=>[p,`${n[0].toUpperCase()+n.slice(1)} (${p})`]),'aaaa',p=>{const n={a:0,b:0};$('stz').innerHTML=`<div>${[...p].map((c,i)=>`<p class="${c}"><s style="width:${WIDE[i]}%"></s><b>${PUT[c][n[c]++]}</b><i>${c}</i></p>`).join('')}</div>`});
 // sukat
 const NAMED={5:'lilimahin',7:'pipituhin',8:'wawaluhin',12:'lalabindalawahin',16:'lalabing-animin'};
-const lineCount=()=>{const w=words($('line').value),n=w.reduce((a,x)=>a+vowels(bare(x)),0);$('count1').innerHTML=w.map(syl).join('')+`<strong>${n}</strong>`;
-  $('named').textContent=n?`${n} syllable${n>1?'s':''}, ${n%2?'gansal (odd)':'pares (even)'}.${NAMED[n]?` Also called ${NAMED[n]}.`:''}`:''};
+const lineCount=()=>{const a=$('line').value.split('\n');$('line').rows=Math.max(2,a.length);$('count1').innerHTML=a.map(t=>{const w=words(t),n=w.reduce((a,x)=>a+vowels(bare(x)),0);
+  return n?`<div class="sq">${w.map(syl).join('')}<strong>${n}</strong></div><p>${n} syllable${n>1?'s':''}, ${n%2?'gansal (odd)':'pares (even)'}.${NAMED[n]?` Also called ${NAMED[n]}.`:''}</p>`:''}).join('')};
 $('line').oninput=lineCount;lineCount();
 $('odd').innerHTML=['ng','mga','Baguio','Quiapo','Quezon','Miguel','Aurora','Juan'].map(w=>`<div><strong>${w}</strong><div class="sq">${syl(w)}</div></div>`).join('');
 const CUTS={8:[[4,4]],12:[[6,6],[4,4,4]],16:[[8,8],[4,4,4,4]]},FORE='kapagka nang upang at kung ang si ni kay kina ng sa ay'.split(' '),BACK='ba daw raw din rin mo ko ka nila nito'.split(' ');
