@@ -393,10 +393,10 @@ function antas(s,one){
   return{n,block:block.length<=2&&block.length<s.length/2?block:[]};
 }
 // Rhyme schemes of a four-line stanza. A stanza can read as more than one (aaaa at karaniwan, abab at pantigan),
-// so keep every scheme it holds with the highest antas for each.
+// so keep every scheme it holds with the highest antas for each. A selected antas settles it: only the scheme read at that antas counts.
 const SCHEMES={aaaa:'isahan',aabb:'sunuran',abba:'inipitan',abab:'salitan'};
 function schemes(s){const o={};if(s.length!==4)return o;
-  for(let n=Math.max(S.level,0);n<4;n++){const seen=[],p=s.map(l=>{const k=l.keys[n];if(!seen.includes(k))seen.push(k);return'abcd'[seen.indexOf(k)]}).join('');if(SCHEMES[p])o[p]=n}
+  for(let n=Math.max(S.level,0);n<4;n++){const seen=[],p=s.map(l=>{const k=l.keys[n];if(!seen.includes(k))seen.push(k);return'abcd'[seen.indexOf(k)]}).join('');if(SCHEMES[p]&&(S.level<0||n===S.level||p in o))o[p]=n}
   return o}
 function hold(s,p,n){let block=[];
   if(n<3)for(const c of new Set(p)){const g=s.filter((_,i)=>p[i]===c),size=l=>g.filter(x=>x.keys[n+1]===l.keys[n+1]).length,big=Math.max(...g.map(size));if(big<g.length)block.push(...g.filter(l=>size(l)<big||big===1))}
