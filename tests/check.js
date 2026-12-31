@@ -7,11 +7,13 @@ const FORM='https://docs.google.com/forms/d/e/TEST/viewform?usp=pp_url&entry.1=S
 const server=http.createServer((q,s)=>{const f=['/words.json','/kwf.json','/multi.html'].includes(q.url)?q.url.slice(1):'index.html';s.setHeader('content-type',f.endsWith('json')?'application/json':'text/html');const t=fs.readFileSync(path.join(root,f),'utf8');s.end(f==='index.html'?t.replace(/const FORM='[^']*'/,()=>`const FORM='${FORM}'`):t)}).listen(0,async()=>{
   const b=await chromium.launch(),p=await b.newPage({viewport:{width:1180,height:860}});p.setDefaultTimeout(8000);p.on('pageerror',e=>ok('no script errors',e.message,''));
   await p.goto(`http://localhost:${server.address().port}/`);await p.waitForFunction(()=>!/Loading/.test(document.getElementById('known').textContent));await p.waitForTimeout(1200);
+  const fresh=async()=>{await p.click('#clear');if(await p.isVisible('#sure'))await p.click('#sure')};
   const report=async()=>(await p.innerText('#report')).replace(/\s+/g,' ');
   ok('empty page offers Paste',await p.innerText('#copy'),'Paste');
-  for(const[i,n]of[[0,'tanaga'],[1,'dalit'],[2,'diyona'],[3,'awit']]){await p.click('#s'+i).catch(()=>{});ok(`example fits the ${n}`,await report(),new RegExp(`Fits the ${n}`));await p.click('#clear')}
+  for(const[i,n]of[[0,'tanaga'],[1,'dalit'],[2,'diyona'],[3,'awit']]){await p.click('#s'+i).catch(()=>{});ok(`example fits the ${n}`,await report(),new RegExp(`Fits the ${n}`));await fresh()}
   const pair=async(a,c,want)=>{await p.fill('#text',a+'\n'+c);ok(`${a} / ${c}`,await report(),new RegExp('^Stanza 1: aa,.*? '+want))};
-  await pair('ánim','balíw','karaniwan');await pair('sagíp','panhík','tudlikan');await pair('bagà','sigà','pantigan');await pair('inalám','pahám','dalisay');await pair("kapre't",'kampánte','tudlikan');await pair('bayang','lában','dalisay');await p.click('#clear');
+  await pair('ánim','balíw','karaniwan');await pair('sagíp','panhík','tudlikan');await pair('bagà','sigà','pantigan');await pair('inalám','pahám','dalisay');await pair("kapre't",'kampánte','tudlikan');await pair('bayang','lában','dalisay');await fresh();
+  await p.fill('#text','aswang');await p.click('#clear');await p.click('#stay');ok('New poem asks first',await p.inputValue('#text'),'aswang');await p.click('#clear');await p.click('#sure');ok('and clears once confirmed',await p.inputValue('#text'),'');await p.click('#undo');ok('and can still be undone',await p.inputValue('#text'),'aswang');await fresh();
   await p.click('nav a[href="#info"]');
   await p.click('h1 a');ok('four tabs',(await p.innerText('nav')).trim().split(/\s+/).join(),'Tulkit,Hanap-Tugma,Gabay,About');ok('logo opens the Tulkit',await p.evaluate(()=>location.hash),'#tulkit');
   const def=async(w,want)=>{await p.fill('#q',w);ok(`default reading of ${w}`,(await p.innerText('#reads [aria-pressed=true]')).split('\n')[0],want)};
@@ -22,7 +24,7 @@ const server=http.createServer((q,s)=>{const f=['/words.json','/kwf.json','/mult
   await p.fill('#q','pusò');ok('a rhyme links to its definition',await p.getAttribute('#hits .words a','href'),/^https:\/\/diksiyonaryo\.ph\/search\/[a-z-]+#./);
   await p.fill('#q','bata');await p.click('#reads .ask');ok('the question mark opens the types of bigkas',String(await p.evaluate(()=>{const t=document.getElementById('types').getBoundingClientRect().top;return location.hash+(t>=0&&t<innerHeight)})),'#typestrue');await p.click('h1 a');
   for(const[h,at]of[['Antas ng tugmaan','antas'],['Sukat at Sesura','sukat'],['Hanap-Tugma','tugma']]){await p.locator('aside h2',{hasText:h}).locator('.ask').click();ok(`the question mark beside ${h} opens Info`,String(await p.evaluate(x=>{const t=document.getElementById(x).getBoundingClientRect().top;return location.hash+(t>=-1&&t<innerHeight)},at)),`#${at}true`);await p.click('h1 a')}
-  await p.fill('#text','ang matapang');ok('the panel shows how the last word sounds',(await p.innerText('#reads')).replace(/\s+/g,' '),/matápang ma TA pang \(malumay\) meaning/);await p.click('#clear');
+  await p.fill('#text','ang matapang');ok('the panel shows how the last word sounds',(await p.innerText('#reads')).replace(/\s+/g,' '),/matápang ma TA pang \(malumay\) meaning/);await fresh();
   await p.fill('#q','bata');ok('impit is named',(await p.innerText('#reads')).replace(/\s+/g,' '),/batà BA ta \+ impit \(malumi\) meaning batâ ba TA \+ impit \(maragsa\)/);
   await p.fill('#q','kita');ok('a listed word offers its listed readings, by name and sound',(await p.innerText('#reads')).replace(/\s+/g,' '),/kíta KI tah \(malumay\) meaning kitá ki TAH \(mabilis\) meaning Other bigkas$/);await p.click('#reads [data-all]');ok('and the others when asked',String(await p.locator('#reads [data-b]').count()),'4');
   await p.fill('#q','baka');ok('each bigkas links to its own meaning',(await p.$$eval('#reads .rd a',a=>a.map(x=>decodeURIComponent(x.href.split('/').pop())))).join(' '),/baka#bá•ka .*baka#ba•kâ/);
@@ -31,7 +33,7 @@ const server=http.createServer((q,s)=>{const f=['/words.json','/kwf.json','/mult
   ok('the copied title is bold',clip.html,/<b[^>]*>Pusò &amp; &lt;Diwa&gt;<\/b><br><br>Una<br>Ikalawa<br><br>Ikatlo/);ok('plain text is copied too',clip.text,'Pusò & <Diwa>\n\nUna\nIkalawa\n\nIkatlo');
   // sukat and sesura, typed in, with and without an anyo
   const verse=async()=>(await p.innerText('#verse')).replace(/\s+/g,' ');
-  await p.click('#clear');await p.fill('#text','Doon po sa amin, bayan ng San Roque\nMay apat na pulubi');await p.fill('#size','12');await p.click('#apply');
+  await fresh();await p.fill('#text','Doon po sa amin, bayan ng San Roque\nMay apat na pulubi');await p.fill('#size','12');await p.click('#apply');
   ok('sukat is checked on its own',await verse(),/Line 2 has 7 syllables, needs 12/);
   await p.fill('#text','Doon po sa amin, bayan ng San Roque');await p.fill('#pause','6/6');await p.click('#apply');ok('a good sesura passes',await verse(),/Every line has 12 syllables\. 6\/6 falls between words in every line/);
   await p.fill('#pause','4/4/4');await p.click('#apply');ok('a sesura only has to fall between words',await verse(),/4\/4\/4 falls between words in every line/);
@@ -42,15 +44,15 @@ const server=http.createServer((q,s)=>{const f=['/words.json','/kwf.json','/mult
   await p.fill('#pause','4/8');ok('nothing changes before Apply',await verse(),/6\/6 falls/);await p.press('#pause','Enter');ok('Enter applies too',await verse(),/4\/8/);
   await p.click('#wipe');ok('Delete turns the checks off',(await p.inputValue('#pause'))+/line/i.test(await verse())+await p.isVisible('#wipe'),'falsefalse');
   await p.fill('#size','1x');await p.click('#apply');ok('a sukat must be a number',await p.innerText('#sum2'),/^Invalid characters/);
-  await p.click('#clear');ok('a new poem turns the checks off',await p.inputValue('#size')+await p.inputValue('#pause'),'');
+  await fresh();ok('a new poem turns the checks off',await p.inputValue('#size')+await p.inputValue('#pause'),'');
   await p.click('#s3');ok('no sesura lines until one is applied',String(await p.locator('#mirror s').count()),'0');await p.fill('#pause','6/6');await p.click('#apply');
   ok('the sesura is drawn between words',(await p.$$eval('#mirror s',a=>a.map(x=>x.previousSibling.textContent.trim().split(' ').at(-1)))).join(' '),'hatinggabi, eskinita’y dayong order');
 ok('the awit example is 6/6',await verse(),/6\/6 falls between words in every line/);ok('the awit shows its own sukat',await p.inputValue('#size')+await p.evaluate(()=>document.getElementById('size').readOnly),'12true');await p.click('#wipe');ok('Delete keeps the sukat of the awit',await p.inputValue('#size')+await p.isVisible('#wipe'),'12false');
-  await p.click('#f-awit');await p.fill('#size','8');await p.click('#apply');await p.click('#f-awit');const during=await p.inputValue('#size');await p.click('#f-awit');ok('a typed sukat comes back after an anyo',during+' '+await p.inputValue('#size'),'12 8');await p.click('#clear');
-  await p.fill('#text','aswang');if(!await p.isVisible('#f-shakespearean'))await p.click('#an');for(const[f,n]of[['shakespearean','Sonetong Shakespearean'],['petrarchan','Sonetong Petrarchan']]){await p.click('#f-'+f);ok(`${n} has its own button`,await p.innerText('#forms [aria-pressed=true]')+' | '+await p.innerText('#an'),`${n} | Check the anyo`)}await p.click('#clear');
+  await p.click('#f-awit');await p.fill('#size','8');await p.click('#apply');await p.click('#f-awit');const during=await p.inputValue('#size');await p.click('#f-awit');ok('a typed sukat comes back after an anyo',during+' '+await p.inputValue('#size'),'12 8');await fresh();
+  await p.fill('#text','aswang');if(!await p.isVisible('#f-shakespearean'))await p.click('#an');for(const[f,n]of[['shakespearean','Sonetong Shakespearean'],['petrarchan','Sonetong Petrarchan']]){await p.click('#f-'+f);ok(`${n} has its own button`,await p.innerText('#forms [aria-pressed=true]')+' | '+await p.innerText('#an'),`${n} | Check the anyo`)}await fresh();
   await p.hover('#lv3');ok('hovering an antas defines it',await p.innerText('#tip'),/^Pantigan, plus/);await p.fill('#text','aswang');if(!await p.isVisible('#f-dalit'))await p.click('#an');
   await p.hover('#f-dalit');ok('hovering an anyo defines it',await p.innerText('#tip'),/^Four lines of eight syllables/);await p.hover('#title');ok('the definition goes away',String(await p.isVisible('#tip')),'false');
-  await p.click('#clear');await p.click('#s3');const open=await p.innerText('#forms [aria-pressed=true]');await p.click('#an');await p.waitForTimeout(100);ok('closing the anyo turns it off',open+' > '+await p.locator('#forms [aria-pressed=true]').count()+/awit/i.test(await report())+await p.inputValue('#size'),'Awit > 0false');
+  await fresh();await p.click('#s3');const open=await p.innerText('#forms [aria-pressed=true]');await p.click('#an');await p.waitForTimeout(100);ok('closing the anyo turns it off',open+' > '+await p.locator('#forms [aria-pressed=true]').count()+/awit/i.test(await report())+await p.inputValue('#size'),'Awit > 0false');
   await p.evaluate(()=>location.hash='about');for(const[i,k]of[[0,'@misc{deleon2026tulatulkit,']]){await p.locator('.cite button').nth(i).click();await p.waitForFunction(async k=>(await navigator.clipboard.readText()).startsWith(k),k);const t=(await p.evaluate(()=>navigator.clipboard.readText())).replace(/\r/g,'');ok('BibTeX copies whole: '+k,String(t.endsWith('\n}')&&(t.match(/\{/g).length===t.match(/\}/g).length)),'true')}await p.evaluate(()=>location.hash='tulkit');
   await p.fill('#text','isa\ndalawa');if(!await p.isVisible('#f-sestina'))await p.click('#an');await p.click('#f-sestina');ok('sestina words have capital letters',(await p.$$eval('#mirror b',a=>a.map(x=>x.textContent))).join('')+(await report()).match(/: (\w+)/)[1],'ABAB');await p.click('#f-sestina');ok('rhymes have small letters',(await p.$$eval('#mirror b',a=>a.map(x=>x.textContent))).join(''),'aa');
   await p.fill('#text','aso pusa ko\nmahal ko ang bayan ko\naso pusa ka\n\naso pusa ko');if(!await p.isVisible('#f-haiku'))await p.click('#an');await p.click('#f-haiku');
@@ -91,7 +93,7 @@ ok('the awit example is 6/6',await verse(),/6\/6 falls between words in every li
   await p.click('#fwhole [data-ini]');ok('which can be changed',await lit('#fwhole'),'B.A.Y.A.N.G.bi ey way ey en dyi (initialism)');await p.fill('#fq','bata');await p.click('#freads [data-b=mabilis]');ok('and its bigkas',await lit('#freads'),'batába TAH (mabilis)');
   const few=await p.locator('#fhits a').count();await p.click('#fhits .more >> nth=0');ok('and it shows more',String(await p.locator('#fhits a').count()>few),'true');ok('without touching the poem',await p.inputValue('#text'),'ang bata');
   await p.fill('#fq','kahoy');ok('a word only KWF has opens there',decodeURIComponent(await p.getAttribute('#freads .rd a','href')),'https://kwfdiksiyonaryo.ph/?query=káhoy');await p.fill('#fq','bahay');ok('any other opens diksiyonaryo.ph',await p.getAttribute('#freads .rd a','href'),/^https:\/\/diksiyonaryo\.ph\/search\/bahay/);
-  await p.click('nav a[href="#tulkit"]');await p.click('#clear');await p.fill('#text','aswang');if(!await p.isVisible('#f-terza'))await p.click('#an');await p.click('#f-terza');
+  await p.click('nav a[href="#tulkit"]');await fresh();await p.fill('#text','aswang');if(!await p.isVisible('#f-terza'))await p.click('#an');await p.click('#f-terza');
   const tz=async(name,t,want)=>{await p.fill('#text',t);ok('terza rima '+name,await report(),want)};
   const t1='bayan\npusò\nharáyan\n\nbukò\nbundok\ntukò'; // aba bcb
   await tz('waits for its next line',t1,/^Terza Rima: aba bcb.*6 lines\. Line 7 rhymes with line 5\. It can also be the last line\.$/);
@@ -99,7 +101,7 @@ ok('the awit example is 6/6',await verse(),/6\/6 falls between words in every li
   await tz('closes with a couplet',t1+'\n\nlundok\nusok',/^Terza Rima: aba bcb cc.*Fits the Terza Rima\.$/);
   await tz('catches a broken link','bayan\npusò\nharáyan\n\nbundok\nulan\nusok',/Line 4 should rhyme with line 2\./);
   await tz('needs stanzas of three','bayan\npusò\n\nharáyan\nbukò',/Stanza 1 has 2 lines, needs 3\./);
-  await p.click('#f-terza');await p.click('#clear');await p.click('nav a[href="#hanap-tugma"]');
+  await p.click('#f-terza');await fresh();await p.click('nav a[href="#hanap-tugma"]');
   // Tugmaang Pa-rap: patinigan is two or more matching vowels with the same bigkas; other long matches are assonance
   const under=w=>p.$$eval('#fhits h3',(a,w)=>a.filter(h=>[...h.nextElementSibling.querySelectorAll('a span')].some(x=>x.textContent===w)).map(h=>h.textContent).join(),w);
   const basis=async()=>(await p.innerText('#basis')).trim()+' '+await p.getAttribute('#basis a','href');ok('the page says whose rules it follows',await basis(),/Almario\. \? #tugma$/);ok('and how to type foreign words',await p.innerText('#spell'),'Respell foreign words in Filipino for best results: cellphone → selfon');await p.click('#mode [data-m=rap]');ok('and that pa-rap follows rap',await basis(),/battle rap\. \? #multi$/);await p.fill('#fq','buhay');await p.click('#rap [data-s="0"]');ok('pa-rap finds patinigan',await under('úlam'),'Patinigan: 2 syllables match');ok('and keeps a different bigkas apart',await under('buwán'),'Assonance, different bigkas: 2 syllables match');

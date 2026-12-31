@@ -107,10 +107,10 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 .info strong{font-weight:500}.info p strong{font-weight:600}.info .dots p{margin:0}
 .pat{display:flex;gap:9px;margin-top:14px}.pat div{display:grid;gap:3px;align-content:start}.pat span{width:34px;height:30px;display:grid;grid-auto-flow:column;place-content:center;font:500 15px/1 var(--sans);border:1px solid var(--line)}.pat sup{font-size:11px;line-height:1}
 .dots s{width:18px;height:18px;background:var(--navy)}
-#find{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px 40px;padding-block:20px}#find h2{grid-column:1/-1;font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0}#find .q{font-size:24px}#find .hits h3:first-child{margin-top:0}#find .hits>.note{margin-top:0}
+#find{display:grid;grid-template-columns:344px minmax(0,1fr);gap:18px 40px;padding-block:20px}#find h2{grid-column:1/-1;font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0}#find .q{font-size:24px}#find .hits h3:first-child{margin-top:0}#find .hits>.note{margin-top:0}
 @media(max-width:700px){#find{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){header div{flex-wrap:wrap;padding-block:12px 4px}nav{width:100%;justify-content:space-between}}
-#basis{flex:0 0 100%;margin:-4px 0 0}@media(min-width:701px){#basis{text-align:right}}.fhead{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}.subs{display:flex;flex-wrap:wrap;gap:0 24px;border-bottom:1px solid var(--line)}.subs a,.subs button{font:500 16px/1.4 var(--sans);min-height:44px;display:flex;align-items:center;padding:4px 0;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;text-decoration:none}.subs a:hover,.subs button:hover{color:var(--ink)}.subs a[aria-current],.subs button[aria-pressed=true]{color:var(--ink);background:none;border-color:var(--navy)}div.subs[data-view]{margin-top:12px}#multi .cap{margin:0 0 32px}.info#multi :is(p,li){max-width:none}#multitext ul{margin:18px 0 0;padding-left:22px}#multitext li+li{margin-top:16px}#multitext li strong{font-weight:600}@media(max-width:520px){.subs{gap:0 18px}.subs a,.subs button{font-size:15px}}
+#mode{display:flex}#mode button{flex:1 1 auto;padding:4px 8px;font-size:14px;font-weight:500;white-space:nowrap}#mode button:first-child{border-radius:4px 0 0 4px}#mode button+button{border-radius:0 4px 4px 0;border-left:0}#basis{margin:8px 0 14px;font-size:13px}dialog{max-width:min(360px,calc(100vw - 32px));padding:22px 24px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);color:var(--ink);box-shadow:0 6px 20px rgba(20,40,70,.18)}dialog::backdrop{background:rgba(20,40,70,.35)}dialog h2{margin:0 0 6px}dialog p{margin:0 0 18px}dialog div{display:flex;justify-content:flex-end;gap:8px}#sure{background:var(--navy);border-color:var(--navy);color:#f6f4ee}.subs{display:flex;flex-wrap:wrap;gap:0 24px;border-bottom:1px solid var(--line)}.subs a,.subs button{font:500 16px/1.4 var(--sans);min-height:44px;display:flex;align-items:center;padding:4px 0;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;text-decoration:none}.subs a:hover,.subs button:hover{color:var(--ink)}.subs a[aria-current],.subs button[aria-pressed=true]{color:var(--ink);background:none;border-color:var(--navy)}div.subs[data-view]{margin-top:12px}#multi .cap{margin:0 0 32px}.info#multi :is(p,li){max-width:none}#multitext ul{margin:18px 0 0;padding-left:22px}#multitext li+li{margin-top:16px}#multitext li strong{font-weight:600}@media(max-width:520px){.subs{gap:0 18px}.subs a,.subs button{font-size:15px}}
 #fwhole details{margin-top:16px;padding:8px 16px;background:var(--side);border-radius:6px}#fwhole summary{color:var(--ink);min-height:36px}#fwhole details .whole{margin:4px 0 8px}#fwhole:has(details)+#rap:not(:empty){margin-top:8px}#rap{margin-top:0}#rap:not(:empty){margin-top:16px;padding:8px 16px;background:var(--side);border-radius:6px}#rap summary{color:var(--ink);min-height:36px}
 .set{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}.set>span{font-weight:500}.set small{grid-column:1/-1;font:13px/1.45 var(--sans);color:var(--soft)}.set small strong{font-weight:600;color:var(--ink)}.set{position:relative}.set label{cursor:pointer}
 .hint{position:relative;width:20px;height:20px;min-height:0;padding:0;margin-left:4px;border:1px solid var(--navy);border-radius:50%;background:none;color:var(--navy);font:500 12px/1 var(--sans);vertical-align:1px}.hint::after{content:"";position:absolute;inset:-12px}
@@ -159,8 +159,8 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 </div>
 
 <div id="find" data-view="hanap-tugma" hidden>
-<div class="fhead"><h2>Hanap-Tugma</h2><div class="subs" id="mode" role="group" aria-label="Kind of rhyme"><button data-m="tula">Tradisyonal na Panulaan</button><button data-m="rap">Tugmaang Pa-rap</button></div><p class="note" id="basis" aria-live="polite"></p></div>
-<div><input id="fq" class="q" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
+<h2>Hanap-Tugma</h2>
+<div><div id="mode" role="group" aria-label="Kind of rhyme"><button data-m="tula">Tradisyonal na Panulaan</button><button data-m="rap">Tugmaang Pa-rap</button></div><p class="note" id="basis" aria-live="polite"></p><input id="fq" class="q" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
 <p class="note" id="spell">Respell foreign words in Filipino for best results: <span style="white-space:nowrap"></span></p><div id="fwhole" class="whole" role="group" aria-label="Variation"></div><div id="freads" class="reads" role="group" aria-label="Bigkas"></div><p class="note" id="fknown"></p><div id="rap" hidden></div></div>
 <div id="fhits" class="hits"></div>
 </div>
@@ -294,6 +294,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 </article>
 </main>
 <div id="tip" role="tooltip" hidden></div>
+<dialog id="ask" aria-labelledby="askh"><h2 id="askh">Start a new poem?</h2><p class="note">This clears the poem on the page.</p><div><button id="stay">Cancel</button><button id="sure">New poem</button></div></dialog>
 <div class="under" id="msg" role="status" hidden><span></span><button id="undo">Undo</button></div>
 <script>
 {
@@ -648,7 +649,9 @@ $('title').oninput=e=>{if(/\n/.test(e.target.value))e.target.value=e.target.valu
 $('title').onkeydown=e=>{if(e.key==='Enter'||e.key==='ArrowDown'&&e.target.selectionEnd===e.target.value.length){e.preventDefault();T.focus();T.setSelectionRange(0,0);caret()}};
 T.addEventListener('keydown',e=>{if(T.selectionStart||T.selectionEnd)return;if(e.key==='ArrowUp'||e.key==='Backspace'){e.preventDefault();$('title').focus()}});
 SAMPLE.forEach(([t,f,n],i)=>$('s'+i).onclick=()=>{const u=S.text.trim()||S.title?keep():null;S.form=f;S.sukat=0;S.sesura='';applied=null;seg();put(t,true);title(n);if(f==='tanaga'){S.pick[2]={w:'puhreng',b:'malumay',cut:2};draw()}tell(u?'Sample opened in place of your poem.':'',u)});
-$('clear').onclick=()=>{if(!S.text&&!S.title)return T.focus();const u=keep();S.form='malaya';S.sukat=0;S.sesura='';applied=null;seg();put('',true);title('');tell('Started a new poem.',u);$('title').focus()};
+$('clear').onclick=()=>{if(!S.text&&!S.title)return T.focus();$('ask').showModal()};
+$('stay').onclick=()=>$('ask').close();
+$('sure').onclick=()=>{$('ask').close();const u=keep();S.form='malaya';S.sukat=0;S.sesura='';applied=null;seg();put('',true);title('');tell('Started a new poem.',u);$('title').focus()};
 // copied twice: with a bold title for apps that keep formatting, and as plain text for the rest
 const rich=()=>[S.title.trim()&&`<b>${esc(S.title.trim())}</b>`,esc(S.text.trimEnd()).replace(/\n/g,'<br>')].filter(Boolean).join('<br><br>');
 async function clip(t,html){let ok=true;
