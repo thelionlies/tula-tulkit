@@ -342,7 +342,7 @@ const JOINED=9, // stands in for the number of letters cut, when 't or 'y is kep
   LOST=8; // the same, when the root lost its n: bagaman + at is bagama't
 // the root that lost its n, if the word list has it; and whether it is the default, being more common than the plain cut
 const lost=w=>{const m=w.match(/^(.{2,})['’][ty]$/i),k=m?bare(m[1]):'';return k&&V.includes(k.at(-1))&&vowels(k)>1&&LEX.has(k+'n')?k+'n':''},
-  lostFirst=w=>{const n=lost(w);return!!n&&LEX.get(n)[0].r<(LEX.get(n.slice(0,-1))?.[0].r??1e9)};
+  lostFirst=w=>{const n=lost(w);return n==='hanggan'||!!n&&LEX.get(n)[0].r<(LEX.get(n.slice(0,-1))?.[0].r??1e9)}; // hangga't is always hanggan first
 function reading(w,p){
   // 't and 'y don't change the rhyme, and neither does -ng when it only links a known word to the next
   // unless the writer picks the contraction, which rhymes as it is spelled (kapret)
