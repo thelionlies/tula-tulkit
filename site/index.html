@@ -30,7 +30,7 @@ header :focus-visible{outline-color:#fff}
 button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#f6f4ee}
 main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #kit{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px 24px}
-.top{display:flex;align-items:flex-start;gap:12px;padding-right:22px;margin-bottom:12px}.top #title{resize:none;overflow:hidden;line-height:1.2;overflow-wrap:anywhere}.acts{flex:none;display:flex;gap:6px}#hint{justify-content:space-between;flex-wrap:nowrap}#clear{flex:none}#copy{background:var(--navy);border-color:var(--navy);color:#f6f4ee}
+.top{display:flex;align-items:flex-start;gap:12px;padding-right:22px;margin-bottom:12px}.top #title{resize:none;overflow:hidden;line-height:1.2;overflow-wrap:anywhere}.acts{flex:none;display:flex;gap:6px}.foot{display:flex;justify-content:flex-end;min-height:44px;margin-top:8px;padding-right:22px}#copy{background:var(--navy);border-color:var(--navy);color:#f6f4ee}
 #need:empty{display:none}#need{font-size:14px;color:var(--soft);margin-top:5px}
 .lab{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
 .seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{padding:4px 10px}
@@ -77,7 +77,7 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 #any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}.cite{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;max-width:880px;margin:12px 0;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}.cite pre{margin:0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cite button{flex:none}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#pause:disabled{opacity:.5}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
 .words{display:flex;flex-wrap:wrap;gap:6px}.words button{font:18px/1.2 var(--serif);padding:4px 11px}.words a{display:flex;align-items:center;min-height:44px;font:18px/1.2 var(--serif);padding:4px 11px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;text-decoration:none;overflow-wrap:anywhere}.words a:hover{border-color:var(--acc)}.words .more{font:500 14px var(--sans);color:var(--acc);background:none}
 @media(max-width:700px){#kit{grid-template-columns:minmax(0,1fr)}#page{min-height:62vh}.two{grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 16px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror{font-size:18px;padding-right:74px}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -16px}#mirror b{right:-66px}}
+@media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 16px}.foot{padding-right:8px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror{font-size:18px;padding-right:74px}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -16px}#mirror b{right:-66px}}
 .info{padding-block:20px}#types,#antas{scroll-margin-top:20px}.info[data-view=about] p{max-width:none}
 .step{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.step+.step{margin-top:52px}.info .step h2,.info .step h3{margin-top:0}.info .step>div+div>:first-child{margin-top:4px}#paso{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.info[data-view=info] p{max-width:none}.info #line,.info #cut{max-width:none}
 .info h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}.info h3{font:500 23px/1.3 var(--serif);color:var(--ink);margin:38px 0 8px}
@@ -128,9 +128,10 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <section id="page">
 <div class="top"><textarea id="title" rows="1" autocomplete="off" spellcheck="false" placeholder="Pamagat" aria-label="Pamagat"></textarea><div class="acts"><button id="copy">Copy</button></div></div>
 <div id="sheet"><textarea id="text" placeholder="Walang hindi suliranin ang pagsisimula…" spellcheck="false" autocapitalize="sentences" aria-label="Your poem"></textarea><div id="mirror" aria-hidden="true"></div><div id="pop" role="group" aria-label="Correct this line" hidden><div id="say"><p>Bigkas in this line <a class="ask" href="#types" aria-label="What is bigkas?">?</a></p><div id="picks"></div><div id="link"></div></div><div id="fix"><p>Syllables per word</p><div id="rows"></div><p id="sum"></p><a id="send" target="_blank" rel="noopener" hidden>Suggest this correction</a></div></div></div>
+<div class="foot"><button id="clear" hidden>New poem</button></div>
 </section>
 <div class="under" id="try"><span>Or open an example:</span><button id="s0">Tanaga</button><button id="s1">Dalit</button><button id="s2">Diyona</button><button id="s3">Awit</button></div>
-<div class="under" id="hint"><span>Tap the last word of a line to change its tuldik. Tap the number of syllables if it is not correct.</span><button id="clear">New poem</button></div>
+<div class="under" id="hint"><span>Tap the last word of a line to check its variations. Tap the number of syllables if it is not correct.</span></div>
 <p class="under" id="early" hidden><span>Tula Tulkit is still an early version. <a target="_blank" rel="noopener">Send feedback</a></span></p>
 </div>
 <aside>
@@ -494,7 +495,7 @@ function meter(all){const n=sized(),c=fitting(),own=FORMS[S.form][2],bad=[];if(!
   if(bad.length)return`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${bad.length>5?`<li>And ${bad.length-5} more.</li>`:''}</ul>`;
   const every=all.every(l=>l.n===n);return`<p>${[own?'':`Every line has ${n} syllables.`,c&&`${c.join('/')} falls between words in ${every?'every line':`the lines with ${n} syllables`}.`].filter(Boolean).join(' ')}</p>`}
 function draw(){
-  const L=parse(),F=FORMS[S.form],map=new Map;$('try').hidden=!!S.text.trim();$('hint').hidden=!S.text.trim()&&!S.title.trim();label();
+  const L=parse(),F=FORMS[S.form],map=new Map;$('try').hidden=!!S.text.trim();$('hint').hidden=!S.text.trim();$('clear').hidden=!S.text.trim()&&!S.title.trim();label();
   
   const st=[];let g=null;for(const l of L){if(!l.t.trim()){g=null;continue}if(!l.last)continue;if(!g)st.push(g=[]);g.push(l)}
   let no=0;for(const s of st)for(const l of s)l.no=++no;$('verse').innerHTML=meter(st.flat());
@@ -636,7 +637,7 @@ $('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.
 const POEM={"tanaga": ["Kapre", "Nagve-vape na ang kapre’t\nTambay na sa BGC,\nDahil sa kanyang puhreng\nJumingle sa balete."], "dalit": ["Manananggal", "Habang taas n’yang bahagi,\nNasa Zoom Room, nagkaklase,\nBabâ niya’y bísing-bísi,\nNasa bedroom, may ka-quickie."], "diyona": ["Tiyanak", "Pa-cute lang sa SM North;\nPag-transform: estapador.\nStuck ka na sa second floor."], "awit": ["Aswang", "Isang hatinggabi, may gutom na aswang\nNa sa eskinita’y lihim na nag-abang,\nHanggang sa may dayong doon ay dumaan:\n“Ito po ’yung order ninyong Mang Inasal.”"]},SAMPLE=Object.entries(POEM).map(([f,[n,t]])=>[t,f,n]);
 // ---------- title, copy, paste, and one step of undo for anything that replaces the poem
 let back=null;
-const title=t=>{S.title=$('title').value=t;save();label();$('hint').hidden=!S.text.trim()&&!t.trim()};
+const title=t=>{S.title=$('title').value=t;save();label();$('clear').hidden=!S.text.trim()&&!t.trim()};
 // a long title wraps and the box grows with it
 function grow(){const t=$('title');if(!t.offsetParent)return;t.style.height='0';t.style.height=t.scrollHeight+'px'}
 new ResizeObserver(grow).observe($('sheet'));document.fonts?.ready.then(grow);
@@ -644,7 +645,7 @@ function label(){grow();$('copy').textContent=S.text.trim()||S.title.trim()?'Cop
 const tell=(m,undo)=>{back=undo||null;$('msg').hidden=!m;$('msg').firstChild.textContent=m;$('undo').hidden=!undo};
 const keep=()=>{const o=JSON.stringify(S);return()=>{const p=JSON.parse(o);put(p.text,true);Object.assign(S,p);title(S.title);seg();draw()}};
 $('undo').onclick=()=>{const f=back;tell('');f?.()};
-$('title').oninput=e=>{if(/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\s*\n\s*/g,' ');S.title=e.target.value;tell('');save();label();$('hint').hidden=!S.text.trim()&&!S.title.trim()};
+$('title').oninput=e=>{if(/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\s*\n\s*/g,' ');S.title=e.target.value;tell('');save();label();$('hint').hidden=!S.text.trim();$('clear').hidden=!S.text.trim()&&!S.title.trim()};
 $('title').onkeydown=e=>{if(e.key==='Enter'||e.key==='ArrowDown'&&e.target.selectionEnd===e.target.value.length){e.preventDefault();T.focus();T.setSelectionRange(0,0);caret()}};
 T.addEventListener('keydown',e=>{if(T.selectionStart||T.selectionEnd)return;if(e.key==='ArrowUp'||e.key==='Backspace'){e.preventDefault();$('title').focus()}});
 SAMPLE.forEach(([t,f,n],i)=>$('s'+i).onclick=()=>{const u=S.text.trim()||S.title?keep():null;S.form=f;S.sukat=0;S.sesura='';applied=null;seg();put(t,true);title(n);if(f==='tanaga'){S.pick[2]={w:'puhreng',b:'malumay',cut:2};draw()}tell(u?'Sample opened in place of your poem.':'',u)});
