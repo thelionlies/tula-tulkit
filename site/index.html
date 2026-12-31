@@ -340,20 +340,20 @@ function endings(k){if(!k.endsWith('ng')||k.length<4)return[];
   return[[0,k],[2,k.slice(0,-2)],[1,k.slice(0,-1)]].sort((a,b)=>at(a)-at(b))}
 const JOINED=9, // stands in for the number of letters cut, when 't or 'y is kept
   LOST=8; // the same, when the root lost its n: bagaman + at is bagama't
-// the root that lost its n, if the word list has it; and whether it is the default, being more common than the plain cut
-const lost=w=>{const m=w.match(/^(.{2,})['’][ty]$/i),k=m?bare(m[1]):'';return k&&V.includes(k.at(-1))&&vowels(k)>1&&LEX.has(k+'n')?k+'n':''},
-  lostFirst=w=>{const n=lost(w);return n==='hanggan'||!!n&&LEX.get(n)[0].r<(LEX.get(n.slice(0,-1))?.[0].r??1e9)}; // hangga't is always hanggan first
+// the root that lost its n, when the word list has it and it is more common than the plain cut, or the plain cut is not a word; hangga't is always hanggan
+const lost=w=>{const m=w.match(/^(.{2,})['’][ty]$/i),k=m?bare(m[1]):'',n=k+'n',at=x=>LEX.get(x)?.[0].r??1e9;
+  return k&&V.includes(k.at(-1))&&vowels(k)>1&&LEX.has(n)&&(n==='hanggan'||at(n)<at(k))?n:''};
 function reading(w,p){
   // 't and 'y don't change the rhyme, and neither does -ng when it only links a known word to the next
   // unless the writer picks the contraction, which rhymes as it is spelled (kapret)
-  const raw=w,cut=w.match(/^(.{2,})['’][ty]$/i),set=p?.w===raw?p.cut:null;if(cut&&(set==null?bare(w)!=='bat':set!==JOINED)){w=cut[1];if(!(p?.ini??initials(raw))&&(set==null?lostFirst(raw):set===LOST&&lost(raw)))w+='n'}
+  const raw=w,cut=w.match(/^(.{2,})['’][ty]$/i),set=p?.w===raw?p.cut:null;if(cut&&(set==null?bare(w)!=='bat':set!==JOINED)){w=cut[1];if(!(p?.ini??initials(raw))&&(set==null||set===LOST)&&lost(raw))w+='n'}
   let k=key(w,p?.ini);const ends=endings(k);if(ends.length)k=k.slice(0,k.length-(p?.w===raw&&p.cut!=null?p.cut:ends[0][0]));
   const n=vowels(k),closed=!V.includes(say(k).at(-1));let b,sure=true;
   if(p?.w===raw&&p.b)b=p.b;
   else if(ACC.test(nfd(w)))b=fromMarks(w);
   else if(S.big[k])b=S.big[k];
   else if(LEX.has(k))b=LEX.get(k)[0].b;
-  else if(cut&&w===raw&&LEX.has(lostFirst(raw)?lost(raw):bare(cut[1])))b=LEX.get(lostFirst(raw)?lost(raw):bare(cut[1]))[0].b; // a contraction keeps the diin of its root
+  else if(cut&&w===raw&&LEX.has(lost(raw)||bare(cut[1])))b=LEX.get(lost(raw)||bare(cut[1]))[0].b; // a contraction keeps the diin of its root
   else if(n<2)b='mabilis';
   else{b='malumay';sure=false}
   if(closed)b=b==='malumi'?'malumay':b==='maragsa'?'mabilis':b;
