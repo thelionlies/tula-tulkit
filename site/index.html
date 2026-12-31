@@ -67,7 +67,7 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--navy);color:#f6f4ee;padding:6px 8px 6px 18px;border-radius:6px;z-index:3;box-shadow:0 6px 20px #0003}#msg button{background:none;color:inherit;border-color:#ffffff59}
 #report>div+div{margin-top:12px}#report>div+div{border-top:1px solid var(--line);padding-top:12px}#report strong{font-weight:600}
 #report ul{margin:2px 0 0;padding-left:18px;color:var(--bad)}#report .good{color:var(--soft)}
-aside{background:var(--side);border-radius:6px;padding:0 18px;align-self:start}aside>*{padding:16px 0}aside>*+*{border-top:1px solid var(--line)}#puna{margin:0 -18px;padding:16px 18px;max-height:42vh;overflow:auto;overscroll-behavior:contain;background:var(--side);border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}#puna+*{border-top:0}.fold>summary{color:var(--ink);gap:10px}.fold>summary h2{margin:0;flex:none;white-space:nowrap}.fold[open]>summary{margin-bottom:8px}.fold .st{margin-left:auto;font:14px/1.4 var(--sans);color:var(--soft);text-align:right}.fold[open]>summary .st{display:none}.fold:not([open])>summary::after{margin-left:0}#an::after{content:""!important;flex:none;box-sizing:border-box;width:42px;height:24px;border:1px solid var(--soft);border-radius:12px;background:radial-gradient(circle at 11px 50%,var(--soft) 7.5px,transparent 8px) var(--sheet)}#any[open]>#an::after{border-color:var(--navy);background:radial-gradient(circle at 29px 50%,#fff 7.5px,transparent 8px) var(--navy)}#puna:has(>:empty){display:none}@media(min-width:901px){#puna{position:sticky;top:0;z-index:2}}
+aside{background:var(--side);border-radius:6px;padding:0 18px;align-self:start}aside>*{padding:16px 0}aside>*+*{border-top:1px solid var(--line)}#side{min-width:0}#puna{position:relative;box-sizing:border-box;height:184px;margin-bottom:14px;padding:14px 18px;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:6px}#report:empty::before{content:"Comments on your poem appear here.";color:var(--soft)}@media(min-width:701px){#puna{position:sticky;top:0;z-index:2}}.fold>summary{color:var(--ink);gap:10px}.fold>summary h2{margin:0;flex:none;white-space:nowrap}.fold[open]>summary{margin-bottom:8px}.fold .st{margin-left:auto;font:14px/1.4 var(--sans);color:var(--soft);text-align:right}.fold[open]>summary .st{display:none}.fold:not([open])>summary::after{margin-left:0}#an::after{content:""!important;flex:none;box-sizing:border-box;width:42px;height:24px;border:1px solid var(--soft);border-radius:12px;background:radial-gradient(circle at 11px 50%,var(--soft) 7.5px,transparent 8px) var(--sheet)}#any[open]>#an::after{border-color:var(--navy);background:radial-gradient(circle at 29px 50%,#fff 7.5px,transparent 8px) var(--navy)}
 #levels{display:grid;grid-template-columns:repeat(4,auto);background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow:hidden}#levels button{border:0;border-radius:0;background:none;padding:4px 2px;font-size:13px;min-height:40px}#levels button+button{border-left:1px solid var(--line)}
 #levels button.now{color:var(--acc);background:var(--side);box-shadow:inset 0 0 0 2px var(--acc);font-weight:600}#levels button[aria-pressed=true]{background:var(--navy);color:#f6f4ee}
 summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:flex;align-items:center;color:var(--acc)}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:400}details[open] summary::after{content:"\2212"}details .seg{margin-top:10px}
@@ -134,8 +134,9 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div class="under" id="hint"><span>Tap the last word of a line to check its variations. Tap the number of syllables if it is not correct.</span></div>
 <p class="under" id="early" hidden><span>Tula Tulkit is still an early version. <a target="_blank" rel="noopener">Send feedback</a></span></p>
 </div>
+<div id="side">
+<div id="puna" role="region" aria-label="Comments on the poem" tabindex="0"><div id="report" aria-live="polite"></div></div>
 <aside>
-<div id="puna"><div id="report" aria-live="polite"></div></div>
 <details class="fold" data-fold="antas" open><summary><h2 id="lv">Antas ng tugmaan <a class="ask" href="#antas" aria-label="What are the antas?">?</a></h2><span class="st"></span></summary>
 <div id="levels" role="group" aria-labelledby="lv"></div>
 <details id="any"><summary id="an">Check the anyo</summary>
@@ -153,6 +154,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div id="hits"></div>
 </details>
 </aside>
+</div>
 </div>
 
 <div id="find" data-view="hanap-tugma" hidden>
@@ -523,6 +525,7 @@ function draw(){
     // a selected antas is the only one the stanza is read at; with none selected, the highest it reaches is named
     const more=bad.length-5,got=S.level<0?s.a.n:new Set(s.map(l=>l.keys[S.level])).size<s.length?S.level:-1;
     return`<div><strong>Stanza ${j+1}</strong>: ${F[4]?s.map(l=>l.n).join('/'):s.map(l=>letter(l.c)).join('')}${s.a.p&&!F[4]?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${F[4]?'':got>=0?`, <strong>${LV[got][0].toLowerCase()}</strong>`:s.length>1?S.level<0?', no rhyme yet':`, no rhyme at ${LV[S.level][0].toLowerCase()}`:''}${!F[4]&&S.level<0&&s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}${meter(s)}</div>`}).join('');
+  {const i=st.findIndex(s=>s.some(l=>l.i===cur)),d=$('report').children[i];if(d)$('puna').scrollTop=i?d.offsetTop-14:0} // the comments follow the stanza being written
   side(L);status();save();
 }
 // definitions belong to the dictionary, so each word links to its entry there; entries are named by their marked syllables, as in ba•kâ
