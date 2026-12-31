@@ -511,7 +511,7 @@ function draw(){
   const here=F[4]?-1:(st.find(s=>s.some(l=>l.i===cur))||st.at(-1))?.a.n??-1;LV.forEach((_,i)=>$('lv'+i).classList.toggle('now',i===here));
   $('report').innerHTML=st.map((s,j)=>{
     if(W){const{bad,next,rest,n,block}=s.a,more=bad.length-5;
-      return`<div><strong>${F[0]}</strong>: ${s.map(l=>(s.breaks.has(l)&&l.no>1?' ':'')+letter(l.c)).join('')}${n>=0?`, <strong>${LV[n][0].toLowerCase()}</strong>`:''}${block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${W.chain?`${s.length} line${s.length>1?'s':''}`:`${s.length} of ${F[1]} lines`}. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}</div>`}
+      return`<div><strong>${F[0]}</strong>: ${s.map(l=>(s.breaks.has(l)&&l.no>1?' ':'')+letter(l.c)).join('')}${n>=Math.max(S.level,0)?`, <strong>${LV[S.level<0?n:S.level][0].toLowerCase()}</strong>`:''}${S.level<0&&block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${W.chain?`${s.length} line${s.length>1?'s':''}`:`${s.length} of ${F[1]} lines`}. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}</div>`}
     let top=3;for(const l of s)top=Math.min(top,level(s[0].keys,l.keys));
     const bad=[];
     if(F[1]){
@@ -523,8 +523,9 @@ function draw(){
       if(j&&!F[4])for(const w of reused(st[j-1],s))bad.push(`The ${w}rhyme is the same as the ${w}rhyme of stanza ${j}.`);
       if(!quad&&!F[4]&&top<Math.max(S.level,0))bad.push(`The lines don't all rhyme${S.level<0?'':' at '+LV[S.level][0].toLowerCase()}.`);
     }
-    const more=bad.length-5;
-    return`<div><strong>Stanza ${j+1}</strong>: ${F[4]?s.map(l=>l.n).join('/'):s.map(l=>letter(l.c)).join('')}${s.a.p&&!F[4]?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${F[4]?'':s.a.n>=0?`, <strong>${LV[s.a.n][0].toLowerCase()}</strong>`:s.length>1?', no rhyme yet':''}${!F[4]&&s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}</div>`}).join('');
+    // a selected antas is the only one the stanza is read at; with none selected, the highest it reaches is named
+    const more=bad.length-5,got=S.level<0?s.a.n:new Set(s.map(l=>l.keys[S.level])).size<s.length?S.level:-1;
+    return`<div><strong>Stanza ${j+1}</strong>: ${F[4]?s.map(l=>l.n).join('/'):s.map(l=>letter(l.c)).join('')}${s.a.p&&!F[4]?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${F[4]?'':got>=0?`, <strong>${LV[got][0].toLowerCase()}</strong>`:s.length>1?S.level<0?', no rhyme yet':`, no rhyme at ${LV[S.level][0].toLowerCase()}`:''}${!F[4]&&S.level<0&&s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}</div>`}).join('');
   side(L);save();
 }
 // definitions belong to the dictionary, so each word links to its entry there; entries are named by their marked syllables, as in ba•kâ
