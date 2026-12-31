@@ -45,7 +45,7 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #sheet:focus-within #mirror div.on::before{content:"";position:absolute;inset:0 -104px 0 -28px;background:var(--acc);opacity:.07}
 #mirror mark{color:transparent;background:none;text-decoration:underline 2px var(--acc);text-underline-offset:6px}
 #mirror s{position:relative}#mirror s::after{content:"";position:absolute;left:-.14em;top:-.15em;height:1.5em;border-left:1px solid var(--acc);opacity:.45}
-#mirror s.in::after{left:0;border-color:var(--bad);opacity:.7}#verse{color:var(--soft)}#verse:not(:empty){margin-top:10px}#verse ul{margin:0;padding-left:18px;color:var(--bad)}
+#mirror s.in::after{left:0;border-color:var(--bad);opacity:.7}#verse{color:var(--soft)}#report:not(:empty)+#verse:not(:empty){margin-top:12px;border-top:1px solid var(--line);padding-top:12px}#verse p{margin:0}#verse ul{margin:0;padding-left:18px;color:var(--bad)}
 #mirror mark.show{color:var(--acc);background:var(--sheet)}
 #mirror b,#mirror i{position:absolute;font:500 15px/28px var(--sans);text-align:center}
 #mirror b{top:6px;right:-82px;width:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc)}#mirror b.q{border-style:dashed}
@@ -65,7 +65,7 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #pop #sum{color:var(--ink);font-weight:600;margin:8px 0 0}
 #early{margin-bottom:0}#early a{color:var(--acc);font-weight:500;text-underline-offset:3px}.under{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--soft);margin-top:12px}
 #msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--navy);color:#f6f4ee;padding:6px 8px 6px 18px;border-radius:6px;z-index:3;box-shadow:0 6px 20px #0003}#msg button{background:none;color:inherit;border-color:#ffffff59}
-#report>div{margin-top:12px}#report>div+div{border-top:1px solid var(--line);padding-top:12px}#report strong{font-weight:600}
+#puna{margin-top:12px;padding:14px 18px;background:var(--side);border-radius:6px}#puna:not(:has(>:not(:empty))){display:none}#report>div+div{margin-top:12px}#report>div+div{border-top:1px solid var(--line);padding-top:12px}#report strong{font-weight:600}
 #report ul{margin:2px 0 0;padding-left:18px;color:var(--bad)}#report .good{color:var(--soft)}
 aside{background:var(--side);border-radius:6px;padding:0 18px;align-self:start}aside>*{padding:16px 0}aside>*+*{border-top:1px solid var(--line)}
 #levels{display:grid;grid-template-columns:repeat(4,auto);background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow:hidden}#levels button{border:0;border-radius:0;background:none;padding:4px 2px;font-size:13px;min-height:40px}#levels button+button{border-left:1px solid var(--line)}
@@ -130,6 +130,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div id="sheet"><textarea id="text" placeholder="Walang hindi suliranin ang pagsisimula…" spellcheck="false" autocapitalize="sentences" aria-label="Your poem"></textarea><div id="mirror" aria-hidden="true"></div><div id="pop" role="group" aria-label="Correct this line" hidden><div id="say"><p>Bigkas in this line <a class="ask" href="#types" aria-label="What is bigkas?">?</a></p><div id="picks"></div><div id="link"></div></div><div id="fix"><p>Syllables per word</p><div id="rows"></div><p id="sum"></p><a id="send" target="_blank" rel="noopener" hidden>Suggest this correction</a></div></div></div>
 <div class="foot"><button id="clear" hidden>New poem</button></div>
 </section>
+<div id="puna"><div id="report" aria-live="polite"></div><div id="verse" aria-live="polite"></div></div>
 <div class="under" id="try"><span>Or open an example:</span><button id="s0">Tanaga</button><button id="s1">Dalit</button><button id="s2">Diyona</button><button id="s3">Awit</button></div>
 <div class="under" id="hint"><span>Tap the last word of a line to check its variations. Tap the number of syllables if it is not correct.</span></div>
 <p class="under" id="early" hidden><span>Tula Tulkit is still an early version. <a target="_blank" rel="noopener">Send feedback</a></span></p>
@@ -141,12 +142,11 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <details id="any"><summary id="an">Check the anyo</summary>
 <div class="seg" id="forms" role="group" aria-labelledby="an" aria-describedby="need"></div><p id="need"></p>
 </details>
-<div id="report" aria-live="polite"></div>
 </section>
 <section>
 <h2>Sukat at Sesura <a class="ask" href="#sukat" aria-label="What is sukat?">?</a></h2>
 <form id="meter"><div id="meters"><label><span class="lab">Sukat</span><input id="size" inputmode="numeric" maxlength="2" placeholder="12" autocomplete="off"></label><label><span class="lab">Sesura</span><input id="pause" maxlength="24" placeholder="6/6" autocomplete="off"></label></div>
-<p class="note" id="sum2" aria-live="polite"></p><div id="verse" aria-live="polite"></div>
+<p class="note" id="sum2" aria-live="polite"></p>
 <div class="seg"><button id="apply">Apply</button><button id="wipe" type="button" hidden>Delete</button></div></form>
 </section>
 <section>
