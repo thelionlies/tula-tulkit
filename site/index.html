@@ -43,7 +43,7 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #mirror{pointer-events:none;color:transparent}
 #mirror div{position:relative;min-height:42px}
 #sheet:focus-within #mirror div.on::before{content:"";position:absolute;inset:0 -104px 0 -28px;background:var(--acc);opacity:.07}
-#mirror mark{color:transparent;background:none;text-decoration:underline 2px var(--acc);text-underline-offset:6px}
+#mirror [data-n]::after{content:attr(data-n);position:absolute;top:0;left:-28px;width:20px;font:400 12px/42px var(--sans);text-align:right;color:var(--soft);opacity:.75}#mirror em{position:absolute;inset:0 -96px 0 0;font:400 15px/42px var(--sans);color:var(--soft);opacity:.8;white-space:nowrap;overflow:visible}#mirror mark{color:transparent;background:none;text-decoration:underline 2px var(--acc);text-underline-offset:6px}
 #mirror s{position:relative}#mirror s::after{content:"";position:absolute;left:-.14em;top:-.15em;height:1.5em;border-left:1px solid var(--acc);opacity:.45}
 #mirror s.in::after{left:0;border-color:var(--bad);opacity:.7}
 #mirror mark.show{color:var(--acc);background:var(--sheet)}
@@ -77,7 +77,7 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 #any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}.cite{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;max-width:880px;margin:12px 0;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}.cite pre{margin:0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cite button{flex:none}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#pause:disabled{opacity:.5}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
 .words{display:flex;flex-wrap:wrap;gap:6px}.words button{font:18px/1.2 var(--serif);padding:4px 11px}.words a{display:flex;align-items:center;min-height:44px;font:18px/1.2 var(--serif);padding:4px 11px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;text-decoration:none;overflow-wrap:anywhere}.words a:hover{border-color:var(--acc)}.words .more{font:500 14px var(--sans);color:var(--acc);background:none}
 @media(max-width:700px){#kit{grid-template-columns:minmax(0,1fr)}#page{min-height:62vh}.two{grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 16px}.foot{padding-right:8px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror{font-size:18px;padding-right:74px}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -16px}#mirror b{right:-66px}}
+@media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 28px}.foot{padding-right:8px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror{font-size:18px;padding-right:74px}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -28px}#mirror em{font-size:14px;inset:0 -66px 0 0}#mirror b{right:-66px}}
 .info{padding-block:20px}#types,#antas{scroll-margin-top:20px}.info[data-view=about] p{max-width:none}
 .step{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.step+.step{margin-top:52px}.info .step h2,.info .step h3{margin-top:0}.info .step>div+div>:first-child{margin-top:4px}#paso{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.info[data-view=info] p{max-width:none}.info #line,.info #cut{max-width:none}
 .info h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}.info h3{font:500 23px/1.3 var(--serif);color:var(--ink);margin:38px 0 8px}
@@ -419,7 +419,7 @@ function whole(s,F){
     const p=Array.from({length:N+1},(_,i)=>String.fromCharCode(97+Math.floor(i/3)+(i%3===1))).join(''),c=p.slice(0,N-1)+p[N-2],
       rhymes=N>4&&N%3===2&&level(s[N-4].keys,s[N-2].keys)>=0&&level(s[N-2].keys,s[N-1].keys)>=0;
     shut=N>3&&N%3===1||rhymes;w={...w,pat:[rhymes?c:p]};F=[F[0],N+(shut?0:1),0,w]}
-  const no=l=>s.indexOf(l)+1,bad=[],rest=F[1]-s.length;let n=-1,block=[],next='';
+  const no=l=>s.indexOf(l)+1,bad=[],rest=F[1]-s.length;let n=-1,block=[],next='',pat;
   if(w.ends){
     s.forEach((l,i)=>{if(i>5&&i<36){const o=s['abcdef'.indexOf(w.ends[i])];if(bare(l.last)!==bare(o.last))bad.push(`Line ${i+1} should end with \u201c${esc(bare(o.last))}\u201d.`)}});
     if(s.length>=39){const e=new Set(s.slice(36,39).flatMap(l=>l.w.map(bare)));for(const o of s.slice(0,6))if(!e.has(bare(o.last)))bad.push(`The last three lines still need \u201c${esc(bare(o.last))}\u201d.`)}
@@ -427,7 +427,7 @@ function whole(s,F){
     else if(s.length>35&&rest>0)next='The last three lines use all six end words.';
   }else{
     const text=l=>l.w.map(bare).join(' '),off=(p,n)=>s.filter((l,i)=>i<F[1]&&p.indexOf(p[i])<i&&level(s[p.indexOf(p[i])].keys,l.keys)<n);
-    const p=w.pat.map(p=>[off(p,0).length,p]).sort((a,b)=>a[0]-b[0])[0][1],pairs=s.some((l,i)=>i<F[1]&&p.indexOf(p[i])<i),aim=Math.max(S.level,0);
+    const p=pat=w.pat.map(p=>[off(p,0).length,p]).sort((a,b)=>a[0]-b[0])[0][1],pairs=s.some((l,i)=>i<F[1]&&p.indexOf(p[i])<i),aim=Math.max(S.level,0);
     if(pairs&&!off(p,0).length){n=3;while(off(p,n).length)n--;if(n<3){block=off(p,n+1);if(block.length>2)block=[]}}
     s.forEach((l,i)=>{const o=w.rep[i];if(o!==undefined&&text(l)!==text(s[o]))bad.push(`Line ${i+1} should repeat line ${o+1}.`)});
     for(const l of off(p,aim)){const i=no(l)-1;if(w.rep[i]===undefined)bad.push(`Line ${i+1} should rhyme with line ${p.indexOf(p[i])+1}${S.level>0?' at '+LV[S.level][0].toLowerCase():''}.`)}
@@ -436,7 +436,7 @@ function whole(s,F){
   if(w.chain){if(N%3===0)next+=' It can also be the last line.';s.sizes.slice(0,-1).forEach((x,i)=>{if(x!==3)bad.push(`Stanza ${i+1} has ${x} line${x>1?'s':''}, needs 3.`)})}
   if(w.even&&!sized())s.forEach((l,i)=>{if(l.n!==s[0].n)bad.push(`Line ${i+1} has ${l.n} syllables, but line 1 has ${s[0].n}.`)});
   if(rest<0)bad.unshift(`${s.length} lines here, the form has ${F[1]}.`);
-  return{n,block,bad,next,rest};
+  return{n,block,bad,next,rest,pat};
 }
 function parse(){
   return S.text.split('\n').map((t,i)=>{const w=words(t),per=w.map(x=>count(key(x))),auto=per.reduce((a,b)=>a+b,0),last=w.at(-1);
@@ -472,7 +472,7 @@ const ends=(w,r,tag='span')=>{const e=ways(w).sort((a,b)=>a[0]-b[0]),c=base(w);i
 function flip(c,on=S.ini[c]!==1){if(on)S.ini[c]=1;else delete S.ini[c];S.pick=S.pick.map(p=>p&&base(p.w)===c?null:p);draw()}
 function choose(b,cut){const l=parse()[cur];if(!l?.last)return;const o=S.pick[cur];if(cut!=null)delete S.ini[base(l.last)];S.pick[cur]={w:l.last,b,cut:cut??(o?.w===l.last?o.cut:undefined)};if(b&&!LEX.has(l.r.k))S.big[l.r.k]=b;draw()}
 let cur=0,typed=null,typedB=null,typedCut=null,typedIni;
-const T=$('text');
+const T=$('text'),FIRST=T.placeholder;
 // Optional sukat and sesura, typed in, for any poem. A form with its own sukat keeps it, and a sesura alone sets the sukat to its sum.
 // The one rule for the sesura here is that it falls between words.
 const odd=()=>/[^\d\s\/-]/.test(S.sesura);
@@ -497,6 +497,22 @@ function meter(all){const n=sized(),c=fitting(),own=FORMS[S.form][2],bad=[];if(!
     else for(const x of pausesIn(l))if(x.w)bad.push(`Line ${l.no}: ${c.join('/')} divides “${esc(x.w)}”.`)}
   if(bad.length)return`<ul class="sukat">${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${bad.length>5?`<li>And ${bad.length-5} more.</li>`:''}</ul>`;
   const every=all.every(l=>l.n===n);return`<p class="good sukat">${[own?'':`Every line has ${n} syllables.`,c&&`${c.join('/')} falls between words in ${every?'every line':`the lines with ${n} syllables`}.`].filter(Boolean).join(' ')}</p>`}
+// what the lines still to be written need, shown faintly in the sheet once an anyo is picked: {no, say}, or null for a stanza break
+function guide(st,L,lead){const F=FORMS[S.form],W=F[3];if(!F[1])return[];
+  let k=0;while(k<L.length&&!L[L.length-1-k].t.trim())k++;
+  const done=st.reduce((a,s)=>a+s.length,0),cap=t=>t&&t[0].toUpperCase()+t.slice(1),out=[],put=(i,no,n,rhyme)=>out.push({no,say:cap([n?`${n} syllables`:'',rhyme].filter(Boolean).join(', '))});
+  if(!W){let s=st.at(-1),full=s&&s.length>=F[1];if(s&&full&&k<2)return[];if(!s||k>1)s=[];
+    const p=F[1]===3&&!F[4]?'aaa':F[1]===4&&(lead||'');
+    for(let i=s.length;i<F[1];i++){const q=p?p.indexOf(p[i]):i;put(i,done+i-s.length+1,F[4]?F[4][i]:F[2],q<i?`rhymes with line ${done-s.length+q+1}`:'')}
+    return out}
+  const s=st[0]||[],N=s.length;if(N&&(s.a.rest<1))return[];
+  const total=W.chain?N+3-N%3:F[1],p=W.chain?Array.from({length:total},(_,i)=>String.fromCharCode(97+Math.floor(i/3)+(i%3===1))).join(''):W.ends||s.a?.pat||W.pat[0],starts=new Set;
+  if(W.chain)for(let i=3;i<total;i+=3)starts.add(i);else W.st.reduce((a,x)=>{starts.add(a);return a+x},0);starts.delete(0);
+  const n=sized()||(W.even&&s[0]?.n);
+  for(let i=N;i<total;i++){if(starts.has(i)&&(i>N||k<2))out.push(null);const r=W.rep?.[i];
+    if(W.ends){const o=i<36?'abcdef'.indexOf(p[i]):-1;put(i,i+1,n,i>35?'use two of the end words':i<6?'a new end word':s[o]?`ends with “${bare(s[o].last)}”`:`ends like line ${o+1}`);continue}
+    const q=p.indexOf(p[i]);put(i,i+1,n,r!==undefined?`repeats line ${r+1}`:q<i?`rhymes with line ${q+1}`:i?'new rhyme':n?'':'any length')}
+  return out}
 function draw(){
   const L=parse(),F=FORMS[S.form],map=new Map;$('try').hidden=!!S.text.trim();$('hint').hidden=!S.text.trim();$('clear').hidden=!S.text.trim()&&!S.title.trim();label();
   
@@ -507,10 +523,12 @@ function draw(){
   for(const s of st){s.a??=antas(s,!!F[2]);for(const l of s){const k=W?.ends?bare(l.last):l.keys[S.level<0?Math.max(s.a.n,0):S.level];if(!map.has(k))map.set(k,map.size);l.c=map.get(k)}}
   cur=Math.min(cur,L.length-1);const lens=new Map;if(F[4])for(const s of st)s.forEach((l,i)=>lens.set(l,F[4][i]));
   const size=sized()||(W?.even&&st[0]?.[0].n);
+  // the first guide fills the empty line the writer is on, like a placeholder; the rest follow it
+  const more=guide(st,L,lead),row=g=>g?`<em data-n="${g.no}">${esc(g.say)}</em>`:'',hold=more.length&&!L.at(-1).t.trim()?more.shift():null;T.placeholder=F[1]?'':FIRST;
   $('mirror').innerHTML=L.map(l=>{
-    const edit=l.i===cur&&document.activeElement===T,on=l.i===cur?' class="on"':'';if(!l.last)return`<div${on}>${esc(l.t)}&#8203;</div>`;
+    const edit=l.i===cur&&document.activeElement===T,on=l.i===cur?' class="on"':'';if(!l.last)return`<div${on}>${esc(l.t)}&#8203;${l===L.at(-1)?row(hold):''}</div>`;
     const cuts=pausesIn(l),at=l.t.lastIndexOf(l.last),a=at<0?l.t.length:at,z=at<0?a:a+l.last.length;
-    return`<div${on}><b${l.r.sure?'':' class="q"'}>${letter(l.c)}</b><i class="${lens.get(l)||size?l.n===(lens.get(l)||size)?'good':'bad':''}">${l.n}</i>${ruled(cuts,l.t.slice(0,a),0,a)}<mark${edit?'':' class="show"'}>${ruled(cuts.filter(c=>c.p>a&&c.p<z),l.r.sure&&vowels(l.r.k)>1?mark(l.t.slice(a,z),l.r.b):l.t.slice(a,z),a,z)}</mark>${esc(l.t.slice(z))}</div>`}).join('');
+    return`<div${on} data-n="${l.no}"><b${l.r.sure?'':' class="q"'}>${letter(l.c)}</b><i class="${lens.get(l)||size?l.n===(lens.get(l)||size)?'good':'bad':''}">${l.n}</i>${ruled(cuts,l.t.slice(0,a),0,a)}<mark${edit?'':' class="show"'}>${ruled(cuts.filter(c=>c.p>a&&c.p<z),l.r.sure&&vowels(l.r.k)>1?mark(l.t.slice(a,z),l.r.b):l.t.slice(a,z),a,z)}</mark>${esc(l.t.slice(z))}</div>`}).join('')+more.map(g=>`<div>${row(g)}</div>`).join('');
   const here=(st.find(s=>s.some(l=>l.i===cur))||st.at(-1))?.a.n??-1;LV.forEach((_,i)=>$('lv'+i).classList.toggle('now',i===here));
   $('report').innerHTML=st.map((s,j)=>{
     if(W){const{bad,next,rest,n,block}=s.a,more=bad.length-5;
