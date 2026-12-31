@@ -340,9 +340,9 @@ function endings(k){if(!k.endsWith('ng')||k.length<4)return[];
   return[[0,k],[2,k.slice(0,-2)],[1,k.slice(0,-1)]].sort((a,b)=>at(a)-at(b))}
 const JOINED=9, // stands in for the number of letters cut, when 't or 'y is kept
   LOST=8; // the same, when the root lost its n: bagaman + at is bagama't
-// the root that lost its n, when the word list has it and it is more common than the plain cut, or the plain cut is not a word; hangga't is always hanggan
+// the root that lost its n, when the word list has it and it is more common than the plain cut, or the plain cut is not a word
 const lost=w=>{const m=w.match(/^(.{2,})['’][ty]$/i),k=m?bare(m[1]):'',n=k+'n',at=x=>LEX.get(x)?.[0].r??1e9;
-  return k&&V.includes(k.at(-1))&&vowels(k)>1&&LEX.has(n)&&(n==='hanggan'||at(n)<at(k))?n:''};
+  return k&&V.includes(k.at(-1))&&vowels(k)>1&&LEX.has(n)&&at(n)<at(k)?n:''};
 function reading(w,p){
   // 't and 'y don't change the rhyme, and neither does -ng when it only links a known word to the next
   // unless the writer picks the contraction, which rhymes as it is spelled (kapret)
