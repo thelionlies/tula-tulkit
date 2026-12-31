@@ -45,7 +45,7 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #sheet:focus-within #mirror div.on::before{content:"";position:absolute;inset:0 -104px 0 -28px;background:var(--acc);opacity:.07}
 #mirror mark{color:transparent;background:none;text-decoration:underline 2px var(--acc);text-underline-offset:6px}
 #mirror s{position:relative}#mirror s::after{content:"";position:absolute;left:-.14em;top:-.15em;height:1.5em;border-left:1px solid var(--acc);opacity:.45}
-#mirror s.in::after{left:0;border-color:var(--bad);opacity:.7}#verse{color:var(--soft)}#report:not(:empty)+#verse:not(:empty){margin-top:12px;border-top:1px solid var(--line);padding-top:12px}#verse p{margin:0}#verse ul{margin:0;padding-left:18px;color:var(--bad)}
+#mirror s.in::after{left:0;border-color:var(--bad);opacity:.7}
 #mirror mark.show{color:var(--acc);background:var(--sheet)}
 #mirror b,#mirror i{position:absolute;font:500 15px/28px var(--sans);text-align:center}
 #mirror b{top:6px;right:-82px;width:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc)}#mirror b.q{border-style:dashed}
@@ -65,9 +65,9 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #pop #sum{color:var(--ink);font-weight:600;margin:8px 0 0}
 #early{margin-bottom:0}#early a{color:var(--acc);font-weight:500;text-underline-offset:3px}.under{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--soft);margin-top:12px}
 #msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--navy);color:#f6f4ee;padding:6px 8px 6px 18px;border-radius:6px;z-index:3;box-shadow:0 6px 20px #0003}#msg button{background:none;color:inherit;border-color:#ffffff59}
-#puna{margin-top:12px;padding:14px 18px;background:var(--side);border-radius:6px}#puna:not(:has(>:not(:empty))){display:none}#report>div+div{margin-top:12px}#report>div+div{border-top:1px solid var(--line);padding-top:12px}#report strong{font-weight:600}
+#report>div+div{margin-top:12px}#report>div+div{border-top:1px solid var(--line);padding-top:12px}#report strong{font-weight:600}
 #report ul{margin:2px 0 0;padding-left:18px;color:var(--bad)}#report .good{color:var(--soft)}
-aside{background:var(--side);border-radius:6px;padding:0 18px;align-self:start}aside>*{padding:16px 0}aside>*+*{border-top:1px solid var(--line)}
+aside{background:var(--side);border-radius:6px;padding:0 18px;align-self:start}aside>*{padding:16px 0}aside>*+*{border-top:1px solid var(--line)}#puna{margin:0 -18px;padding:16px 18px;max-height:42vh;overflow:auto;overscroll-behavior:contain;background:var(--side);border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}#puna+*{border-top:0}.fold>summary{color:var(--ink);gap:10px}.fold>summary h2{margin:0;flex:none;white-space:nowrap}.fold[open]>summary{margin-bottom:8px}.fold .st{margin-left:auto;font:14px/1.4 var(--sans);color:var(--soft);text-align:right}.fold[open]>summary .st{display:none}.fold:not([open])>summary::after{margin-left:0}#an::after{content:""!important;flex:none;box-sizing:border-box;width:42px;height:24px;border:1px solid var(--soft);border-radius:12px;background:radial-gradient(circle at 11px 50%,var(--soft) 7.5px,transparent 8px) var(--sheet)}#any[open]>#an::after{border-color:var(--navy);background:radial-gradient(circle at 29px 50%,#fff 7.5px,transparent 8px) var(--navy)}#puna:has(>:empty){display:none}@media(min-width:901px){#puna{position:sticky;top:0;z-index:2}}
 #levels{display:grid;grid-template-columns:repeat(4,auto);background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow:hidden}#levels button{border:0;border-radius:0;background:none;padding:4px 2px;font-size:13px;min-height:40px}#levels button+button{border-left:1px solid var(--line)}
 #levels button.now{color:var(--acc);background:var(--side);box-shadow:inset 0 0 0 2px var(--acc);font-weight:600}#levels button[aria-pressed=true]{background:var(--navy);color:#f6f4ee}
 summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:flex;align-items:center;color:var(--acc)}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:400}details[open] summary::after{content:"\2212"}details .seg{margin-top:10px}
@@ -130,31 +130,28 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div id="sheet"><textarea id="text" placeholder="Walang hindi suliranin ang pagsisimula…" spellcheck="false" autocapitalize="sentences" aria-label="Your poem"></textarea><div id="mirror" aria-hidden="true"></div><div id="pop" role="group" aria-label="Correct this line" hidden><div id="say"><p>Bigkas in this line <a class="ask" href="#types" aria-label="What is bigkas?">?</a></p><div id="picks"></div><div id="link"></div></div><div id="fix"><p>Syllables per word</p><div id="rows"></div><p id="sum"></p><a id="send" target="_blank" rel="noopener" hidden>Suggest this correction</a></div></div></div>
 <div class="foot"><button id="clear" hidden>New poem</button></div>
 </section>
-<div id="puna"><div id="report" aria-live="polite"></div><div id="verse" aria-live="polite"></div></div>
 <div class="under" id="try"><span>Or open an example:</span><button id="s0">Tanaga</button><button id="s1">Dalit</button><button id="s2">Diyona</button><button id="s3">Awit</button></div>
 <div class="under" id="hint"><span>Tap the last word of a line to check its variations. Tap the number of syllables if it is not correct.</span></div>
 <p class="under" id="early" hidden><span>Tula Tulkit is still an early version. <a target="_blank" rel="noopener">Send feedback</a></span></p>
 </div>
 <aside>
-<section>
-<h2 id="lv">Antas ng tugmaan <a class="ask" href="#antas" aria-label="What are the antas?">?</a></h2>
+<div id="puna"><div id="report" aria-live="polite"></div></div>
+<details class="fold" data-fold="antas" open><summary><h2 id="lv">Antas ng tugmaan <a class="ask" href="#antas" aria-label="What are the antas?">?</a></h2><span class="st"></span></summary>
 <div id="levels" role="group" aria-labelledby="lv"></div>
 <details id="any"><summary id="an">Check the anyo</summary>
 <div class="seg" id="forms" role="group" aria-labelledby="an" aria-describedby="need"></div><p id="need"></p>
 </details>
-</section>
-<section>
-<h2>Sukat at Sesura <a class="ask" href="#sukat" aria-label="What is sukat?">?</a></h2>
+</details>
+<details class="fold" data-fold="sukat" open><summary><h2>Sukat at Sesura <a class="ask" href="#sukat" aria-label="What is sukat?">?</a></h2><span class="st"></span></summary>
 <form id="meter"><div id="meters"><label><span class="lab">Sukat</span><input id="size" inputmode="numeric" maxlength="2" placeholder="12" autocomplete="off"></label><label><span class="lab">Sesura</span><input id="pause" maxlength="24" placeholder="6/6" autocomplete="off"></label></div>
 <p class="note" id="sum2" aria-live="polite"></p>
 <div class="seg"><button id="apply">Apply</button><button id="wipe" type="button" hidden>Delete</button></div></form>
-</section>
-<section>
-<h2>Hanap-Tugma <a class="ask" href="#tugma" aria-label="What is tugma?">?</a></h2>
+</details>
+<details class="fold" data-fold="hanap" open><summary><h2>Hanap-Tugma <a class="ask" href="#tugma" aria-label="What is tugma?">?</a></h2><span class="st"></span></summary>
 <input id="q" class="q" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
 <div id="whole" class="whole" role="group" aria-label="Variation"></div><div id="reads" class="reads" role="group" aria-label="Bigkas"></div><p class="note" id="known"></p>
 <div id="hits"></div>
-</section>
+</details>
 </aside>
 </div>
 
@@ -488,17 +485,17 @@ function pausesIn(l){const out=[],at=[];let sum=0,n=0,end=0;for(const x of(fitti
   return out}
 // text of a line from position a to z, with an empty tag that draws a faint line at each pause
 const ruled=(cuts,s,a,z)=>{let out='',from=0;for(const{p,w}of cuts)if((p>a||!a)&&p<=z){out+=esc(s.slice(from,p-a))+`<s${w?' class="in"':''}></s>`;from=p-a}return out+esc(s.slice(from))};
-// what the Sukat at Sesura section says about the poem
+// what the sukat and sesura checks say about a stanza, under its rhyme
 function meter(all){const n=sized(),c=fitting(),own=FORMS[S.form][2],bad=[];if(!all.length||!c&&(own||!n))return'';
   for(const l of all){if(l.n!==n){if(!own)bad.push(`Line ${l.no} has ${l.n} syllables, needs ${n}.`)}
     else for(const x of pausesIn(l))if(x.w)bad.push(`Line ${l.no}: ${c.join('/')} divides “${esc(x.w)}”.`)}
-  if(bad.length)return`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${bad.length>5?`<li>And ${bad.length-5} more.</li>`:''}</ul>`;
-  const every=all.every(l=>l.n===n);return`<p>${[own?'':`Every line has ${n} syllables.`,c&&`${c.join('/')} falls between words in ${every?'every line':`the lines with ${n} syllables`}.`].filter(Boolean).join(' ')}</p>`}
+  if(bad.length)return`<ul class="sukat">${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${bad.length>5?`<li>And ${bad.length-5} more.</li>`:''}</ul>`;
+  const every=all.every(l=>l.n===n);return`<p class="good sukat">${[own?'':`Every line has ${n} syllables.`,c&&`${c.join('/')} falls between words in ${every?'every line':`the lines with ${n} syllables`}.`].filter(Boolean).join(' ')}</p>`}
 function draw(){
   const L=parse(),F=FORMS[S.form],map=new Map;$('try').hidden=!!S.text.trim();$('hint').hidden=!S.text.trim();$('clear').hidden=!S.text.trim()&&!S.title.trim();label();
   
   const st=[];let g=null;for(const l of L){if(!l.t.trim()){g=null;continue}if(!l.last)continue;if(!g)st.push(g=[]);g.push(l)}
-  let no=0;for(const s of st)for(const l of s)l.no=++no;$('verse').innerHTML=meter(st.flat());
+  let no=0;for(const s of st)for(const l of s)l.no=++no;
   const W=F[3];if(W&&st.length){const all=st.flat();all.sizes=st.map(s=>s.length);all.a=whole(all,F);all.breaks=new Set(st.map(s=>s[0]));st.splice(0,st.length,all)}
   const quad=F[1]===4,lead=W?'':settle(st,quad);
   for(const s of st){s.a??=antas(s,!!F[2]);for(const l of s){const k=W?.ends?bare(l.last):l.keys[S.level<0?Math.max(s.a.n,0):S.level];if(!map.has(k))map.set(k,map.size);l.c=map.get(k)}}
@@ -511,7 +508,7 @@ function draw(){
   const here=F[4]?-1:(st.find(s=>s.some(l=>l.i===cur))||st.at(-1))?.a.n??-1;LV.forEach((_,i)=>$('lv'+i).classList.toggle('now',i===here));
   $('report').innerHTML=st.map((s,j)=>{
     if(W){const{bad,next,rest,n,block}=s.a,more=bad.length-5;
-      return`<div><strong>${F[0]}</strong>: ${s.map(l=>(s.breaks.has(l)&&l.no>1?' ':'')+letter(l.c)).join('')}${n>=Math.max(S.level,0)?`, <strong>${LV[S.level<0?n:S.level][0].toLowerCase()}</strong>`:''}${S.level<0&&block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${W.chain?`${s.length} line${s.length>1?'s':''}`:`${s.length} of ${F[1]} lines`}. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}</div>`}
+      return`<div><strong>${F[0]}</strong>: ${s.map(l=>(s.breaks.has(l)&&l.no>1?' ':'')+letter(l.c)).join('')}${n>=Math.max(S.level,0)?`, <strong>${LV[S.level<0?n:S.level][0].toLowerCase()}</strong>`:''}${S.level<0&&block.length?`<p class="good">Line${block.length>1?'s':''} ${block.map(l=>l.no).join(' and ')} keep${block.length>1?'':'s'} it from ${LV[n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:''}${rest>0?`<p class="good">${W.chain?`${s.length} line${s.length>1?'s':''}`:`${s.length} of ${F[1]} lines`}. ${next}</p>`:!bad.length?`<p class="good">Fits the ${F[0]}.</p>`:''}${meter(s)}</div>`}
     let top=3;for(const l of s)top=Math.min(top,level(s[0].keys,l.keys));
     const bad=[];
     if(F[1]){
@@ -525,8 +522,8 @@ function draw(){
     }
     // a selected antas is the only one the stanza is read at; with none selected, the highest it reaches is named
     const more=bad.length-5,got=S.level<0?s.a.n:new Set(s.map(l=>l.keys[S.level])).size<s.length?S.level:-1;
-    return`<div><strong>Stanza ${j+1}</strong>: ${F[4]?s.map(l=>l.n).join('/'):s.map(l=>letter(l.c)).join('')}${s.a.p&&!F[4]?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${F[4]?'':got>=0?`, <strong>${LV[got][0].toLowerCase()}</strong>`:s.length>1?S.level<0?', no rhyme yet':`, no rhyme at ${LV[S.level][0].toLowerCase()}`:''}${!F[4]&&S.level<0&&s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}</div>`}).join('');
-  side(L);save();
+    return`<div><strong>Stanza ${j+1}</strong>: ${F[4]?s.map(l=>l.n).join('/'):s.map(l=>letter(l.c)).join('')}${s.a.p&&!F[4]?', <strong>'+SCHEMES[s.a.p]+'</strong>':''}${F[4]?'':got>=0?`, <strong>${LV[got][0].toLowerCase()}</strong>`:s.length>1?S.level<0?', no rhyme yet':`, no rhyme at ${LV[S.level][0].toLowerCase()}`:''}${!F[4]&&S.level<0&&s.a.block.length?`<p class="good">Line${s.a.block.length>1?'s':''} ${s.a.block.map(l=>l.no).join(' and ')} keep${s.a.block.length>1?'':'s'} it from ${LV[s.a.n+1][0].toLowerCase()}.</p>`:''}${bad.length?`<ul>${bad.slice(0,5).map(b=>`<li>${b}</li>`).join('')}${more>0?`<li>And ${more} more.</li>`:''}</ul>`:F[1]?`<p class="good">Fits the ${F[0].toLowerCase()}.</p>`:''}${meter(s)}</div>`}).join('');
+  side(L);status();save();
 }
 // definitions belong to the dictionary, so each word links to its entry there; entries are named by their marked syllables, as in ba•kâ
 // diksiyonaryo.ph comes first; a form that only KWF lists opens there
@@ -674,6 +671,10 @@ T.addEventListener('paste',e=>paste(e,!S.title.trim()&&T.value.slice(0,T.selecti
 $('title').addEventListener('paste',e=>paste(e,!S.text.trim()));
 const pick=f=>{S.form=S.form===f?'malaya':f;seg();draw()};
 // closing the anyo section turns its check off
+// the sections of the side panel fold to save room, and keep their effect; a folded one names what is set in it
+const FOLDS=[...document.querySelectorAll('.fold')];let folded=[];try{folded=JSON.parse(localStorage.folds||'[]')}catch{}
+for(const d of FOLDS){d.open=!folded.includes(d.dataset.fold);d.ontoggle=()=>{try{localStorage.folds=JSON.stringify(FOLDS.filter(x=>!x.open).map(x=>x.dataset.fold))}catch{}}}
+const status=()=>{const F=FORMS[S.form],n=F[4]?.join('/')||sized(),set={antas:[S.level<0?'':LV[S.level][0],F[1]?F[0]:''],sukat:[n||'',F[4]?'':(fitting()||[]).join('/')],hanap:[]};for(const d of FOLDS)d.querySelector('.st').textContent=set[d.dataset.fold].filter(Boolean).join(', ')};
 $('any').ontoggle=()=>{if(!$('any').open&&S.form!=='malaya'){S.form='malaya';seg();draw()}};
 $('forms').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.f);$(b.id).focus()};
 let applied=null;const wiped=()=>{$('wipe').hidden=($('size').readOnly||!$('size').value)&&!$('pause').value};
