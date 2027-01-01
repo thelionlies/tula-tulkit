@@ -53,7 +53,8 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #title{display:block;width:100%;font:500 34px/1.25 var(--serif);letter-spacing:-.01em;background:none;border:0;padding:0;outline:none}
 #title::placeholder,#text::placeholder{color:var(--soft);opacity:.7}
 #sheet{position:relative;display:grid;flex:1}
-#text,#mirror{grid-area:1/1;font:400 21px/42px var(--serif);padding:0 104px 0 0;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;line-break:auto;letter-spacing:0;width:100%}
+#text,#mirror,#dress{tab-size:4}#dress{display:none;pointer-events:none}#dress div{min-height:42px}.dressed #dress{display:block}.dressed #text{color:transparent;caret-color:var(--ink)}.dressed #mirror mark.show{color:transparent;background:none}#dress .b{-webkit-text-stroke:.045em currentColor}#dress .i{display:inline-block;transform:skewX(-11deg)}#dress .w{white-space:nowrap}#dress .ac{color:var(--acc)}.fm{font:400 19px/1 var(--serif);min-width:40px}.fm b{font-weight:700}
+#text,#mirror,#dress{grid-area:1/1;font:400 21px/42px var(--serif);padding:0 104px 0 0;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;line-break:auto;letter-spacing:0;width:100%}
 #text{background:none;color:inherit;resize:none;outline:none;overflow:hidden;display:block}
 #mirror{pointer-events:none;color:transparent}
 #mirror div{position:relative;min-height:42px}
@@ -63,7 +64,7 @@ main{max-width:calc(1160px + 8vw);margin:auto;padding-block:20px 48px}
 #mirror s.in::after{left:0;border-color:var(--bad);opacity:.7}
 #mirror mark.show{color:var(--acc);background:var(--sheet)}
 #mirror b,#mirror i{position:absolute;font:500 15px/28px var(--sans);text-align:center}
-#mirror b{top:6px;right:-82px;width:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc)}#mirror b.q{border-style:dashed}
+#mirror b{top:6px;right:-82px;width:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc)}#mirror b.q{border-style:dashed;pointer-events:auto;cursor:pointer}
 #mirror i{top:0;line-height:42px;pointer-events:auto;cursor:pointer;right:-46px;width:44px;color:var(--soft)}#mirror i:hover{color:var(--ink);text-decoration:underline}
 #mirror i.bad{color:var(--bad);font-weight:600}
 #pop{position:absolute;z-index:2;width:min(310px,calc(100% - 16px));padding:14px;background:var(--sheet);border:1px solid var(--acc);border-radius:6px;box-shadow:0 8px 24px #0003;cursor:default}
@@ -92,7 +93,7 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 #any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}.cite{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;max-width:880px;margin:12px 0;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}.cite pre{margin:0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cite button{flex:none}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#pause:disabled{opacity:.5}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
 .words{display:flex;flex-wrap:wrap;gap:6px}.words button{font:18px/1.2 var(--serif);padding:4px 11px}.words a{display:flex;align-items:center;min-height:44px;font:18px/1.2 var(--serif);padding:4px 11px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;text-decoration:none;overflow-wrap:anywhere}.words a:hover{border-color:var(--acc)}.words .more{font:500 14px var(--sans);color:var(--acc);background:none}
 @media(max-width:700px){#kit{grid-template-columns:minmax(0,1fr)}#page{min-height:62vh}.two{grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 28px}.foot{padding-right:8px;gap:8px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror{font-size:18px;padding-right:74px}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -28px}#mirror em{font-size:14px;inset:0 -66px 0 0}#mirror b{right:-66px}}
+@media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 28px}.foot{padding-right:8px;gap:8px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror,#dress{font-size:18px;padding-right:74px}.fm{min-width:36px;padding:4px 8px!important}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -28px}#mirror em{font-size:14px;inset:0 -66px 0 0}#mirror b{right:-66px}}
 .info{padding-block:20px}#types,#antas{scroll-margin-top:20px}.info[data-view=about] p{max-width:none}
 .step{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.step+.step{margin-top:52px}.info .step h2,.info .step h3{margin-top:0}.info .step>div+div>:first-child{margin-top:4px}#paso{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.info[data-view=info] p{max-width:none}.info #line,.info #cut{max-width:none}
 .info h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}.info h3{font:500 23px/1.3 var(--serif);color:var(--ink);margin:38px 0 8px}
@@ -142,8 +143,8 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div>
 <section id="page">
 <div class="top"><textarea id="title" rows="1" autocomplete="off" spellcheck="false" placeholder="Pamagat" aria-label="Pamagat"></textarea><div class="acts"><button id="copy">Copy</button></div></div>
-<div id="sheet"><textarea id="text" placeholder="Walang hindi suliranin ang pagsisimula…" spellcheck="false" autocapitalize="sentences" aria-label="Your poem"></textarea><div id="mirror" aria-hidden="true"></div><div id="pop" role="group" aria-label="Correct this line" hidden><div id="say"><p>Bigkas in this line <a class="ask" href="#types" aria-label="What is bigkas?">?</a></p><p class="key legend"><i>Legend for pronunciation</i> <i><em>maganda</em> (ma gan <b>DA<u>H</u></b>)</i> <i>no impit</i> <i><em>matanda</em> (ma tan <b>DA<u>'</u></b>)</i> <i>with impit</i> <i>Capitalized syllables mean stress.</i></p><div id="picks"></div><div id="link"></div></div><div id="fix"><p>Syllables per word</p><div id="rows"></div><p id="sum"></p><a id="send" target="_blank" rel="noopener" hidden>Suggest this correction</a></div></div></div>
-<div class="foot"><div id="marks"><button aria-expanded="false" aria-label="Insert character" title="Insert character">á à â</button><div role="group" aria-label="Letters with tuldik" hidden></div></div><button id="clear" disabled>New poem</button></div>
+<div id="sheet"><textarea id="text" placeholder="Walang hindi suliranin ang pagsisimula…" spellcheck="false" autocapitalize="sentences" aria-label="Your poem"></textarea><div id="mirror" aria-hidden="true"></div><div id="dress" aria-hidden="true"></div><div id="pop" role="group" aria-label="Correct this line" hidden><div id="say"><p>Bigkas in this line <a class="ask" href="#types" aria-label="What is bigkas?">?</a></p><p class="key legend"><i>Legend for pronunciation</i> <i><em>maganda</em> (ma gan <b>DA<u>H</u></b>)</i> <i>no impit</i> <i><em>matanda</em> (ma tan <b>DA<u>'</u></b>)</i> <i>with impit</i> <i>Capitalized syllables mean stress.</i></p><div id="picks"></div><div id="link"></div></div><div id="fix"><p>Syllables per word</p><div id="rows"></div><p id="sum"></p><a id="send" target="_blank" rel="noopener" hidden>Suggest this correction</a></div></div></div>
+<div class="foot"><div id="marks"><button aria-expanded="false" aria-label="Insert character" title="Insert character">á à â</button><div role="group" aria-label="Letters with tuldik" hidden></div></div><button id="bold" class="fm" aria-label="Bold" title="Bold (Ctrl+B)"><b>B</b></button><button id="ital" class="fm" aria-label="Italic" title="Italic (Ctrl+I)"><em>I</em></button><button id="clear" disabled>New poem</button></div>
 </section>
 <div class="under" id="try"><span>Or open an example:</span><button id="s0">Tanaga</button><button id="s1">Dalit</button><button id="s2">Diyona</button><button id="s3">Awit</button></div>
 <div class="under" id="hint"><span>Tap the last word of a line to check its variations. Tap the number of syllables if it is not correct.</span></div>
@@ -297,8 +298,8 @@ hindi bubukol.</textarea>
 <p>Last updated January 1, 2027. To get the current version, press Ctrl + Shift + R on Windows or Command + Shift + R on Mac.</p>
 <p id="suggest" hidden><a target="_blank" rel="noopener">Suggest a correction</a></p>
 <h3>The developer</h3>
-<p>Ivan Yuri De Leon, or <a href="https://thelionlies.github.io/">Lion</a>, is an AI safety researcher and an AI engineer. He advocates for AI safety and Filipino intellectualization in the development of emerging technologies.</p>
-<p>He writes poems in Filipino as <a href="https://thelionlies.github.io/layon/">Láyon</a>. He is a former managing editor of HEIGHTS Ateneo and a member of Linangan sa Imahen, Retorika, at Anyo (LIRA).</p>
+<p>Ivan Yuri De Leon, or <a href="https://thelionlies.github.io/" target="_blank" rel="noopener">Lion</a>, is an AI safety researcher and an AI engineer. He advocates for AI safety and Filipino intellectualization in the development of emerging technologies.</p>
+<p>He writes poems in Filipino as <a href="https://thelionlies.github.io/layon/" target="_blank" rel="noopener">Láyon</a>. He is a former managing editor of HEIGHTS Ateneo and a member of Linangan sa Imahen, Retorika, at Anyo (LIRA).</p>
 <p>If you are interested in a related study, he also led <a href="https://arxiv.org/abs/2610.17597" target="_blank" rel="noopener">one</a> on building a dataset for teaching AI to restore tuldik. For collaborations, whether on tugmaang pa-rap, another project, or anything else, shoot him a message at <a href="mailto:deleon.ivanyuri@gmail.com">deleon.ivanyuri@gmail.com</a>!</p>
 <h3>Sample poems</h3>
 <p>The sample poems used here are from Láyon's series, 21st Century Maligno, which was first published in <em>Metro Meka Mega</em>, Bente-Bente Zine (2024). They chose their own poems because they are narcissistic.</p>
@@ -326,6 +327,8 @@ const ACC=/[\u0300\u0301\u0302]/, V='aeiou';
 const nfd=s=>s.normalize('NFD'), bare=s=>nfd(s.toLowerCase()).replace(/n\u0303/g,'ñ').replace(/[\u0300-\u036f'’\-]/g,''); // ñ stays a letter of its own, so Niño is not the nino of kanino
 // ---------- sukat
 const RESPELL={ng:'nang',mga:'manga',baguio:'bagyo',quiapo:'kyapo',miguel:'migel',aguinaldo:'aginaldo',guimaras:'gimaras',aurora:'awrora',laurel:'lawrel',laoag:'lawag',juan:'hwan',julio:'hulyo',junio:'hunyo',jacinto:'hasinto'};
+// names.json: how common names are said, as in Jorge hórhe; each has one sound, with its stress marked
+const SAID=new Map;
 // spellings that differ from the sound; qu and the vowel after it are one syllable everywhere, and sound and rhyme as k and that vowel (Quezon, Parañaque, quota)
 // Common English words count as spoken, and a word with no vowels is read letter by letter (SM, BGC).
 const ENG={vape:'veyp',cute:'kyut',floor:'flor',zoom:'zum',room:'rum',quickie:'kwiki',selfie:'selfi',selfieng:'selfing',michael:'maykel',heaven:'heven'},ENDS=new RegExp(`(${Object.keys(ENG).join('|')})$`),
@@ -359,7 +362,7 @@ function split(raw,k=bare(raw),whole=joined(raw)){const out=[];if(k.includes('.'
     const u=part.match(/ng|.\u0303?['’]?/giu)||[],v=u.map((x,i)=>V.includes(x[0].toLowerCase())?i:-1).filter(i=>i>=0);let a=0;
     v.forEach((x,n)=>{const e=cutAt(i=>bare(u[i]),x,v[n+1],u.length,whole);out.push(u.slice(a,e).join(''));a=e})}
   return out.join('·')}
-const words=l=>l.normalize('NFC').match(/\p{L}[\p{L}\p{M}'’\-]*/gu)||[];
+const words=l=>l.replace(/[\u2061-\u2064]/g,'').normalize('NFC').match(/\p{L}[\p{L}\p{M}'’\-]*/gu)||[];
 // ---------- bigkas
 const fromMarks=w=>{const v=[...nfd(w.toLowerCase()).matchAll(/[aeiou]([\u0300-\u0302]?)/g)].map(m=>m[1]),e=v.at(-1);
   return e==='\u0300'?'malumi':e==='\u0302'?'maragsa':e==='\u0301'||v.length<2?'mabilis':'malumay'};
@@ -368,7 +371,12 @@ const fromMarks=w=>{const v=[...nfd(w.toLowerCase()).matchAll(/[aeiou]([\u0300-\
 // Each word is filed once under its key at every antas, so a lookup never scans the whole list.
 const LEX=new Map,IDX=[new Map,new Map,new Map,new Map],PAGE=30;let ready=false,failed=false,shown={};
 const file=(m,k,v)=>{const a=m.get(k);a?a.push(v):m.set(k,[v])};
-function load(list,heard=[]){let r=0;const at=new Map,late=[],rank=new Map,add=(f,k,b,r,x)=>{if(!k||LEX.get(k)?.some(o=>o.b===b))return;
+function load(list,heard=[],names=[]){
+  // a name that is also in the dictionaries puts its sound first there; any other is only read, never offered as a rhyme
+  const has=new Map(heard.map((l,i)=>[bare(l.split(' ')[0]),i])),inList=new Set(list.map(bare));heard=[...heard];
+  for(const l of names){const[f,x]=l.split(' '),k=bare(f),i=has.get(k);SAID.set(k,{b:bare(x).match(/[aeiou]/g).length<2?'mabilis':fromMarks(x),x});
+    if(i!=null)heard[i]=heard[i].replace(' ',` ${x} `);else if(inList.has(k))heard.push(`${f} ${x} .`);else{SND.set(k,bare(x));if(/[aeiou]/.test(k)&&plainly(k)!==bare(x))SND.set(k+'*1',plainly(k))}}
+let r=0;const at=new Map,late=[],rank=new Map,add=(f,k,b,r,x)=>{if(!k||LEX.get(k)?.some(o=>o.b===b))return;
     const o={f,k,b,r,x,K:keys(k,b)};file(LEX,k,o);if(!SHORT.has(f))o.K.forEach((x,n)=>typeof x==='string'&&file(IDX[n],x,o))};
   // a line of sounds.json is a word and its sounds, the default first; a dot is the word as spelled, with the bigkas in words.json
   for(const line of heard){const[f,...s]=line.split(' '),k=bare(f),by=[...new Set(s.map(x=>x==='.'?k:bare(x)))],K=x=>{const i=by.indexOf(x);return i?k+'*'+i:k};
@@ -401,6 +409,7 @@ function reading(w,p){
   if(p?.w===raw&&p.b)b=p.b;
   else if(ACC.test(nfd(w)))b=fromMarks(w);
   else if(S.big[k])b=S.big[k];
+  else if(SAID.has(k))b=SAID.get(k).b;
   else if(LEX.has(k))b=LEX.get(k)[0].b;
   else if(cut&&w===raw&&LEX.has(lost(raw)||bare(cut[1])))b=LEX.get(lost(raw)||bare(cut[1]))[0].b; // a contraction keeps the diin of its root
   else if(n<2)b='mabilis';
@@ -503,7 +512,7 @@ const options=r=>vowels(r.k)<2?(r.closed?['mabilis']:['mabilis','maragsa']):r.cl
 // the dictionaries give this sound of the word letter by letter: DNA, TV, and UNICEF as its second sound
 const letters=k=>{const c=root(k);return SND.has(k)&&c.length>1&&!c.includes('.')&&[...c].map(x=>NAME[x]??x).join('')===SND.get(k).replace(/d[ao]b[ao]lyu/g,NAME.w)};
 const spelled=k=>lettered(k)&&!k.includes('.')||letters(k)?[...root(k)].join('.'):k; // BGC is said letter by letter, like B.G.C.
-const aloud=(k,b)=>{const w=spelled(k),a=(w.includes('.')?split(w):split(echo(say(k)),'',undefined,LEX.has(k))).toLowerCase().split('·'),i=Math.max(0,a.length-(b==='malumay'||b==='malumi'?2:1)),x=LEX.get(k)?.find(p=>p.b===b)?.x,
+const aloud=(k,b)=>{const w=spelled(k),a=(w.includes('.')?split(w):split(echo(say(k)),'',undefined,LEX.has(k))).toLowerCase().split('·'),i=Math.max(0,a.length-(b==='malumay'||b==='malumi'?2:1)),x=SAID.get(k)?.b===b?SAID.get(k).x:LEX.get(k)?.find(p=>p.b===b)?.x,
     loud=x&&ACC.test(nfd(x))?[...nfd(x).matchAll(/[aeiou]([\u0300-\u0302]?)/g)].flatMap((m,j)=>m[1]&&m[1]!=='\u0300'?[j]:[]).concat(b==='malumi'?i:[]):[i], // à marks the impit, not the stress
     im=b==='malumi'||b==='maragsa',open=V.includes(say(k).at(-1))&&!im;
   return a.map((s,j)=>loud.includes(j)?s.toUpperCase():s).join(' ')+(open?loud.includes(a.length-1)?'H':'h':im&&V.includes(say(k).at(-1))?"'":'')};
@@ -595,7 +604,10 @@ function draw(){
   $('mirror').innerHTML=L.map(l=>{
     const edit=l.i===cur&&document.activeElement===T,on=l.i===cur?' class="on"':'';if(!l.last)return`<div${on}>${esc(l.t)}&#8203;${row(more[l.i])}</div>`;
     const cuts=pausesIn(l),at=l.t.lastIndexOf(l.last),a=at<0?l.t.length:at,z=at<0?a:a+l.last.length;
-    return`<div${on} data-n="${l.no}"><b${l.r.sure?'':' class="q"'}>${letter(l.c)}</b><i class="${lens.get(l)||size?l.n===(lens.get(l)||size)?'good':'bad':''}">${l.n}</i>${ruled(cuts,l.t.slice(0,a),0,a)}<mark${edit?'':' class="show"'}>${ruled(cuts.filter(c=>c.p>a&&c.p<z),l.r.sure&&vowels(l.r.k)>1?mark(l.t.slice(a,z),l.r.b):l.t.slice(a,z),a,z)}</mark>${esc(l.t.slice(z))}</div>`}).join('')+Array.from(more).slice(L.length).map(g=>`<div>${row(g)}</div>`).join('');
+    return`<div${on} data-n="${l.no}"><b${l.r.sure?'':' class="q" data-tip="Confirm the pronunciation of the last word."'}>${letter(l.c)}</b><i class="${lens.get(l)||size?l.n===(lens.get(l)||size)?'good':'bad':''}">${l.n}</i>${ruled(cuts,l.t.slice(0,a),0,a)}<mark${edit?'':' class="show"'}>${ruled(cuts.filter(c=>c.p>a&&c.p<z),l.r.sure&&vowels(l.r.k)>1?mark(l.t.slice(a,z),l.r.b):l.t.slice(a,z),a,z)}</mark>${esc(l.t.slice(z))}</div>`}).join('')+Array.from(more).slice(L.length).map(g=>`<div>${row(g)}</div>`).join('');
+  const look=read(S.text),fancy=look.st.some(Boolean);$('sheet').classList.toggle('dressed',fancy);let from=0;const rowsOf=look.plain.split('\n');
+  $('dress').innerHTML=!fancy?'':L.map(l=>{const t=rowsOf[l.i],s=look.st.slice(from,from+t.length);from+=t.length+1;if(!l.last||l.i===cur&&document.activeElement===T)return`<div>${dressed(t,s)}&#8203;</div>`;
+    const a=Math.max(0,t.lastIndexOf(l.last)),z=a+l.last.length,w=l.r.sure&&vowels(l.r.k)>1?mark(l.last,l.r.b):l.last,same=w.length===l.last.length;return`<div>${dressed(same?t.slice(0,a)+w+t.slice(z):t,s,a,z)}</div>`}).join('');
   const here=(st.find(s=>s.some(l=>l.i===cur))||st.at(-1))?.a.n??-1;LV.forEach((_,i)=>$('lv'+i).classList.toggle('now',i===here));
   $('report').innerHTML=st.map((s,j)=>{
     if(W){const{bad,next,rest,n,block}=s.a,more=bad.length-5,has=s.filter(l=>l);
@@ -697,6 +709,51 @@ function put(s,all){T.focus();if(all)T.select();
   if(!ok)T.setRangeText(s,T.selectionStart,T.selectionEnd,'end');
   if(S.text!==T.value)setText(T.value);if(all)S.pick=[];typed=null;if(all){cur=0;T.setSelectionRange(0,0)}else cur=T.value.slice(0,T.selectionStart).split('\n').length-1;draw()}
 T.oninput=()=>{$('pop').hidden=true;$('msg').hidden=true;setText(T.value);typed=null;cur=T.value.slice(0,T.selectionStart).split('\n').length-1;draw()};
+// Bold and italics are kept in the poem as characters that have no width and are never seen: U+2061 to U+2062 is italic, U+2063 to U+2064 is bold.
+// The box can only show plain text, so once a poem has any, #dress draws it over the box, slanted and thickened without changing a letter's width.
+const INK={'\u2061':[1,1],'\u2062':[1,0],'\u2063':[2,1],'\u2064':[2,0]},OPEN={1:'\u2061',2:'\u2063'},SHUT={1:'\u2062',2:'\u2064'},hidden=c=>c in INK;
+// the poem without the marks, the style of each letter (1 italic, 2 bold, 3 both), and the style at the end
+const read=v=>{let s=0,plain='';const st=[];for(const c of v.split(''))if(INK[c]){const[n,on]=INK[c];s=on?s|n:s&~n}else{plain+=c;st.push(c==='\n'?0:s)}return{plain,st,s}};
+const write=(plain,st)=>{let out='',s=0;const to=n=>{for(const k of[1,2])if(s&k&&!(n&k))out+=SHUT[k];for(const k of[2,1])if(n&k&&!(s&k))out+=OPEN[k];s=n};plain.split('').forEach((c,i)=>{to(st[i]);out+=c});to(0);return out};
+const tagged=v=>{const{plain,st}=read(v);let out='';for(let i=0;i<plain.length;){let j=i+1;while(j<plain.length&&st[j]===st[i])j++;let x=esc(plain.slice(i,j));if(st[i]&1)x=`<i>${x}</i>`;if(st[i]&2)x=`<b>${x}</b>`;out+=x;i=j}return out.replace(/\t/g,'&nbsp;'.repeat(4)).replace(/\n/g,'<br>')};
+function dressed(t,st,a,z){let out='',at=0;for(const w of t.split(/(\s+|(?<=[-—]))/)){if(!w)continue;let h='';const of=i=>st[at+i]|(at+i>=a&&at+i<z?8:0);
+    for(let i=0;i<w.length;){const s=of(i);let j=i+1;while(j<w.length&&of(j)===s)j++;
+      const c=[s&1&&w.trim()?'i':'',s&2?'b':'',s&8?'ac':''].filter(Boolean).join(' '),x=esc(w.slice(i,j));h+=c?`<span class="${c}">${x}</span>`:x;i=j}
+    out+=h.includes('class="i')?`<span class="w">${h}</span>`:h;at+=w.length}return out}
+// where a letter of the plain poem is in the box
+const spotOf=(v,n)=>{let i=0;for(;i<v.length;i++)if(!hidden(v[i])&&!n--)break;return i};
+// n is 1 for italics, 2 for bold. A selection, or the word around the caret, turns on or off; anywhere else, it is for what is typed next
+function style(n){T.focus();const v=T.value,A=T.selectionStart,Z=T.selectionEnd,{plain,st}=read(v),L=/[\p{L}\p{M}'’-]/u,len=x=>read(v.slice(0,x)).plain.length;let a=len(A),z=len(Z);const at=a,some=A!==Z;
+  if(!some){const inside=a&&L.test(plain[a-1])&&L.test(plain[a]||'');if(!inside){const on=read(v.slice(0,A)).s&n;put(on?SHUT[n]+OPEN[n]:OPEN[n]+SHUT[n]);return T.setSelectionRange(A+1,A+1)}
+    while(a&&L.test(plain[a-1]))a--;while(z<plain.length&&L.test(plain[z]))z++}
+  const all=st.slice(a,z).every((s,i)=>s&n||/\s/.test(plain[a+i]));for(let i=a;i<z;i++)if(plain[i]!=='\n')st[i]=all?st[i]&~n:st[i]|n;
+  const w=write(plain,st);let p=0,q=0;while(p<w.length&&p<v.length&&w[p]===v[p])p++;while(q<w.length-p&&q<v.length-p&&w.at(-1-q)===v.at(-1-q))q++;
+  T.setSelectionRange(p,v.length-q);put(w.slice(p,w.length-q));if(some)T.setSelectionRange(spotOf(w,a),z>a?spotOf(w,z-1)+1:spotOf(w,a));else T.setSelectionRange(spotOf(w,at),spotOf(w,at))}
+// the arrows, Backspace and Delete pass over the marks as if they were not there
+const pass=e=>{if(T.selectionStart!==T.selectionEnd||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;const v=T.value;let a=T.selectionStart;
+  if(e.key==='ArrowLeft'||e.key==='Backspace')while(a&&hidden(v[a-1]))a--;else if(e.key==='ArrowRight'||e.key==='Delete')while(a<v.length&&hidden(v[a]))a++;else return;if(a!==T.selectionStart)T.setSelectionRange(a,a)};
+T.addEventListener('keydown',pass);
+// marks left around nothing are cleared when the writer leaves the box
+T.addEventListener('blur',()=>{const{plain,st}=read(T.value),w=write(plain,st);if(w!==T.value){T.value=w;setText(w)}});
+// copying a part of the poem never takes the marks along, only the look
+for(const k of['copy','cut'])T.addEventListener(k,e=>{const a=T.selectionStart,z=T.selectionEnd;if(a===z||!/[\u2061-\u2064]/.test(T.value))return;e.preventDefault();
+  const{plain,st}=read(T.value),n=read(T.value.slice(0,a)).plain.length,m=read(T.value.slice(0,z)).plain.length,x=write(plain.slice(n,m),st.slice(n,m));
+  e.clipboardData.setData('text/plain',plain.slice(n,m));e.clipboardData.setData('text/html',tagged(x));e.clipboardData.setData('text/tula',x);if(k==='cut')put('')});
+T.addEventListener('paste',e=>{const x=e.clipboardData?.getData('text/tula');if(x){e.preventDefault();e.stopImmediatePropagation();put(x)}});
+for(const[id,n]of[['bold',2],['ital',1]]){$(id).onmousedown=e=>e.preventDefault();$(id).onclick=()=>style(n)}
+// --- becomes an em dash; Backspace right after it gives the three hyphens back
+let dash=-1,leave=false,back3=false;
+T.addEventListener('input',e=>{const at=T.selectionStart;if(!back3&&e.inputType?.startsWith('insert')&&e.data?.endsWith('-')&&/(^|[^-])---$/.test(T.value.slice(0,at))){T.setSelectionRange(at-3,at);put('—');dash=at-2}});
+T.addEventListener('keydown',e=>{const a=T.selectionStart,z=T.selectionEnd,mod=(e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey,k=e.key.toLowerCase();
+  if(mod&&(k==='b'||k==='i')){e.preventDefault();return style(k==='b'?2:1)}
+  if(e.key==='Backspace'&&a===z&&a===dash&&T.value[a-1]==='—'){e.preventDefault();e.stopImmediatePropagation();dash=-1;T.setSelectionRange(a-1,a);back3=true;put('---');back3=false;return}
+  if(!['Shift','Control','Alt','Meta'].includes(e.key))dash=-1;
+  // Tab puts a tab in, and Shift+Tab takes one out; Esc first lets Tab move on, for people who use only the keyboard
+  if(e.key==='Escape')leave=true;else if(e.key!=='Tab'&&e.key!=='Shift')leave=false;
+  if(e.key!=='Tab'||leave||e.ctrlKey||e.altKey||e.metaKey)return;const v=T.value,s=a?v.lastIndexOf('\n',a-1)+1:0;
+  if(v.slice(a,z).includes('\n')){e.preventDefault();const x=v.slice(s,z).split('\n').map(l=>e.shiftKey?l.replace(/^\t/,''):l&&'\t'+l).join('\n');T.setSelectionRange(s,z);put(x);return T.setSelectionRange(s,s+x.length)}
+  if(!e.shiftKey){e.preventDefault();put('\t')}else if(v[a-1]==='\t'){e.preventDefault();T.setSelectionRange(a-1,a);put('')}});
+T.addEventListener('blur',()=>{leave=false;dash=-1});
 // put the caret on a row, adding the empty rows before it when the text does not reach it yet
 function goto(r){const a=T.value.split('\n'),z=a.slice(0,r+1).join('\n').length;T.setSelectionRange(z,z);if(r<a.length)caret();else put('\n'.repeat(r-a.length+1))}
 // in a chosen form, Enter goes to the next line of the form, past the space between stanzas
@@ -717,7 +774,9 @@ T.onclick=e=>{caret();const m=$('mirror').children[cur]?.querySelector('mark'),l
   const at=[...m.getClientRects()].find(c=>e.clientX>=c.left-4&&e.clientX<=c.right+4&&e.clientY>=c.top-6&&e.clientY<=c.bottom+6);if(!at)return;
   $('picks').innerHTML=choices(l.r);$('link').innerHTML=linker(l);open(at,true)};
 $('link').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('ini'in b.dataset)flip(base(parse()[cur].last),true);else choose(undefined,+b.dataset.cut);const l=parse()[cur];$('picks').innerHTML=choices(l.r);$('link').innerHTML=linker(l)};
-function open(at,word){const P=$('pop'),s=$('sheet').getBoundingClientRect();$('say').hidden=!word;$('fix').hidden=word;P.hidden=false;
+// a second click on the same letter, number or word closes what the first one opened
+let shownFor='',closed='';
+function open(at,word){hint();if(closed===cur+':'+word){closed='';return}shownFor=cur+':'+word;const P=$('pop'),s=$('sheet').getBoundingClientRect();$('say').hidden=!word;$('fix').hidden=word;P.hidden=false;
   P.style.top=at.bottom-s.top+8+'px';P.style.left=`max(8px,min(${at.left-s.left}px,100% - min(310px,100% - 16px) - 8px))`}
 // Suggestions open a Google Form. FORM is its pre-filled link, made with the word SUGGESTION as the answer; while it is empty, the links stay hidden.
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdz_wHWC-7EQ9A70XSgEH5zDjehvDWl7_-dFXJrRbRfzBKEQQ/viewform?usp=pp_url&entry.551764728=SUGGESTION',formLink=t=>FORM.replace('SUGGESTION',encodeURIComponent(t));
@@ -730,9 +789,11 @@ $('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,d,
   const n=count(k)+ +d,y=$('rows').scrollTop,at=[...$('rows').querySelectorAll('button')].indexOf(b);
   if(n===vowels(k))delete S.syl[k];else S.syl[k]=n;draw();$('rows').scrollTop=y;$('rows').querySelectorAll('button')[at]?.focus({preventScroll:true})};
 $('mirror').onmousedown=e=>e.preventDefault(); // a blur here would redraw the number before the click lands
-$('mirror').onclick=e=>{const i=e.target.closest('i');if(!i)return;const at=i.getBoundingClientRect(),n=[...$('mirror').children].indexOf(i.parentElement);T.blur();cur=n;typed=null;draw();rows(parse()[cur]);open(at,false)};
+$('mirror').addEventListener('pointerover',e=>{if(e.pointerType==='mouse')hint($('pop').hidden&&e.target.closest('b.q'))});$('mirror').addEventListener('pointerleave',()=>hint());
+$('mirror').onclick=e=>{hint();const q=e.target.closest('b.q');if(q){const d=q.parentElement,at=d.querySelector('mark').getBoundingClientRect(),n=[...$('mirror').children].indexOf(d);T.blur();cur=n;typed=null;draw();const l=parse()[cur];$('picks').innerHTML=choices(l.r);$('link').innerHTML=linker(l);return open(at,true)}
+  const i=e.target.closest('i');if(!i)return;const at=i.getBoundingClientRect(),n=[...$('mirror').children].indexOf(i.parentElement);T.blur();cur=n;typed=null;draw();rows(parse()[cur]);open(at,false)};
 $('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){every=b.dataset.all;$('picks').innerHTML=choices(parse()[cur].r);return}$('pop').hidden=true;T.blur();choose(b.dataset.b)};
-document.addEventListener('pointerdown',e=>{if(!$('pop').contains(e.target))$('pop').hidden=true});
+document.addEventListener('pointerdown',e=>{const P=$('pop');if(P.contains(e.target))return;closed=P.hidden?'':shownFor;P.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').hidden=true});
 $('q').oninput=e=>{typed=e.target.value;typedB=typedCut=null;typedIni=undefined;side(parse())};
 $('fq').oninput=()=>{look={...F0};RAP.b=null;RAP.more={};find()};
@@ -764,13 +825,13 @@ $('clear').onclick=()=>{if(!S.text&&!S.title)return T.focus();$('ask').showModal
 $('stay').onclick=()=>$('ask').close();
 $('sure').onclick=()=>{$('ask').close();const u=keep();S.form='malaya';S.sukat=0;S.sesura='';applied=null;seg();put('',true);title('');tell('Started a new poem.',u);$('title').focus()};
 // copied twice: with a bold title for apps that keep formatting, and as plain text for the rest
-const rich=()=>[S.title.trim()&&`<b>${esc(S.title.trim())}</b>`,esc(S.text.trimEnd()).replace(/\n/g,'<br>')].filter(Boolean).join('<br><br>');
+const rich=()=>[S.title.trim()&&`<b>${esc(S.title.trim())}</b>`,tagged(S.text.trimEnd())].filter(Boolean).join('<br><br>');
 async function clip(t,html){let ok=true;
   try{const as=(x,type)=>new Blob([x],{type});try{await navigator.clipboard.write([new ClipboardItem({'text/html':as(html,'text/html'),'text/plain':as(t,'text/plain')})])}catch{await navigator.clipboard.writeText(t)}}
   catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
   return ok}
 for(const b of document.querySelectorAll('.cite button'))b.onclick=async()=>{const t=b.previousElementSibling.textContent;tell(await clip(t,`<pre>${esc(t)}</pre>`)?'Citation copied.':'Copying was blocked. Select the citation and copy it by hand.')};
-$('copy').onclick=async()=>{const t=[S.title.trim(),S.text.trimEnd()].filter(Boolean).join('\n\n');
+$('copy').onclick=async()=>{const t=[S.title.trim(),read(S.text).plain.trimEnd()].filter(Boolean).join('\n\n');
   if(!t){let c='';try{c=await navigator.clipboard.readText()}catch{}
     if(c.trim())return fill(c);T.focus();return tell(matchMedia('(pointer:coarse)').matches?'Press and hold on the page, then tap Paste.':'Press Ctrl+V or ⌘V to paste here.')}
   const ok=await clip(t,rich());
@@ -806,7 +867,7 @@ $('meter').onsubmit=e=>{e.preventDefault();const n=$('size').value.trim(),bad=/\
 $('wipe').onclick=()=>{S.sukat=0;S.sesura='';applied=null;seg();draw();$(FORMS[S.form][2]?'pause':'size').focus()};
 // definitions on hover, or on keyboard focus; a touch screen has no hover, so a tap only presses the button
 const hint=b=>{const t=$('tip');if(!b){t.hidden=true;return}
-  t.innerHTML=b.dataset.l?LV[b.dataset.l][1]:NOTE[b.dataset.f].replace(', marked 1 and 3 here,','');t.hidden=false;b.setAttribute('aria-describedby','tip');
+  t.innerHTML=b.dataset.tip?b.dataset.tip:b.dataset.l?LV[b.dataset.l][1]:NOTE[b.dataset.f].replace(', marked 1 and 3 here,','');t.hidden=false;b.setAttribute('aria-describedby','tip');
   const r=b.getBoundingClientRect(),low=r.bottom+6+t.offsetHeight>innerHeight-8;
   t.style.top=(low?r.top-6-t.offsetHeight:r.bottom+6)+'px';t.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-t.offsetWidth-8))+'px'};
 for(const id of['levels','forms']){const el=$(id);
@@ -878,7 +939,7 @@ const route=()=>{$('pop').hidden=true;let id=location.hash.slice(1);if(id==='han
 addEventListener('hashchange',route);route();
 fetch('multi.html').then(r=>r.ok?r.text():'').then(x=>{$('multitext').innerHTML=x});
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
-Promise.all([json('words.json'),json('kwf.json').catch(()=>[]),json('sounds.json').catch(()=>({dph:[],kwf:[]}))]).then(([w,k,s])=>{SHORT=new Set(s.short);CLUSTER=new Set((s.clusters??[]).map(root));APART=new Set((s.clusters??[]).filter(x=>x.endsWith('*')).map(root));KWF=new Set([...k,...s.kwf.map(x=>x.split(' ')[0])]);load(w,[...s.dph,...s.kwf])}).catch(()=>{failed=true}).then(()=>{draw();find();voice()});
+Promise.all([json('words.json'),json('kwf.json').catch(()=>[]),json('sounds.json').catch(()=>({dph:[],kwf:[]})),json('names.json').catch(()=>({}))]).then(([w,k,s,n])=>{SHORT=new Set(s.short);CLUSTER=new Set((s.clusters??[]).map(root));APART=new Set((s.clusters??[]).filter(x=>x.endsWith('*')).map(root));KWF=new Set([...k,...s.kwf.map(x=>x.split(' ')[0])]);load(w,[...s.dph,...s.kwf],Object.values(n).flat())}).catch(()=>{failed=true}).then(()=>{draw();find();voice()});
 window.claude?.hot?.snapshot?.(()=>S);
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
