@@ -206,7 +206,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div class="scroll"><table>
 <thead><tr><th></th><th>Malumay</th><th>Mabilis</th><th>Malumi</th><th>Maragsa</th></tr></thead>
 <tbody><tr><th>Impit</th><td>none</td><td>none</td><td>yes</td><td>yes</td></tr>
-<tr><th>Diin</th><td>penultima</td><td>ultima</td><td>penultima</td><td>ultima</td></tr>
+<tr><th>Diin</th><td>second to last</td><td>last</td><td>second to last</td><td>last</td></tr>
 <tr><th>Tuldik</th><td>pahilis (á)</td><td>pahilis (á)</td><td>paiwa (à)</td><td>pakupya (â)</td></tr>
 <tr><th>Last letter</th><td>any</td><td>any</td><td>vowel</td><td>vowel</td></tr>
 <tr><th>Examples</th><td>úlam, báso</td><td>ikáw, silá</td><td>panà</td><td>dugô</td></tr></tbody></table></div>
@@ -830,8 +830,8 @@ const tabs=(id,list,on,go)=>{const el=$(id);let cur=on;const show=()=>{el.innerH
 // how an example word sounds, filled in again once the word list is here
 const voice=()=>{for(const e of document.querySelectorAll('.say')){const w=e.dataset.w,r=reading(w,{w,cut:0});e.textContent=`(${aloud(r.k,r.b)})`}},said=w=>`<small class="say" data-w="${w}"></small>`;
 // bigkas
-$('paso').innerHTML=[['páso','a pass',0,0,'Malumay','Pasong Tirad'],['pasó','expired',1,0,'Mabilis','Paso na ang pasaporte.'],['pasò','a burn',0,1,'Malumi','May paso siya sa braso.'],['pasô','a pot',1,1,'Maragsa','May tanim sa paso.']]
-  .map(([w,g,s,im,n,eg])=>`<div><b>${w}</b><p>${g}</p><div class="sq">${['pa','so'].map((x,i)=>`<span${i===s?' class="hit"':''}>${i===s?x.toUpperCase():x}${i?`<u>${im?"'":i===s?'H':'h'}</u>`:''}</span>`).join('')}</div><p class="cap">${n}${im?', with impit':''}</p><p><em>${eg}</em></p></div>`).join('');
+$('paso').innerHTML=[['páso','a pass',0,0,'Malumay','Pásong Tirad','Tirad Pass'],['pasó','expired',1,0,'Mabilis','Pasó na ang pasapórte.','The passport has expired.'],['pasò','a burn',0,1,'Malumi','May pasò siyá sa bráso.','They have a burn on their arm.'],['pasô','a pot',1,1,'Maragsa','Nabásag ang pasô.','The pot broke.']]
+  .map(([w,g,s,im,n,eg,en])=>`<div><b>${w}</b><p>${g}</p><div class="sq">${['pa','so'].map((x,i)=>`<span${i===s?' class="hit"':''}>${i===s?x.toUpperCase():x}${i?`<u>${im?"'":i===s?'H':'h'}</u>`:''}</span>`).join('')}</div><p class="cap">${n}${im?', with impit':''}</p><p><em>${eg}</em></p><p class="cap">${en}</p></div>`).join('');
 // tugma
 const URI={pw:['Patinig, walang impit','Both end in a vowel with no glottal stop.',['ligáya, kalmá, halagá','mabúti, sumindí, kampánte','táo, ginoó, dátu']],pm:['Patinig, may impit','Both end in a vowel with a glottal stop.',['batà, bahâ, kawawà','nasagì, bungî','bahò, larô, pupù']],
   km:['Katinig, mahina','Both end in l, m, n, ng, r, w or y.',['bakal, alam, duyan, sayaw','pangil, anim, saging, agiw','asul, hilom, tahong, kahoy']],kl:['Katinig, malakas','Both end in b, k, d, g, p, s or t.',['talab, wasak, ulap, balat','bilib, panhik, banig, pikit','sukob, lunok, hamog, unos']]};
