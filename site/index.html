@@ -295,7 +295,7 @@ hindi bubukol.</textarea>
 <p>Tula Tulkit is a tool for writing traditional Filipino poems. It counts syllables, checks rhyme and form, and suggests words that rhyme.</p>
 <p>This is an early version with an incomplete word list, which comes from the UP Diksiyonaryong Filipino through diksiyonaryo.ph, and from the KWF Diksiyonaryo ng Wikang Filipino.</p>
 <p>Visits are counted anonymously with GoatCounter. All poems and searches stay in your browser.</p>
-<p>Last updated January 1, 2027. To get the current version, press Ctrl + Shift + R on Windows or Command + Shift + R on Mac.</p>
+<p>Last updated January 2, 2027. To get the current version, press Ctrl + Shift + R on Windows or Command + Shift + R on Mac.</p>
 <p id="suggest" hidden><a target="_blank" rel="noopener">Suggest a correction</a></p>
 <h3>The developer</h3>
 <p>Ivan Yuri De Leon, or <a href="https://thelionlies.github.io/" target="_blank" rel="noopener">Lion</a>, is an AI safety researcher and an AI engineer. He advocates for AI safety and Filipino intellectualization in the development of emerging technologies.</p>
@@ -337,8 +337,10 @@ const ENG={vape:'veyp',cute:'kyut',floor:'flor',zoom:'zum',room:'rum',quickie:'k
 // Another sound of the same spelling has a key of its own: base is the Filipino báse, and base*1 is the English beys.
 const SND=new Map,root=k=>k.split('*')[0],sounds=k=>{const c=root(k),a=[c];while(SND.has(c+'*'+a.length))a.push(c+'*'+a.length);return a};
 const lettered=k=>k.includes('.')||!SND.has(k)&&!RESPELL[k]&&/^[^aeiou]{2,5}$/.test(k)&&!/(.)\1/.test(k);
-const plainly=k=>k.replace(/qu(?=[aeio])/g,'k').replace(/ñ$/,'n').replace(/ñ/g,'ny'); // as spelled, by the rules alone
-const say=k=>SND.get(k)||RESPELL[k]||(lettered(k)?[...k].map(c=>NAME[c]||'').join(''):k.replace(ENDS,m=>ENG[m]).replace(/qu(?=[aeio])/g,'k').replace(/ñ$/,'n').replace(/ñ/g,'ny')), vowels=k=>[...say(k)].filter(c=>V.includes(c)).length;
+// a last h after a vowel is silent and means no impit, as the dictionaries have it (Sarah sára): sanah ends in a, rhymes as sana, and is only malumay or mabilis
+const hush=k=>k.replace(/([aeiou])h$/,'$1'),soft=k=>/[aeiou]h$/.test(root(k));
+const plainly=k=>hush(k.replace(/qu(?=[aeio])/g,'k').replace(/ñ$/,'n').replace(/ñ/g,'ny')); // as spelled, by the rules alone
+const say=k=>SND.get(k)||RESPELL[k]||(lettered(k)?[...k].map(c=>NAME[c]||'').join(''):hush(k.replace(ENDS,m=>ENG[m]).replace(/qu(?=[aeio])/g,'k').replace(/ñ$/,'n').replace(/ñ/g,'ny'))), vowels=k=>[...say(k)].filter(c=>V.includes(c)).length;
 // how the borrowed letters sound, as they are shown: c is k; ch is ts; x is ks; j is dy, but stays j at the end, where dy would sound mahina; an ñ at the end is most likely a typo for n
 const echo=s=>s.replace(/ch/g,'ts').replace(/ck/g,'k').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/j(?!$)/g,'dy');
 // and how they rhyme: f, j, v and z are malakas, and from pantigan up they match only themselves; the dictionaries write the j of badge and college as dz or ds
@@ -414,8 +416,8 @@ function reading(w,p){
   else if(cut&&w===raw&&LEX.has(lost(raw)||bare(cut[1])))b=LEX.get(lost(raw)||bare(cut[1]))[0].b; // a contraction keeps the diin of its root
   else if(n<2)b='mabilis';
   else{b='malumay';sure=false}
-  if(closed)b=b==='malumi'?'malumay':b==='maragsa'?'mabilis':b;
-  return{k,b,sure,closed};
+  if(closed||soft(k))b=b==='malumi'?'malumay':b==='maragsa'?'mabilis':b;
+  return{k,b,sure,closed,soft:!closed&&soft(k)};
 }
 // ---------- tugma: one key per antas; two words rhyme at a level when the keys are equal
 function keys(k,b){
@@ -440,7 +442,7 @@ const FORMS={malaya:[''],tanaga:['Tanaga',4,7],dalit:['Dalit',4,8],diyona:['Diyo
 const level=(a,b)=>{let n=-1;for(let i=0;i<4&&a[i]===b[i];i++)n=i;return n};
 // small letters are rhymes; the sestina repeats whole words, so its letters are capitals
 const letter=n=>{const c=String.fromCharCode(97+n%26);return(FORMS[S.form][3]?.ends?c.toUpperCase():c)+(n>25?Math.floor(n/26):'')};
-function mark(raw,b){const own=key(raw);if(raw.includes('*')){const o=LEX.get(raw)?.find(p=>p.b===b);if(o&&!o.x)return o.f;if(SND.get(raw)!==root(raw))return root(raw);raw=root(raw)}else if(raw.includes('.')||say(own)!==own)return raw;
+function mark(raw,b){const own=key(raw);if(raw.includes('*')){const o=LEX.get(raw)?.find(p=>p.b===b);if(o&&!o.x)return o.f;if(SND.get(raw)!==root(raw))return root(raw);raw=root(raw)}else if(raw.includes('.')||say(own)!==hush(own))return raw;
   const k=nfd(raw).replace(/[\u0300-\u0302]/g,''),p=[...k].map((c,i)=>V.includes(c.toLowerCase())?i:-1).filter(i=>i>=0);if(!p.length)return k;
   const i=b==='malumay'&&p.length>1?p.at(-2):p.at(-1),m={malumay:'\u0301',mabilis:'\u0301',malumi:'\u0300',maragsa:'\u0302'}[b];return(k.slice(0,i+1)+m+k.slice(i+1)).normalize('NFC')}
 // Antas of a stanza: the highest level the whole stanza can hold, looked at all at once rather than line by line.
@@ -507,7 +509,7 @@ function parse(){
     return{t,i,w,n:auto,cuts,last,r,keys:r&&keys(r.k,r.b)}});
 }
 // the bigkas a word can take, and the buttons for choosing one
-const options=r=>vowels(r.k)<2?(r.closed?['mabilis']:['mabilis','maragsa']):r.closed?['malumay','mabilis']:['malumay','mabilis','malumi','maragsa'];
+const options=r=>{const shut=r.closed||r.soft;return vowels(r.k)<2?(shut?['mabilis']:['mabilis','maragsa']):shut?['malumay','mabilis']:['malumay','mabilis','malumi','maragsa']};
 // how a word sounds, for people who do not read tuldik: capitals for the stress, then ' for impit, or an h after a last vowel with none
 // the dictionaries give this sound of the word letter by letter: DNA, TV, and UNICEF as its second sound
 const letters=k=>{const c=root(k);return SND.has(k)&&c.length>1&&!c.includes('.')&&[...c].map(x=>NAME[x]??x).join('')===SND.get(k).replace(/d[ao]b[ao]lyu/g,NAME.w)};
@@ -675,7 +677,7 @@ function rap(){
   // rappers rhyme what is heard, so a linker or a contraction stays part of the word
   const cut=look.cut??(/['’][ty]$/i.test(w)?JOINED:0),r=reading(w,{w,b:RAP.b,cut,ini:look.ini}),k=r.k,closed=r.closed;let b=r.b;
   if(!RAP.b&&!look.ini&&!lettered(k)&&!LEX.has(k)&&!ACC.test(nfd(w)))b=reading(w,{w}).b; // a linked word keeps the diin of its root
-  if(closed)b={malumi:'malumay',maragsa:'mabilis'}[b]||b;{const v=ends(w,{k,b,closed}).replace('<span class="lab">Variation</span>','');$('fwhole').innerHTML=v&&`<details data-fold="vary"${RAP.vary?' open':''}><summary>Variation</summary><div class="whole">${v}</div></details>`}
+  if(closed||r.soft)b={malumi:'malumay',maragsa:'mabilis'}[b]||b;{const v=ends(w,{k,b,closed,soft:r.soft}).replace('<span class="lab">Variation</span>','');$('fwhole').innerHTML=v&&`<details data-fold="vary"${RAP.vary?' open':''}><summary>Variation</summary><div class="whole">${v}</div></details>`}
   const me=heard(k,b);if(!me.v)return;const K=keys(k,b),pre=ws.slice(0,-1).map(x=>bare(x)),all=pre.map(x=>heard(x,'malumay').v).join('')+me.v;
   const total=all.length;
   const v=[...say(k)].filter(c=>V.includes(c)).at(-1);

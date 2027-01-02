@@ -24,6 +24,9 @@ const server=http.createServer((q,s)=>{const f=['/words.json','/kwf.json','/soun
   const counts=async t=>{await p.fill('#text',t);return(await p.$$eval('#mirror i',a=>a.map(x=>x.textContent))).join()};
   ok('sukat follows the dictionary sound',await counts('cake\ncomputer\nshe ran\ngym\nNiño\nkayo\ntao\nat\nMegamall\nate\noo\nin'),'1,3,2,1,2,2,2,1,3,2,2,1');
   await pair('cake','break','pantigan');await pair('gym','dim','pantigan');await pair('team','kulimlim','pantigan');
+  // a last h after a vowel is silent and means no impit
+  await pair('pasoh','báso','dalisay');await p.fill('#text','sanah\nulan');ok('sanah does not end in a consonant',await report(),/^Stanza 1: ab/);
+  await p.fill('#q','sanah');ok('and is only malumay or mabilis',(await p.innerText('#reads')).replace(/\s+/g,' '),/sánah SA nah \(malumay\) sanáh sa NAH \(mabilis\)$/);
   await p.fill('#q','base');ok('the Filipino word comes first',await p.innerText('#reads'),/BA seh/);ok('and the English sound is under Variation',await p.innerText('#whole'),/BEYS[\s\S]*other sound/i);
   await p.click('#whole [data-cut="21"]');ok('which can be picked',await p.innerText('#reads'),/BEYS/);ok('and then rhymes that way',await p.innerText('#hits'),/Pantigan[\s\S]*alís/);
   await p.fill('#q','volleyball');ok('the stress is where the dictionary puts it',await p.innerText('#reads'),/VO li BOL/);
