@@ -93,10 +93,10 @@ summary{cursor:pointer;font-weight:500;line-height:28px;list-style:none;display:
 #any{margin-top:10px}#tip{position:fixed;z-index:4;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:9px 12px;background:var(--navy);color:#f6f4ee;font-size:14px;line-height:1.45;border-radius:6px;box-shadow:0 6px 20px #0003;pointer-events:none}#tip strong{font-weight:600}.cite{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;max-width:880px;margin:12px 0;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}.cite pre{margin:0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.cite button{flex:none}#meters{display:flex;gap:10px}#meter .seg{margin-top:10px}#apply{background:var(--navy);border-color:var(--navy);color:#f6f4ee}#meters label{flex:1}#pause:disabled{opacity:.5}#size:read-only{background:none;color:var(--soft)}#meters input{width:100%}#meters input::placeholder{color:var(--soft);opacity:.6}.note{color:var(--soft);margin:8px 0}.note:empty{display:none}
 .words{display:flex;flex-wrap:wrap;gap:6px}.words button{font:18px/1.2 var(--serif);padding:4px 11px}.words a{display:flex;align-items:center;min-height:44px;font:18px/1.2 var(--serif);padding:4px 11px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;text-decoration:none;overflow-wrap:anywhere}.words a:hover{border-color:var(--acc)}.words .more{font:500 14px var(--sans);color:var(--acc);background:none}
 @media(max-width:700px){#kit{grid-template-columns:minmax(0,1fr)}#page{min-height:62vh}.two{grid-template-columns:minmax(0,1fr)!important}}
-#cfgbar,#cfghead{display:none}#cfghead+*{border-top:0}
+#cfgbar,#cfghead{display:none}
 @media(max-width:700px){#page{min-height:48vh}#cfgbar{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin-top:10px;padding:8px 16px;background:var(--side);border:1px solid var(--line);border-radius:6px;text-align:left;font:500 14px/1.4 var(--sans);color:var(--ink)}#cfgst{flex:1;min-width:0}#cfgst.none{font-weight:400;color:var(--soft)}#cfgbar .go{flex:none;color:var(--acc)}
-aside{position:fixed;top:0;right:0;bottom:0;z-index:7;width:min(86vw,380px);overflow:auto;overscroll-behavior:contain;border-radius:0;box-shadow:-10px 0 30px #16304f40;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}body.cfg aside{transform:none;visibility:visible;transition:transform .25s ease}#cfghead{display:flex;position:sticky;top:0;z-index:1;align-items:center;justify-content:space-between;padding:10px 0;background:var(--side);border-bottom:1px solid var(--line)}#cfghead h2{margin:0}#scrim{position:fixed;inset:0;z-index:6;background:#16304f26}body.cfg #tip{z-index:8}}
-@media(max-width:700px) and (prefers-reduced-motion:reduce){aside,body.cfg aside{transition:none}}
+#side{position:fixed;top:var(--vt,0px);right:0;height:var(--vh,100%);z-index:7;width:min(86vw,380px);overflow-y:auto;overscroll-behavior:contain;padding:0 14px env(safe-area-inset-bottom,0px);background:var(--side);box-shadow:-10px 0 30px #16304f40;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}body.cfg #side{transform:none;visibility:visible;transition:transform .25s ease}#side aside{padding:0 4px;border-radius:0}#cfghead{display:flex;position:sticky;top:0;z-index:3;justify-content:flex-end;padding:10px 0;background:var(--side)}#scrim{position:fixed;inset:0;z-index:6;background:#16304f26}body.cfg #tip{z-index:8}}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){#side,body.cfg #side{transition:none}}
 @media(max-width:520px){header div{min-height:76px;gap:10px}h1{font-size:23px;white-space:nowrap}h1 a{gap:9px}h1 svg{height:42px}nav{gap:0 14px;flex-wrap:nowrap}.seg button{padding:4px 10px}#page{padding:18px 0 14px 28px}.foot{padding-right:8px;gap:8px}#title{font-size:27px}.top{padding-right:8px;gap:8px}.acts button{padding:4px 10px}#text,#mirror,#dress{font-size:18px;padding-right:74px}.fm{min-width:36px;padding:4px 8px!important}#mirror b{right:-70px;width:28px;line-height:26px;top:7px}#mirror i{right:-38px;width:36px}#sheet:focus-within #mirror div.on::before{inset:0 -74px 0 -28px}#mirror em{font-size:14px;inset:0 -66px 0 0}#mirror b{right:-66px}}
 .info{padding-block:20px}#types,#antas{scroll-margin-top:20px}.info[data-view=about] p{max-width:none}
 .step{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.step+.step{margin-top:52px}.info .step h2,.info .step h3{margin-top:0}.info .step>div+div>:first-child{margin-top:4px}#paso{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.info[data-view=info] p{max-width:none}.info #line,.info #cut{max-width:none}
@@ -150,16 +150,16 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div id="sheet"><textarea id="text" placeholder="Walang hindi suliranin ang pagsisimula…" spellcheck="false" autocapitalize="sentences" aria-label="Your poem"></textarea><div id="mirror" aria-hidden="true"></div><div id="dress" aria-hidden="true"></div><div id="pop" role="group" aria-label="Correct this line" hidden><div id="say"><p>Bigkas in this line <a class="ask" href="#types" aria-label="What is bigkas?">?</a></p><p class="key legend"><i>Legend for pronunciation</i> <i><em>maganda</em> (ma gan <b>DA<u>H</u></b>)</i> <i>no impit</i> <i><em>matanda</em> (ma tan <b>DA<u>'</u></b>)</i> <i>with impit</i> <i>Capitalized syllables mean stress.</i></p><div id="picks"></div><div id="link"></div></div><div id="fix"><p>Syllables per word</p><div id="rows"></div><p id="sum"></p><a id="send" target="_blank" rel="noopener" hidden>Suggest this correction</a></div></div></div>
 <div class="foot"><div id="marks"><button aria-expanded="false" aria-label="Insert character" title="Insert character">á à â</button><div role="group" aria-label="Letters with tuldik" hidden></div></div><button id="bold" class="fm" aria-label="Bold" title="Bold (Ctrl+B)"><b>B</b></button><button id="ital" class="fm" aria-label="Italic" title="Italic (Ctrl+I)"><em>I</em></button><button id="clear" disabled>New poem</button></div>
 </section>
-<button id="cfgbar" type="button" aria-controls="cfg" aria-expanded="false"><span id="cfgst"></span><span class="go">Settings</span></button>
+<button id="cfgbar" type="button" aria-controls="side" aria-expanded="false"><span id="cfgst"></span><span class="go">Settings</span></button>
 <div class="under" id="try"><span>Or open an example:</span><button id="s0">Tanaga</button><button id="s1">Dalit</button><button id="s2">Diyona</button><button id="s3">Awit</button></div>
 <div class="under" id="hint"><span>Tap the last word of a line to check its variations. Tap the number of syllables if it is not correct.</span></div>
 <p class="under" id="early" hidden><span>Tula Tulkit is still an early version. <a target="_blank" rel="noopener">Send feedback</a></span></p>
 </div>
-<div id="side">
-<div id="puna" role="region" aria-label="Comments on the poem" tabindex="0"><div id="report" aria-live="polite"></div></div>
 <div id="scrim" hidden></div>
-<aside id="cfg" aria-label="Settings">
-<div id="cfghead"><h2>Settings</h2><button id="cfgx" type="button">Done</button></div>
+<div id="side">
+<div id="cfghead"><button id="cfgx" type="button">Done</button></div>
+<div id="puna" role="region" aria-label="Comments on the poem" tabindex="0"><div id="report" aria-live="polite"></div></div>
+<aside aria-label="Settings">
 <details class="fold" data-fold="antas" open><summary><h2 id="lv">Antas ng tugmaan <a class="ask" href="#antas" aria-label="What are the antas?">?</a></h2><span class="st"></span></summary>
 <div id="levels" role="group" aria-labelledby="lv"></div>
 <details id="any"><summary id="an">Check the anyo</summary>
@@ -172,7 +172,7 @@ table{border-collapse:collapse;width:100%;min-width:560px;margin-top:16px;font:1
 <div class="seg"><button id="apply">Apply</button><button id="wipe" type="button" hidden>Delete</button></div></form>
 </details>
 <details class="fold" data-fold="hanap" open><summary><h2>Hanap-Tugma <a class="ask" href="#tugma" aria-label="What is tugma?">?</a></h2><span class="st"></span></summary>
-<input id="q" class="q" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
+<input id="q" class="q" enterkeyhint="done" aria-label="Word to rhyme" placeholder="Type a word" autocomplete="off" autocapitalize="none" spellcheck="false">
 <p class="key legend"><i>Legend for pronunciation</i> <i><em>maganda</em> (ma gan <b>DA<u>H</u></b>)</i> <i>no impit</i> <i><em>matanda</em> (ma tan <b>DA<u>'</u></b>)</i> <i>with impit</i> <i>Capitalized syllables mean stress.</i></p><div id="whole" class="whole" role="group" aria-label="Variation"></div><div id="reads" class="reads" role="group" aria-label="Bigkas"></div><p class="note" id="known"></p>
 <div id="hits"></div>
 </details>
@@ -859,10 +859,13 @@ const FOLDS=[...document.querySelectorAll('.fold')];let folded=[];try{folded=JSO
 for(const d of FOLDS){d.open=!folded.includes(d.dataset.fold);d.ontoggle=()=>{try{localStorage.folds=JSON.stringify(FOLDS.filter(x=>!x.open).map(x=>x.dataset.fold))}catch{}}}
 const status=()=>{const F=FORMS[S.form],n=F[4]?.join('/')||sized(),set={antas:[S.level<0?'':LV[S.level][0],F[1]?F[0]:''],sukat:[n||'',F[4]?'':(fitting()||[]).join('/')],hanap:[]};for(const d of FOLDS)d.querySelector('.st').textContent=set[d.dataset.fold].filter(Boolean).join(', ');
   const s=set.sukat.filter(Boolean).join(', '),bar=[...set.antas.filter(Boolean),s&&'Sukat '+s].filter(Boolean);$('cfgst').textContent=bar.join(' · ')||'Antas, anyo, sukat';$('cfgst').classList.toggle('none',!bar.length)};
-// on a phone the settings open from a bar under the poem, over the lower half of the screen
-const sheet=o=>{if(o===document.body.classList.contains('cfg'))return;document.body.classList.toggle('cfg',o);$('cfgbar').setAttribute('aria-expanded',o);$('scrim').hidden=!o;if(o)$('cfgx').focus({preventScroll:true});else if(document.activeElement?.closest('aside'))$('cfgbar').focus({preventScroll:true})};
+// on a phone the comments and settings open from a bar under the poem, in a drawer from the right
+const sheet=o=>{if(o===document.body.classList.contains('cfg'))return;document.body.classList.toggle('cfg',o);$('cfgbar').setAttribute('aria-expanded',o);$('scrim').hidden=!o;if(o)$('cfgx').focus({preventScroll:true});else if(document.activeElement?.closest("#side"))$('cfgbar').focus({preventScroll:true})};
 $('cfgbar').onclick=()=>sheet(true);$('cfgx').onclick=$('scrim').onclick=()=>sheet(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cfg'))sheet(false)});addEventListener('hashchange',()=>sheet(false));
+// the drawer fits the part of the screen above the keyboard, so the rhymes are never behind it; Enter in the word box puts the keyboard away
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const r=document.documentElement.style;r.setProperty('--vt',vv.offsetTop+'px');r.setProperty('--vh',vv.height+'px')};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
+$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('any').ontoggle=()=>{if(!$('any').open&&S.form!=='malaya'){S.form='malaya';seg();draw()}};
 $('forms').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.f);$(b.id).focus()};
 let applied=null;const wiped=()=>{$('wipe').hidden=($('size').readOnly||!$('size').value)&&!$('pause').value};
