@@ -861,7 +861,9 @@ const FOLDS=[...document.querySelectorAll('.fold')];let folded=[];try{folded=JSO
 for(const d of FOLDS){d.open=!folded.includes(d.dataset.fold);d.ontoggle=()=>{try{localStorage.folds=JSON.stringify(FOLDS.filter(x=>!x.open).map(x=>x.dataset.fold))}catch{}}}
 const status=()=>{const F=FORMS[S.form],n=F[4]?.join('/')||sized(),set={antas:[S.level<0?'':LV[S.level][0],F[1]?F[0]:''],sukat:[n||'',F[4]?'':(fitting()||[]).join('/')],hanap:[]};for(const d of FOLDS)d.querySelector('.st').textContent=set[d.dataset.fold].filter(Boolean).join(', ')};
 // on a phone two buttons float at the bottom right: one shows the comments in a card beside them, which stays while you type, the other slides the settings in from the right
-const B=document.body,talk=o=>{B.classList.toggle('puna',o);$('talk').setAttribute('aria-expanded',o);if(o)requestAnimationFrame(above)};
+const B=document.body,talk=o=>{B.classList.toggle('puna',o);$('talk').setAttribute('aria-expanded',o);if(o){const[m,box]=$('marks').children;$('pop').hidden=box.hidden=true;m.setAttribute('aria-expanded',false);requestAnimationFrame(above)}};
+// one pop-up at a time: the choices for a line or the letters with tuldik put the comments away
+{const opened=()=>{if(!$('pop').hidden||!$('marks').children[1].hidden)talk(false)},watch=new MutationObserver(opened);for(const x of[$('pop'),$('marks').children[1]])watch.observe(x,{attributes:true,attributeFilter:['hidden']})}
 // the line being written stays above the card, however long the poem
 const above=()=>{const l=document.querySelector('#mirror div.on');if(!B.classList.contains('puna')||!l||!$('puna').offsetHeight)return;const o=l.getBoundingClientRect().bottom-$('puna').getBoundingClientRect().top+10;if(o>0)scrollBy(0,o)};
 $('text').addEventListener('input',()=>requestAnimationFrame(above));$('text').addEventListener('click',()=>requestAnimationFrame(above));
